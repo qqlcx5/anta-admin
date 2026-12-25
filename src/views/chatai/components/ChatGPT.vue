@@ -47,7 +47,7 @@ onMounted(() => {
     }"
     :avatars="{
       default: { styles: { position: 'start' } },
-      ai: { src: 'https://xiaoxian521.github.io/hyperlink/svg/openai.svg' }
+      ai: { src: '/logo.png' }
     }"
     :submitButtonStyles="{
       submit: {

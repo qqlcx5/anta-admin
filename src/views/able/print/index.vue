@@ -184,7 +184,7 @@ const tableData: User[] = [
       >
         <p class="font-medium text-lg text-center">Image</p>
         <img
-          src="https://pure-admin-utils.netlify.app/logo.png"
+          src="/logo.png"
           alt="avatars"
           class="img mt-2.5 m-auto"
         />

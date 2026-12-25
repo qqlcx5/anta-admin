@@ -12,7 +12,7 @@ export { sum, omit, pick, intersection };
 
 /**
  * 防抖函数（复用 lodash-es，兼容 immediate: boolean）
- * 兼容 @pureadmin/utils 行为：当 func 不是函数时静默返回 noop，而非报错
+ * 当 func 不是函数时静默返回 noop，而非报错
  */
 export const debounce = (
   func: (...args: any[]) => any,
@@ -295,7 +295,7 @@ export function hideTextAtIndex(
 export function subBefore(str: string, separator: string): string {
   if (typeof separator !== "string" || typeof str !== "string") return "";
   const index = str.indexOf(separator);
-  // 与原版 @pureadmin/utils 一致：未找到分隔符时返回空字符串（而非原字符串）
+  // 未找到分隔符时返回空字符串（而非原字符串）
   return index === -1 ? "" : str.slice(0, index);
 }
 
@@ -304,6 +304,6 @@ export function subBefore(str: string, separator: string): string {
  */
 export function subAfter(str: string, separator: string): string {
   if (typeof separator !== "string" || typeof str !== "string") return "";
-  // 与原版 @pureadmin/utils 一致：基于“最后一次出现”的分隔符截取；未找到时返回原字符串
+  // 基于“最后一次出现”的分隔符截取；未找到时返回原字符串
   return str.substring(str.lastIndexOf(separator) + separator.length);
 }

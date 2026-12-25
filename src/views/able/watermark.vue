@@ -35,15 +35,7 @@ onBeforeUnmount(() => {
   <el-card shadow="never">
     <template #header>
       <div class="card-header">
-        <span class="font-medium">
-          <el-link
-            href="https://pure-admin-utils.netlify.app/hooks/useWatermark/useWatermark"
-            target="_blank"
-            style="margin: 0 5px 4px 0; font-size: 16px"
-          >
-            页面水印
-          </el-link>
-        </span>
+        <span class="font-medium text-base">页面水印</span>
       </div>
       <el-link
         class="mt-2"

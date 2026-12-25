@@ -30,7 +30,3 @@ allowBuilds:
   es5-ext: true
   core-js: true
   typeit: true
-
-permissions:
-  vue-virtual-scroller:
-    skills: false

@@ -1,6 +1,6 @@
 # Anta Admin 本地工具库 (Local Utilities)
 
-本项目已将所有通用工具函数与 Hooks 完全本地化至 `src/utils`，**彻底摆脱了对外部 `@pureadmin/utils` 的依赖**，基于 **`lodash-es` + `@vueuse/core` + 现代原生 Web API** 构建，支持极致 Tree-shaking 且无任何厂商锁定。
+本项目通用工具函数与 Hooks 完全本地化至 `src/utils`，基于 **`lodash-es` + `@vueuse/core` + 现代原生 Web API** 构建，支持极致 Tree-shaking 且无任何厂商锁定。
 
 所有方法均可通过 `@/utils` 统一导入使用：
 

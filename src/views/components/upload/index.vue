@@ -80,23 +80,15 @@ const imgDrop = uid => {
   });
 };
 
-/** 下载图片 */
+/** 下载测试图片 */
 const onDownload = () => {
-  [
-    { name: "巴旦木.jpeg", type: "img" },
-    { name: "恭喜发财.png", type: "img" },
-    { name: "可爱动物.gif", type: "gif" },
-    { name: "anta-upload.csv", type: "other" },
-    { name: "anta-upload.txt", type: "other" }
-  ].forEach(img => {
-    axios
-      .get(`https://xiaoxian521.github.io/hyperlink/${img.type}/${img.name}`, {
-        responseType: "blob"
-      })
-      .then(({ data }) => {
-        downloadByData(data, img.name);
-      });
-  });
+  axios
+    .get("/logo.png", {
+      responseType: "blob"
+    })
+    .then(({ data }) => {
+      downloadByData(data, "anta-logo.png");
+    });
 };
 </script>
 
@@ -143,7 +135,7 @@ const onDownload = () => {
       class="anta-upload"
       list-type="picture-card"
       accept="image/jpeg,image/png,image/gif"
-      action="https://pureadmin.free.beeceptor.com/images"
+      action="/upload"
       :limit="3"
       :headers="{ Authorization: 'eyJhbGciOiJIUzUxMiJ9.admin' }"
       :on-exceed="onExceed"
@@ -258,16 +250,7 @@ const onDownload = () => {
         表格操作栏中的上传头像功能
       </p>
       <p class="text-[red] text-[12px] flex flex-auto items-center justify-end">
-        免责声明：上传接口使用
-        <el-link
-          href="https://beeceptor.com/"
-          target="_blank"
-          style="font-size: 16px; font-weight: 800"
-        >
-          &nbsp;Beeceptor&nbsp;
-        </el-link>
-        <span class="font-bold text-[18x]"> 请不要上传重要信息 </span
-        >，如果造成任何损失，我们概不负责
+        提示：示例上传地址为占位路径 <code>/upload</code>，请替换为实际后端接口
       </p>
     </div>
   </el-card>

@@ -16,11 +16,11 @@ const base64 =
 
 function down() {
   axios
-    .get("https://xiaoxian521.github.io/hyperlink/img/pure.png", {
+    .get("/logo.png", {
       responseType: "blob"
     })
     .then(({ data }) => {
-      downloadByData(data, "test-data.png");
+      downloadByData(data, "anta-logo.png");
     });
 }
 </script>
@@ -40,10 +40,7 @@ function down() {
     <div class="flex flex-wrap">
       <el-button
         @click="
-          downloadByOnlineUrl(
-            'https://xiaoxian521.github.io/hyperlink/img/pure.png',
-            'test-url.png'
-          )
+          downloadByOnlineUrl('/logo.png', 'anta-logo.png')
         "
       >
         下载在线图片
@@ -56,8 +53,8 @@ function down() {
       <el-button
         @click="
           downloadByUrl(
-            'https://github.com/xiaoxian521/xiaoxian521/archive/refs/heads/main.zip',
-            'xiaoxian521.zip'
+            'https://github.com/qqlcx5/anta-admin/archive/refs/heads/master.zip',
+            'anta-admin.zip'
           )
         "
       >

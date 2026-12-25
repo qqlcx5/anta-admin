@@ -61,7 +61,7 @@ onMounted(() => {
         }
       },
       ai: {
-        src: 'https://xiaoxian521.github.io/hyperlink/img/vue-pure-admin/chatai/gemini.png',
+        src: '/logo.png',
         styles: { position: 'start', avatar: { paddingTop: '6px' } }
       }
     }"

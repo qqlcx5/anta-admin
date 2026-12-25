@@ -1,8 +1,8 @@
 # Anta Descriptions 描述列表组件
 
-`ReDescriptions` 是 Anta Admin 内置的本地化描述列表组件，完全替代了原有的外部私有库 `@pureadmin/descriptions`。基于 Element Plus `el-descriptions` 进行深度高阶封装，支持**配置化列声明、数据源自动映射、JSX/TSX 自定义渲染器、复制功能、加载中遮罩**等企业级特性。
+`AtDescriptions` 是 Anta Admin 内置的本地化描述列表组件，基于 Element Plus `el-descriptions` 进行深度高阶封装，支持**配置化列声明、数据源自动映射、JSX/TSX 自定义渲染器、复制功能、加载中遮罩**等企业级特性。
 
-已在全局自动注册为 `<AtDescriptions />` 和 `<AtDescriptions />`，零 import 直接在任意模板中使用。
+已在全局自动注册为 `<AtDescriptions />`，零 import 直接在任意模板中使用。
 
 ---
 

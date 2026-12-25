@@ -10,14 +10,13 @@ defineOptions({
 const { t } = useI18n();
 const pdfRef = ref<any>();
 const pageCount = ref(1);
-const loading = ref(true);
+const loading = ref(false);
 const currentPage = ref(1);
 const currentRotation = ref(0);
 const showAllPages = ref(false);
 const rotations = [0, 90, 180, 270];
 
-const source =
-  "https://xiaoxian521.github.io/hyperlink/pdf/Cookie%E5%92%8CSession%E5%8C%BA%E5%88%AB%E7%94%A8%E6%B3%95.pdf";
+const source = ""; // 请替换为本地或自有 PDF 文件地址
 
 const handleDocumentRender = () => {
   loading.value = false;
@@ -104,6 +103,7 @@ const onPrint = () => {
       </div>
       <el-scrollbar>
         <vue-pdf-embed
+          v-if="source"
           ref="pdfRef"
           class="h-full container overflow-auto"
           :rotation="rotations[currentRotation]"
@@ -111,6 +111,7 @@ const onPrint = () => {
           :source="source"
           @rendered="handleDocumentRender"
         />
+        <el-empty v-else description="请在源码中配置本地或自有 PDF 地址" />
       </el-scrollbar>
     </div>
   </el-card>

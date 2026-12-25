@@ -259,7 +259,7 @@ const frameRouter = {
       children: [
         {
           path: "/external",
-          name: "https://pure-admin.cn/",
+          name: "https://github.com/qqlcx5/anta-admin",
           meta: {
             title: "menus.antaExternalLink",
             roles: ["admin", "common"]
@@ -267,7 +267,7 @@ const frameRouter = {
         },
         {
           path: "/antaUtilsLink",
-          name: "https://pure-admin-utils.netlify.app/",
+          name: "https://github.com/qqlcx5/anta-admin/blob/master/src/utils/README.md",
           meta: {
             title: "menus.antaUtilsLink",
             roles: ["admin", "common"]

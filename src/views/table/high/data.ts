@@ -64,9 +64,9 @@ const tableDataMore = clone(tableData, true).map(item =>
   })
 );
 
-const tableDataImage = clone(tableData, true).map((item, index) =>
+const tableDataImage = clone(tableData, true).map(item =>
   Object.assign(item, {
-    image: `https://pure-admin.github.io/pure-admin-table/imgs/${index + 1}.jpg`
+    image: "/logo.png"
   })
 );
 

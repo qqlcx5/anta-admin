@@ -22,8 +22,7 @@ onMounted(() => {
     style="
       border-radius: 10px;
       border: unset;
-      background-image: url(&quot;https://xiaoxian521.github.io/hyperlink/img/vue-pure-admin/chatai/lofi.png&quot;);
-      background-size: cover;
+      background: linear-gradient(135deg, #312e81 0%, #6d28d9 50%, #f472b6 100%);
     "
     :messageStyles="{
       default: {

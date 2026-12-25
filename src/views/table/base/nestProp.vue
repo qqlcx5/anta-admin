@@ -19,7 +19,7 @@ const tableData = [
       {
         more: {
           content:
-            '<img width="100" height="100" src="https://pure-admin.github.io/pure-admin-table/imgs/11.jpg">'
+            '<img width="100" height="100" src="/logo.png">'
         }
       }
     ],
@@ -32,7 +32,7 @@ const tableData = [
       {
         more: {
           content:
-            '<img width="100" height="100" src="https://pure-admin.github.io/pure-admin-table/imgs/1.jpg">'
+            '<img width="100" height="100" src="/logo.png">'
         }
       }
     ],
@@ -45,7 +45,7 @@ const tableData = [
       {
         more: {
           content:
-            '<a href="https://github.com/xiaoxian521" target="_black">我是链接，点我去 Follow</a>'
+            '<a href="https://github.com/qqlcx5/anta-admin" target="_blank">我是链接，点我访问仓库</a>'
         }
       }
     ],

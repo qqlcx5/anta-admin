@@ -24,7 +24,7 @@ onMounted(() => {
     }"
     :avatars="{
       ai: {
-        src: 'https://xiaoxian521.github.io/hyperlink/img/vue-pure-admin/chatai/robot.png'
+        src: '/logo.png'
       }
     }"
     :submitButtonStyles="{

@@ -1,14 +1,14 @@
 # Anta Table (AtTable) 表格高阶组件
 
-`ReAtTable` 是 Anta Admin 内置的本地化高阶表格组件，**完全替代了原有的外部依赖库 `@pureadmin/table`**。基于 Element Plus `el-table` 进行深度二次封装，实现数据配置驱动列、JSX/TSX 自定义单元格/表头渲染、分页联动、自适应高度以及国际化支持。
+`AtTable` 是 Anta Admin 内置的本地化高阶表格组件，基于 Element Plus `el-table` 进行深度二次封装，实现数据配置驱动列、JSX/TSX 自定义单元格/表头渲染、分页联动、自适应高度以及国际化支持。
 
-已在全局注册为 `<AtTable />` 与 `<AtTable />`，零 import 直接在任意模板中使用。
+已在全局注册为 `<AtTable />`，零 import 直接在任意模板中使用。
 
 ---
 
 ## 🚀 核心特性
 
-- **零外部锁定**：完全本地实现，无 `@pureadmin/*` 外部 npm 依赖，完全基于 `@/utils`、`lodash-es` 与 Element Plus。
+- **零外部锁定**：完全本地实现，基于 `@/utils`、`lodash-es` 与 Element Plus。
 - **配置化列声明**：通过 `columns: TableColumnList` 统一声明表格列、对齐方式、表头提示、溢出折叠与层级结构。
 - **自定义渲染支持**：支持 `cellRenderer` 与 `headerRenderer` 函数式 JSX 编写，同时无缝兼容 Vue 插槽（`default`、`header`、`filter-icon`、`expand`）。
 - **内置分页集成**：传入 `pagination` 属性即可自动联动下方 `el-pagination`，响应式更新。

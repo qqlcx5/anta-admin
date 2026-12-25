@@ -10,7 +10,7 @@ description: >-
 
 ## 前置约束
 
-- **遵守 `AGENTS.md` 与 `sync-state.md` 中的 `keepOurs` 清单**：不得重新引入 `@pureadmin/utils`、`@pureadmin/descriptions`、`@pureadmin/table`、`withInstall` 或旧图标组件（`IconifyIconOffline`、`IconifyIconOnline`、`FontIcon`、`iconfont`）；不得恢复已主动移除的文件（`.github/`、`.dockerignore`、`.nvmrc`、`Dockerfile`、`.husky/`、`CHANGELOG*.md`、`README.en-US.md`、`public/logo.svg` 等）。
+- **遵守 `AGENTS.md` 与 `sync-state.md` 中的 `keepOurs` 清单**：不得重新引入 `@pureadmin/utils`、`@pureadmin/descriptions`、`@pureadmin/table`、`withInstall` 或旧图标组件（`IconifyIconOffline`、`IconifyIconOnline`、`FontIcon`、`iconfont`）；不得恢复已主动移除的文件（`.github/`、`.dockerignore`、`.nvmrc`、`Dockerfile`、`.husky/`、`commitlint.config.js`、`.lintstagedrc`、`CHANGELOG*.md`、`README.en-US.md`、`public/logo.svg` 等）。
 - **不再对上游演示页与 mock 改名**：保持上游 `mock/` 及非业务示例页的原命名（减少无意义冲突），不要再做批量 `pure*` → `anta*` 替换；确实用不到的演示页直接删除并加入 `keepOurs`。
 - **不擅自推送或提交**：合并与验证完成后保留结果供用户核对，除非用户明确要求，不执行 `git commit` 或 `git push`。
 
