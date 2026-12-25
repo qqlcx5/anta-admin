@@ -40,7 +40,7 @@ export interface DescriptionsColumns {
   }) => VNode | any;
 }
 
-export interface PureDescriptionsProps extends Partial<IDescriptionsProps> {
+export interface AtDescriptionsProps extends Partial<IDescriptionsProps> {
   data?: Array<Record<string, any>>;
   columns?: Array<DescriptionsColumns>;
   loading?: Loading;

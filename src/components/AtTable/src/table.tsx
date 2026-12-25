@@ -16,10 +16,10 @@ import Renderer from "./renderer";
 import { en, zhCn, zhTw } from "../locale";
 import type {
   Language,
-  PureTableProps,
+  AtTableProps,
   PaginationProps,
   TableColumnScope,
-  PureTableInstallOptions
+  AtTableInstallOptions
 } from "../types";
 import {
   ElTable,
@@ -44,7 +44,7 @@ const sanitizeSvg = (rawSvg?: string): string | undefined => {
 };
 
 export default defineComponent({
-  name: "PureTable",
+  name: "AtTable",
   props,
   directives: {
     Loading: ElLoadingDirective
@@ -55,7 +55,7 @@ export default defineComponent({
       locale: defaultLocale,
       i18n,
       ssr
-    } = inject<PureTableInstallOptions>("locale", {
+    } = inject<AtTableInstallOptions>("locale", {
       locale: null,
       i18n: null,
       ssr: false
@@ -74,7 +74,7 @@ export default defineComponent({
       adaptiveConfig,
       rowHoverBgColor,
       showOverflowTooltip
-    } = toRefs(props) as unknown as PureTableProps;
+    } = toRefs(props) as unknown as AtTableProps;
 
     const isClient = ref(false);
     const { isDark } = useDark();
@@ -103,7 +103,7 @@ export default defineComponent({
       if (elLocale) {
         return { el: elLocale } as Language;
       } else {
-        console.warn("PureTable: Element Plus 国际化文件未配置到 vue-i18n 中");
+        console.warn("AtTable: Element Plus 国际化文件未配置到 vue-i18n 中");
         return null;
       }
     });
@@ -382,7 +382,7 @@ export default defineComponent({
           {showPagination.value ? (
             <ElPagination
               {...attrs}
-              class="pure-pagination"
+              class="anta-pagination"
               style={getPaginationStyle.value}
               {...((unref(pagination) || {}) as any)}
               layout={
@@ -402,13 +402,13 @@ export default defineComponent({
       );
     };
 
-    const renderPureTable = () => {
+    const renderAtTable = () => {
       const activeLocale =
         unref(locales) || unref(globalI18n) || unref(globalLocale);
 
       return (
         <div
-          class="pure-table"
+          class="anta-table"
           style={{ width: "100%" }}
           v-loading={unref(loading)}
           {...unref(loadingBackground)}
@@ -426,6 +426,6 @@ export default defineComponent({
     };
 
     return () =>
-      ssr ? isClient.value && renderPureTable() : renderPureTable();
+      ssr ? isClient.value && renderAtTable() : renderAtTable();
   }
 });

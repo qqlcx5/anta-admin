@@ -15,7 +15,7 @@ const { columns, dataList, onAdd, onDel } = useColumns();
         <pre class="w-100"> {{ dataList }}</pre>
       </code>
     </el-scrollbar>
-    <pure-table
+    <AtTable
       row-key="id"
       align-whole="center"
       :header-cell-style="{
@@ -47,7 +47,7 @@ const { columns, dataList, onAdd, onDel } = useColumns();
           @click="onDel(row)"
         />
       </template>
-    </pure-table>
+    </AtTable>
   </div>
 </template>
 

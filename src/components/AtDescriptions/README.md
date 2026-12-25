@@ -2,7 +2,7 @@
 
 `ReDescriptions` 是 Anta Admin 内置的本地化描述列表组件，完全替代了原有的外部私有库 `@pureadmin/descriptions`。基于 Element Plus `el-descriptions` 进行深度高阶封装，支持**配置化列声明、数据源自动映射、JSX/TSX 自定义渲染器、复制功能、加载中遮罩**等企业级特性。
 
-已在全局自动注册为 `<PureDescriptions />` 和 `<AntaDescriptions />`，零 import 直接在任意模板中使用。
+已在全局自动注册为 `<AtDescriptions />` 和 `<AtDescriptions />`，零 import 直接在任意模板中使用。
 
 ---
 
@@ -11,7 +11,7 @@
 ### 基础用法（数据驱动配置）
 ```vue
 <template>
-  <PureDescriptions
+  <AtDescriptions
     title="用户信息展示"
     border
     :column="3"
@@ -22,7 +22,7 @@
 
 <script setup lang="tsx">
 import { ref } from "vue";
-import type { DescriptionsColumns } from "@/components/ReDescriptions";
+import type { DescriptionsColumns } from "@/components/AtDescriptions";
 
 const userData = ref([
   {
@@ -100,12 +100,12 @@ const columns: DescriptionsColumns[] = [
 除了 `cellRenderer`，也可以在模板中通过声明 `slot` 结合 `<template #插槽名>` 渲染复杂交互：
 ```vue
 <template>
-  <PureDescriptions :columns="columns" :data="data">
+  <AtDescriptions :columns="columns" :data="data">
     <template #customOperation="{ value }">
       <el-button type="primary" size="small" @click="handleEdit(value)">
         编辑详情
       </el-button>
     </template>
-  </PureDescriptions>
+  </AtDescriptions>
 </template>
 ```

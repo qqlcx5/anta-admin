@@ -12,7 +12,7 @@ export default {
   children: [
     {
       path: "/table/index",
-      name: "PureTable",
+      name: "AtTable",
       component: () => import("@/views/table/index.vue"),
       meta: {
         title: $t("menus.antaTableBase")
@@ -20,7 +20,7 @@ export default {
     },
     {
       path: "/table/high",
-      name: "PureTableHigh",
+      name: "AtTableHigh",
       component: () => import("@/views/table/high.vue"),
       meta: {
         title: $t("menus.antaTableHigh")
@@ -28,7 +28,7 @@ export default {
     },
     {
       path: "/table/edit",
-      name: "PureTableEdit",
+      name: "AtTableEdit",
       component: () => import("@/views/table/edit.vue"),
       meta: {
         title: $t("menus.antaTableEdit")

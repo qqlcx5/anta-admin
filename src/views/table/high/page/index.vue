@@ -56,7 +56,7 @@ const {
       </el-radio-group>
     </el-space>
 
-    <pure-table
+    <AtTable
       border
       row-key="id"
       alignWhole="center"

@@ -7,7 +7,7 @@ const { columns, dataList } = useColumns(waterRef);
 </script>
 
 <template>
-  <pure-table
+  <AtTable
     ref="waterRef"
     row-key="id"
     border

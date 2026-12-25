@@ -5,7 +5,7 @@ const { columns, dataList, showMouseMenu } = useColumns();
 </script>
 
 <template>
-  <pure-table
+  <AtTable
     row-key="id"
     border
     :data="dataList"

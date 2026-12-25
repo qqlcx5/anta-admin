@@ -26,7 +26,7 @@ const columns: TableColumnList = [
 </script>
 
 <template>
-  <pure-table :data="tableDataImage" :columns="columns">
+  <AtTable :data="tableDataImage" :columns="columns">
     <template #video>
       <video
         width="180"
@@ -52,5 +52,5 @@ const columns: TableColumnList = [
         class="size-25"
       />
     </template>
-  </pure-table>
+  </AtTable>
 </template>

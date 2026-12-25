@@ -9,6 +9,6 @@ const { columns, dataList, exportExcel } = useColumns();
     <el-button type="primary" class="mb-5!" @click="exportExcel">
       导出
     </el-button>
-    <pure-table row-key="id" border :data="dataList" :columns="columns" />
+    <AtTable row-key="id" border :data="dataList" :columns="columns" />
   </div>
 </template>

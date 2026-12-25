@@ -3,7 +3,7 @@ import { ref } from "vue";
 import { list } from "./base/list";
 
 defineOptions({
-  name: "PureTable"
+  name: "AtTable"
 });
 
 const selected = ref(0);
@@ -29,11 +29,11 @@ function tabClick({ index }) {
           完全兼容 api 并提供灵活的配置项以及完善的类型提示，不用将代码都写在
           template 里了
           <el-link
-            href="https://github.com/qqlcx5/anta-admin/tree/main/src/components/RePureTable"
+            href="https://github.com/qqlcx5/anta-admin/tree/main/src/components/AtTable"
             target="_blank"
             style="margin: 0 4px 5px; font-size: 16px"
           >
-            PureTable 组件源码
+            AtTable 组件源码
           </el-link>
         </span>
       </div>

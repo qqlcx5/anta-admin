@@ -65,7 +65,7 @@ const onAddItem = () => {
 
 <template>
   <div>
-    <pure-table :data="tableData" :columns="columns" maxHeight="500">
+    <AtTable :data="tableData" :columns="columns" maxHeight="500">
       <template #operation="{ $index }">
         <el-button
           link
@@ -76,7 +76,7 @@ const onAddItem = () => {
           Remove
         </el-button>
       </template>
-    </pure-table>
+    </AtTable>
     <el-button class="w-full mt-4!" @click="onAddItem"> Add Item </el-button>
   </div>
 </template>

@@ -7,7 +7,7 @@ const { loading, columns, dataList, pagination, Empty, onCurrentChange } =
 </script>
 
 <template>
-  <pure-table
+  <AtTable
     row-key="id"
     alignWhole="center"
     showOverflowTooltip
@@ -39,7 +39,7 @@ const { loading, columns, dataList, pagination, Empty, onCurrentChange } =
         :icon="useRenderIcon('ri:search-line')"
       />
     </template>
-  </pure-table>
+  </AtTable>
 </template>
 
 <style lang="scss">

@@ -149,7 +149,7 @@ export type TableProps = {
  * @description 拓展 `element-plus` 的 `table` 属性
  * @see {@link https://element-plus.org/zh-CN/component/table.html#table-%E5%B1%9E%E6%80%A7}
  */
-export interface PureTableProps extends TableProps {
+export interface AtTableProps extends TableProps {
   /** 唯一键，多个表格实例时使用 */
   tableKey?: string | number;
   /** `Table-column` 配置 `该属性为必填属性` */

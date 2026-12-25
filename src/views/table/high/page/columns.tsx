@@ -5,7 +5,7 @@ import type {
   PaginationProps,
   LoadingConfig,
   Align
-} from "@/components/RePureTable";
+} from "@/components/AtTable";
 
 export function useColumns() {
   const dataList = ref([]);

@@ -11,7 +11,7 @@ const { columns, dataList } = useColumns();
         <pre class="w-100"> {{ dataList }}</pre>
       </code>
     </el-scrollbar>
-    <pure-table
+    <AtTable
       class="w-[30vw]!"
       row-key="id"
       border

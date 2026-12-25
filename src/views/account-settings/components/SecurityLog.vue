@@ -3,7 +3,7 @@ import dayjs from "dayjs";
 import { getMineLogs } from "@/api/user";
 import { reactive, ref, onMounted } from "vue";
 import { deviceDetection } from "@/utils";
-import type { PaginationProps } from "@/components/RePureTable";
+import type { PaginationProps } from "@/components/AtTable";
 
 defineOptions({
   name: "SecurityLog"
@@ -76,7 +76,7 @@ onMounted(() => {
 <template>
   <div :class="['min-w-45', deviceDetection() ? 'max-w-full' : 'max-w-[70%]']">
     <h3 class="my-8!">安全日志</h3>
-    <pure-table
+    <AtTable
       row-key="id"
       table-layout="auto"
       :loading="loading"

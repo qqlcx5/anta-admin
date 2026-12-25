@@ -32,7 +32,7 @@ const columns: TableColumnList = [
 
 <template>
   <div>
-    <pure-table
+    <AtTable
       ref="tableRef"
       :data="tableData"
       :columns="columns"

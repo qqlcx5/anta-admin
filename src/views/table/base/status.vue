@@ -27,7 +27,7 @@ const columns: TableColumnList = [
 </script>
 
 <template>
-  <pure-table
+  <AtTable
     :data="tableData"
     :columns="columns"
     :row-class-name="tableRowClassName"

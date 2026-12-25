@@ -62,8 +62,8 @@ const Renderer = defineComponent({
   }
 });
 
-export const PureDescriptions = defineComponent({
-  name: "PureDescriptions",
+export const AtDescriptions = defineComponent({
+  name: "AtDescriptions",
   props: descriptionsProps,
   setup(props: any, { slots, attrs }) {
     const activeCopyIndex = ref(-1);

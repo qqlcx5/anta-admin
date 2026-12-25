@@ -29,7 +29,7 @@ const columns: TableColumnList = [
       <el-radio-button label="auto" value="auto" />
     </el-radio-group>
 
-    <pure-table
+    <AtTable
       :data="tableData"
       :columns="columns"
       :table-layout="tableLayout"

@@ -18,5 +18,5 @@ const columns: TableColumnList = [
 </script>
 
 <template>
-  <pure-table :data="tableData" :columns="columns" border />
+  <AtTable :data="tableData" :columns="columns" border />
 </template>

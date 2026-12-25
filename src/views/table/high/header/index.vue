@@ -12,7 +12,7 @@ const { columns, dataList, onChange } = useColumns();
     <el-button type="primary" class="mb-5!" @click="onChange">
       切换表头
     </el-button>
-    <pure-table
+    <AtTable
       ref="tableRef"
       border
       row-key="id"

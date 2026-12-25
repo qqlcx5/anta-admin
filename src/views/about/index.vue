@@ -73,7 +73,7 @@ Object.keys(devDependencies).forEach(key => {
         </div>
       </template>
       <el-scrollbar>
-        <PureDescriptions border :columns="columns" :column="4" />
+        <AtDescriptions border :columns="columns" :column="4" />
       </el-scrollbar>
     </el-card>
 

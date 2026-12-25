@@ -149,7 +149,7 @@ const {
               </template>
             </el-popconfirm>
           </div>
-          <pure-table
+          <AtTable
             ref="tableRef"
             row-key="id"
             adaptive
@@ -247,7 +247,7 @@ const {
                 </template>
               </el-dropdown>
             </template>
-          </pure-table>
+          </AtTable>
         </template>
       </PureTableBar>
     </div>

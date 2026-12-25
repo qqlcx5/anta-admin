@@ -78,9 +78,9 @@ const columns: TableColumnList = [
 </script>
 
 <template>
-  <pure-table :data="tableData" :columns="columns">
+  <AtTable :data="tableData" :columns="columns">
     <template #content="{ row }">
       <span v-html="row.other[1].more.content" />
     </template>
-  </pure-table>
+  </AtTable>
 </template>

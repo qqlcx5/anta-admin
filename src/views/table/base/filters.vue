@@ -88,7 +88,7 @@ const tableData = [
   <div>
     <el-button @click="resetDateFilter">reset date filter</el-button>
     <el-button @click="clearFilter">reset all filters</el-button>
-    <pure-table
+    <AtTable
       ref="tableRef"
       row-key="date"
       :data="tableData"
@@ -102,6 +102,6 @@ const tableData = [
           {{ row.tag }}
         </el-tag>
       </template>
-    </pure-table>
+    </AtTable>
   </div>
 </template>

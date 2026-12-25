@@ -72,7 +72,7 @@ const {
           </el-form-item>
         </el-form>
 
-        <pure-table
+        <AtTable
           ref="tableRef"
           row-key="id"
           alignWhole="center"

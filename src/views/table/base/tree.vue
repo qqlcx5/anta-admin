@@ -101,7 +101,7 @@ const columns: TableColumnList = [
 
 <template>
   <div>
-    <pure-table
+    <AtTable
       :data="tableData"
       :columns="columns"
       row-key="id"
@@ -109,7 +109,7 @@ const columns: TableColumnList = [
       default-expand-all
       class="mb-6"
     />
-    <pure-table
+    <AtTable
       :data="tableData1"
       :columns="columns"
       row-key="id"

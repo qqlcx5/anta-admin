@@ -18,5 +18,5 @@ const columns: TableColumnList = [
 </script>
 
 <template>
-  <pure-table :data="tableData" :columns="columns" stripe />
+  <AtTable :data="tableData" :columns="columns" stripe />
 </template>

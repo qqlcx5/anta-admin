@@ -17,7 +17,7 @@ const {
 </script>
 
 <template>
-  <pure-table
+  <AtTable
     ref="tableRef"
     border
     adaptive

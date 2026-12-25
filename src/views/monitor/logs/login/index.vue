@@ -122,7 +122,7 @@ const {
             </template>
           </el-popconfirm>
         </div>
-        <pure-table
+        <AtTable
           ref="tableRef"
           row-key="id"
           align-whole="center"

@@ -18,7 +18,7 @@ const columns: TableColumnList = [
 </script>
 
 <template>
-  <pure-table
+  <AtTable
     :data="tableData.concat(tableData).concat(tableData)"
     :columns="columns"
     height="360"

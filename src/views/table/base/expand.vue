@@ -48,7 +48,7 @@ const childColumns: TableColumnList = [
   <div>
     switch parent border: <el-switch v-model="parentBorder" /> switch child
     border: <el-switch v-model="childBorder" />
-    <pure-table
+    <AtTable
       :data="tableDataExpand"
       :columns="columns"
       :border="parentBorder"
@@ -60,13 +60,13 @@ const childColumns: TableColumnList = [
           <p class="mb-2">Address: {{ row.address }}</p>
           <p class="mb-4">Zip: {{ row.zip }}</p>
           <h3>Family</h3>
-          <pure-table
+          <AtTable
             :data="row.family"
             :columns="childColumns"
             :border="childBorder"
           />
         </div>
       </template>
-    </pure-table>
+    </AtTable>
   </div>
 </template>

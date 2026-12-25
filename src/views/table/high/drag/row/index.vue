@@ -11,6 +11,6 @@ const { columns, dataList } = useColumns();
         <pre class="w-175"> {{ dataList }}</pre>
       </code>
     </el-scrollbar>
-    <pure-table row-key="id" :data="dataList" :columns="columns" />
+    <AtTable row-key="id" :data="dataList" :columns="columns" />
   </div>
 </template>

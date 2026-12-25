@@ -1,5 +1,5 @@
 import type { TableColumnCtx } from "element-plus";
-import type { PureTableProps, Align } from "./index";
+import type { AtTableProps, Align } from "./index";
 import type { VNode } from "vue";
 
 export type TableColumnSortOrders = "ascending" | "descending" | null;
@@ -36,7 +36,7 @@ export interface TableColumnScope {
 
 export interface TableColumnRenderer extends TableColumnScope {
   index: number;
-  props: PureTableProps;
+  props: AtTableProps;
   attrs: any;
 }
 

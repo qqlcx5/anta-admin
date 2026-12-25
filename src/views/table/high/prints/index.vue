@@ -11,7 +11,7 @@ const { columns, dataList, print, cellStyle, rowStyle, headerCellStyle } =
   <div>
     <el-button type="primary" class="mb-5!" @click="print"> 打印 </el-button>
     <!-- rowHoverBgColor="transparent" 鼠标经过行时，去掉行的背景色 -->
-    <pure-table
+    <AtTable
       ref="printRef"
       rowHoverBgColor="transparent"
       row-key="id"

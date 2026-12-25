@@ -11,7 +11,7 @@ const { editMap, columns, dataList, onEdit, onSave, onCancel } = useColumns();
         <pre class="w-100"> {{ dataList }}</pre>
       </code>
     </el-scrollbar>
-    <pure-table
+    <AtTable
       row-key="id"
       align-whole="center"
       :header-cell-style="{
@@ -45,6 +45,6 @@ const { editMap, columns, dataList, onEdit, onSave, onCancel } = useColumns();
           </el-button>
         </div>
       </template>
-    </pure-table>
+    </AtTable>
   </div>
 </template>

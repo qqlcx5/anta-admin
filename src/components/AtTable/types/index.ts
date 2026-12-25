@@ -9,7 +9,7 @@ import type {
   TableColumns,
   TableColumn
 } from "./table-column";
-import type { TableProps, PureTableProps, AdaptiveConfig } from "./table-props";
+import type { TableProps, AtTableProps, AdaptiveConfig } from "./table-props";
 import type { TranslatePair, DefaultLanguage, Language } from "./locale";
 import type { LoadingConfig } from "./loading-config";
 import type { PaginationProps } from "./pagination";
@@ -19,7 +19,7 @@ type Size = "large" | "default" | "small";
 type Align = "left" | "center" | "right";
 type Effect = "dark" | "light";
 type Layout = "fixed" | "auto";
-type PureTableInstallOptions = {
+type AtTableInstallOptions = {
   /** 国际化配置。简体中文：`zhCn`、繁体中文：`zhTw`、英语: `en`，也可以传入自定义国际化语言 */
   locale?: DefaultLanguage | Language;
   /** 自适应国际化语言 */
@@ -30,7 +30,7 @@ type PureTableInstallOptions = {
 
 export type {
   TableColumnFilterPlacement,
-  PureTableInstallOptions,
+  AtTableInstallOptions,
   TableColumnSortOrders,
   TableColumnSortable,
   TableColumnRenderer,
@@ -39,7 +39,7 @@ export type {
   TableColumnType,
   PaginationProps,
   DefaultLanguage,
-  PureTableProps,
+  AtTableProps,
   AdaptiveConfig,
   TranslatePair,
   LoadingConfig,

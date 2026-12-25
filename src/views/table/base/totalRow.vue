@@ -127,14 +127,14 @@ const columns1: TableColumnList = [
 </script>
 
 <template>
-  <pure-table
+  <AtTable
     :data="tableData"
     :columns="columns"
     border
     show-summary
     class="mb-6"
   />
-  <pure-table
+  <AtTable
     :data="tableData"
     :columns="columns1"
     border

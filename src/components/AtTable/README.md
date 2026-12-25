@@ -1,8 +1,8 @@
-# Anta Table (PureTable) 表格高阶组件
+# Anta Table (AtTable) 表格高阶组件
 
-`RePureTable` 是 Anta Admin 内置的本地化高阶表格组件，**完全替代了原有的外部依赖库 `@pureadmin/table`**。基于 Element Plus `el-table` 进行深度二次封装，实现数据配置驱动列、JSX/TSX 自定义单元格/表头渲染、分页联动、自适应高度以及国际化支持。
+`ReAtTable` 是 Anta Admin 内置的本地化高阶表格组件，**完全替代了原有的外部依赖库 `@pureadmin/table`**。基于 Element Plus `el-table` 进行深度二次封装，实现数据配置驱动列、JSX/TSX 自定义单元格/表头渲染、分页联动、自适应高度以及国际化支持。
 
-已在全局注册为 `<PureTable />` 与 `<pure-table />`，零 import 直接在任意模板中使用。
+已在全局注册为 `<AtTable />` 与 `<AtTable />`，零 import 直接在任意模板中使用。
 
 ---
 
@@ -23,7 +23,7 @@
 
 ```vue
 <template>
-  <pure-table
+  <AtTable
     row-key="id"
     border
     :data="dataList"
@@ -36,7 +36,7 @@
 
 <script setup lang="tsx">
 import { ref, reactive } from "vue";
-import type { PaginationProps } from "@/components/RePureTable";
+import type { PaginationProps } from "@/components/AtTable";
 
 const dataList = ref([
   { id: 1, name: "用户A", status: 1 },
@@ -78,15 +78,15 @@ const onCurrentChange = (val: number) => {
 
 ## 📚 导出与类型
 
-所有相关类型均可通过 `@/components/RePureTable` 导入：
+所有相关类型均可通过 `@/components/AtTable` 导入：
 
 ```ts
 import {
-  PureTable,
+  AtTable,
   type TableColumns,
   type TableColumnList,
   type PaginationProps,
   type LoadingConfig,
   type AdaptiveConfig
-} from "@/components/RePureTable";
+} from "@/components/AtTable";
 ```

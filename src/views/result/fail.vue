@@ -30,7 +30,7 @@ const { columns } = useColumns();
         <el-button type="primary">返回修改</el-button>
       </template>
     </el-result>
-    <PureDescriptions
+    <AtDescriptions
       :columns="columns"
       title="您提交的内容有如下错误："
       class="p-6 w-[90%] m-auto bg-[#fafafa] dark:bg-[#1d1d1d]"

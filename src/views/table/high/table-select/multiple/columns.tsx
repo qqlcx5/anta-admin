@@ -1,6 +1,6 @@
 import { message } from "@/utils/message";
 import { tableDataEdit } from "../../data";
-import type { PaginationProps } from "@/components/RePureTable";
+import type { PaginationProps } from "@/components/AtTable";
 import { cloneDeep, isAllEmpty } from "@/utils";
 import { type Ref, ref, reactive, watch, nextTick } from "vue";
 

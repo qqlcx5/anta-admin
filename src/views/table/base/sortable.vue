@@ -20,7 +20,7 @@ const columns: TableColumnList = [
 </script>
 
 <template>
-  <pure-table
+  <AtTable
     :data="tableDataSortable"
     :columns="columns"
     :default-sort="{ prop: 'date', order: 'ascending' }"

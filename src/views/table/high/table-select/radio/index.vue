@@ -24,7 +24,7 @@ const {
   >
     <template #empty>
       <div class="m-4">
-        <pure-table
+        <AtTable
           row-key="id"
           alignWhole="center"
           :header-cell-style="{

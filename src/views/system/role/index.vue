@@ -153,7 +153,7 @@ onMounted(() => {
           </el-button>
         </template>
         <template v-slot="{ size, dynamicColumns }">
-          <pure-table
+          <AtTable
             ref="tableRef"
             align-whole="center"
             showOverflowTooltip
@@ -249,7 +249,7 @@ onMounted(() => {
               </template>
             </el-dropdown> -->
             </template>
-          </pure-table>
+          </AtTable>
         </template>
       </PureTableBar>
 

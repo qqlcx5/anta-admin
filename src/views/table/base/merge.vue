@@ -107,14 +107,14 @@ const columns: TableColumnList = [
 
 <template>
   <div>
-    <pure-table
+    <AtTable
       :data="tableData"
       :columns="columns"
       :span-method="arraySpanMethod"
       border
     />
 
-    <pure-table
+    <AtTable
       :data="tableData"
       :columns="columns"
       :span-method="objectSpanMethod"

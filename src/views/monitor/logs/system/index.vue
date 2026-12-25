@@ -114,7 +114,7 @@ const {
             </template>
           </el-popconfirm>
         </div>
-        <pure-table
+        <AtTable
           ref="tableRef"
           row-key="id"
           align-whole="center"
@@ -147,7 +147,7 @@ const {
               详情
             </el-button>
           </template>
-        </pure-table>
+        </AtTable>
       </template>
     </PureTableBar>
   </div>
