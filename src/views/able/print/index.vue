@@ -183,11 +183,7 @@ const tableData: User[] = [
         }"
       >
         <p class="font-medium text-lg text-center">Image</p>
-        <img
-          src="/logo.png"
-          alt="avatars"
-          class="img mt-2.5 m-auto"
-        />
+        <img src="/logo.png" alt="avatars" class="img mt-2.5 m-auto" />
       </el-col>
     </el-row>
   </el-card>

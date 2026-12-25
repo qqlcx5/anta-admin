@@ -38,11 +38,7 @@ function down() {
       </el-link>
     </template>
     <div class="flex flex-wrap">
-      <el-button
-        @click="
-          downloadByOnlineUrl('/logo.png', 'anta-logo.png')
-        "
-      >
+      <el-button @click="downloadByOnlineUrl('/logo.png', 'anta-logo.png')">
         下载在线图片
       </el-button>
 

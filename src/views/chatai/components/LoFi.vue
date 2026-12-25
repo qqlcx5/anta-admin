@@ -20,9 +20,14 @@ onMounted(() => {
   <deep-chat
     ref="chatRef"
     style="
-      border-radius: 10px;
+      background: linear-gradient(
+        135deg,
+        #312e81 0%,
+        #6d28d9 50%,
+        #f472b6 100%
+      );
       border: unset;
-      background: linear-gradient(135deg, #312e81 0%, #6d28d9 50%, #f472b6 100%);
+      border-radius: 10px;
     "
     :messageStyles="{
       default: {

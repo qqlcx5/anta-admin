@@ -425,7 +425,6 @@ export default defineComponent({
       );
     };
 
-    return () =>
-      ssr ? isClient.value && renderAtTable() : renderAtTable();
+    return () => (ssr ? isClient.value && renderAtTable() : renderAtTable());
   }
 });

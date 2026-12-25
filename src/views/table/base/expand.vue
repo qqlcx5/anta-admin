@@ -48,11 +48,7 @@ const childColumns: TableColumnList = [
   <div>
     switch parent border: <el-switch v-model="parentBorder" /> switch child
     border: <el-switch v-model="childBorder" />
-    <AtTable
-      :data="tableDataExpand"
-      :columns="columns"
-      :border="parentBorder"
-    >
+    <AtTable :data="tableDataExpand" :columns="columns" :border="parentBorder">
       <template #expand="{ row }">
         <div class="m-4">
           <p class="mb-2">State: {{ row.state }}</p>

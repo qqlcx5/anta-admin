@@ -29,10 +29,6 @@ const columns: TableColumnList = [
       <el-radio-button label="auto" value="auto" />
     </el-radio-group>
 
-    <AtTable
-      :data="tableData"
-      :columns="columns"
-      :table-layout="tableLayout"
-    />
+    <AtTable :data="tableData" :columns="columns" :table-layout="tableLayout" />
   </div>
 </template>

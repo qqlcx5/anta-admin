@@ -88,12 +88,7 @@ const tableData = [
   <div>
     <el-button @click="resetDateFilter">reset date filter</el-button>
     <el-button @click="clearFilter">reset all filters</el-button>
-    <AtTable
-      ref="tableRef"
-      row-key="date"
-      :data="tableData"
-      :columns="columns"
-    >
+    <AtTable ref="tableRef" row-key="date" :data="tableData" :columns="columns">
       <template #tag="{ row }">
         <el-tag
           :type="row.tag === 'Home' ? null : 'success'"

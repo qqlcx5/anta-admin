@@ -18,8 +18,7 @@ const tableData = [
       { sex: "男" },
       {
         more: {
-          content:
-            '<img width="100" height="100" src="/logo.png">'
+          content: '<img width="100" height="100" src="/logo.png">'
         }
       }
     ],
@@ -31,8 +30,7 @@ const tableData = [
       { sex: "女" },
       {
         more: {
-          content:
-            '<img width="100" height="100" src="/logo.png">'
+          content: '<img width="100" height="100" src="/logo.png">'
         }
       }
     ],
