@@ -43,7 +43,9 @@ async function handleSave() {
 </script>
 
 <template>
-  <div class="bg-bg_color grid grid-cols-1 gap-6 rounded-md p-6 md:grid-cols-[220px_1fr]">
+  <div
+    class="bg-bg_color grid grid-cols-1 gap-6 rounded-md p-6 md:grid-cols-[220px_1fr]"
+  >
     <nav aria-label="设置分组" class="flex flex-col gap-1">
       <button
         v-for="tab in tabs"
@@ -82,7 +84,11 @@ async function handleSave() {
 
         <template v-else-if="activeTab === 'security'">
           <el-form-item label="会话超时时长（分钟）">
-            <el-input-number v-model="form.sessionTimeout" :min="5" :max="1440" />
+            <el-input-number
+              v-model="form.sessionTimeout"
+              :min="5"
+              :max="1440"
+            />
           </el-form-item>
         </template>
 

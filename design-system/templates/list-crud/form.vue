@@ -26,7 +26,10 @@ const rules: FormRules<FormModel> = {
 
 async function validate(): Promise<boolean> {
   if (!formRef.value) return false;
-  return await formRef.value.validate().then(() => true, () => false);
+  return await formRef.value.validate().then(
+    () => true,
+    () => false
+  );
 }
 
 function getValues(): FormModel {

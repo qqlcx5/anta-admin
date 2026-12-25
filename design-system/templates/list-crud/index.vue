@@ -135,10 +135,7 @@ function handleDelete(_row: RowItem) {
         >
           查询
         </el-button>
-        <el-button
-          :icon="useRenderIcon('ep:refresh')"
-          @click="resetSearch"
-        >
+        <el-button :icon="useRenderIcon('ep:refresh')" @click="resetSearch">
           重置
         </el-button>
       </el-form-item>

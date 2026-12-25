@@ -26,7 +26,10 @@ const rules: FormRules = {
 
 async function handleSubmit() {
   if (!formRef.value) return;
-  const ok = await formRef.value.validate().then(() => true, () => false);
+  const ok = await formRef.value.validate().then(
+    () => true,
+    () => false
+  );
   if (!ok) return;
   loading.value = true;
   try {
@@ -44,14 +47,29 @@ async function handleSubmit() {
       class="bg-bg_color w-full max-w-md rounded-xl border border-(--anta-border-color) p-8 shadow-sm"
     >
       <header class="mb-6 text-center">
-        <AtIcon icon="ri:shield-star-line" :size="32" class="text-primary mx-auto mb-2" />
-        <h1 id="login-heading" class="text-text_color_primary text-xl font-semibold">
+        <AtIcon
+          icon="ri:shield-star-line"
+          :size="32"
+          class="text-primary mx-auto mb-2"
+        />
+        <h1
+          id="login-heading"
+          class="text-text_color_primary text-xl font-semibold"
+        >
           Anta Admin
         </h1>
-        <p class="text-text_color_regular mt-1 text-sm">请登录以继续访问工作台</p>
+        <p class="text-text_color_regular mt-1 text-sm">
+          请登录以继续访问工作台
+        </p>
       </header>
 
-      <el-form ref="formRef" :model="form" :rules="rules" size="large" @submit.prevent="handleSubmit">
+      <el-form
+        ref="formRef"
+        :model="form"
+        :rules="rules"
+        size="large"
+        @submit.prevent="handleSubmit"
+      >
         <el-form-item prop="username">
           <el-input
             v-model="form.username"
@@ -76,7 +94,10 @@ async function handleSubmit() {
               placeholder="验证码"
               clearable
             />
-            <ReImageVerify v-model:code="imgCode" class="shrink-0 rounded border border-(--anta-border-color)" />
+            <ReImageVerify
+              v-model:code="imgCode"
+              class="shrink-0 rounded border border-(--anta-border-color)"
+            />
           </div>
         </el-form-item>
         <el-button
