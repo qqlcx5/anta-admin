@@ -7,6 +7,7 @@ const include = [
   "dayjs",
   "axios",
   "pinia",
+  "echarts",
   "vue-i18n",
   "vue-types",
   "js-cookie",

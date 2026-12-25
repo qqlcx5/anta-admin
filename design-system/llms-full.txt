@@ -1,0 +1,1346 @@
+# Anta Admin Design System — Full Specification
+
+> 由 `pnpm ds generate` 自动从 `design-system/`、`src/style/` 与 `.agent/skills/anta-design-system/` 生成，请勿手工编辑。
+
+---
+
+# Anta Design System 总览
+
+基于 Vue 3 + Element Plus + Tailwind CSS v4 + TypeScript 构建的 Agent-Ready 设计系统周边体系。
+
+## 核心原则
+- 单一事实源：组件规范位于 `design-system/components/*.doc.mjs`，主题与 Token 直接从 `src/style/` 实时解析。
+- 模板优先：新页面从 `pnpm ds template <name> --scaffold <target>` 起手，而非空白文件拼装。
+- 先查后写：写任何组件代码前先执行 `pnpm ds component <Name>` 或调用 MCP 工具 `anta_component`。
+- 持续治理：`pnpm ds doctor` 检查一致性与品牌规范，`pnpm ds audit --write` 更新组件质量台账。
+
+---
+
+# Anta Admin Design Token 与主题规范
+
+本项目以 **CSS 自定义属性 + Element Plus 主题变量 + Tailwind CSS v4 `@theme`** 作为唯一样式令牌体系，由 `scripts/anta-ds/lib/registry.mjs` 实时从 `src/style/` 解析，绝不维护两份过期副本。
+
+## 真实源文件
+
+- `src/style/index.scss`：全局 `:root` 自定义 Token（`--anta-transition-duration`、`--anta-border-color`、`--anta-switch-off-color`、`--anta-theme-*`）
+- `src/style/theme.scss`：8 套菜单/导航主题（`html[data-theme="<name>"]`）：`light`、`default`、`saucePurple`、`pink`、`dusk`、`volcano`、`mingQing`、`auroraGreen`
+- `src/style/dark.scss`：`html.dark` 暗色模式变量覆盖（含 Element Plus dark css-vars 与 `--anta-border-color` / `--anta-switch-off-color`）
+- `src/style/tailwind.css`：Tailwind v4 `@theme` 语义映射与 `@utility` 工具类（`flex-c`、`flex-ac`、`flex-bc`、`navbar-bg-hover`、`animate-scale-bounce`）
+- `src/style/element-plus.scss`：Element Plus 与 `.anta-dialog` / `.anta-message` / `.anta-popper` / `.anta-scrollbar` 样式收敛
+
+## 业务代码使用优先级
+
+1. **Tailwind v4 语义类**（首选）：`bg-bg_color`、`text-primary`、`text-text_color_primary`、`text-text_color_regular`、`flex-c`、`flex-bc`。
+2. **Tailwind v4 变量简写**：使用 `bg-(--el-color-primary-light-9)`、`border-(--anta-border-color)`（遵循 `eslint-plugin-better-tailwindcss` 规范，不写冗长的 `[var(...)]`）。
+3. **SCSS/CSS 变量**：`var(--anta-*)`（项目自定义）与 `var(--el-*)`（Element Plus 语义变量）。
+4. **禁止事项**：
+   - 禁止在业务组件或模板中写死 `#fff`、`#000`、`#333`、`#409eff` 等字面色值。
+   - 新增项目级 CSS 变量必须使用 `--anta-` 小写前缀。
+   - 改动视觉样式必须同时验证亮色（`light` / `default`）与暗色（`html.dark`）。
+
+## 实时查看命令
+
+```bash
+pnpm ds theme
+pnpm ds theme auroraGreen
+pnpm ds theme --json
+```
+
+## 实时解析结果（`src/style/`）
+- 主题数量：8（light, default, saucePurple, pink, dusk, volcano, mingQing, auroraGreen）
+- `:root` 自定义 Token：11 项
+- `html.dark` `--anta-*` Token：2 项
+- Tailwind `@theme` 映射：--color-bg_color, --color-primary, --color-text_color_primary, --color-text_color_regular
+- Tailwind `@utility` 工具类：flex-c, flex-ac, flex-bc, navbar-bg-hover, animate-scale-bounce
+
+---
+
+# 多主题与暗色模式
+
+主题通过 `html[data-theme="<name>"]` 驱动，暗色模式通过 `html.dark` 叠加 Element Plus dark CSS variables。
+
+## 可用主题
+- `light`（亮白色）：8 个 `--anta-theme-*` 变量
+- `default`（道奇蓝）：8 个 `--anta-theme-*` 变量
+- `saucePurple`（深紫罗兰色）：8 个 `--anta-theme-*` 变量
+- `pink`（深粉色）：8 个 `--anta-theme-*` 变量
+- `dusk`（猩红色）：8 个 `--anta-theme-*` 变量
+- `volcano`（橙红色）：8 个 `--anta-theme-*` 变量
+- `mingQing`（绿宝石）：8 个 `--anta-theme-*` 变量
+- `auroraGreen`（酸橙绿）：8 个 `--anta-theme-*` 变量
+
+## 规则
+- 业务样式禁止写死黑白灰或品牌色 hex，优先使用 `bg-bg_color`、`text-primary`、`text-text_color_primary`、`text-text_color_regular` 或 `var(--el-*)` / `var(--anta-*)`。
+- 自定义覆盖必须同时检查亮色与 `html.dark` 两种模式。
+
+---
+
+# 统一图标体系（AtIcon / useRenderIcon）
+
+全站仅允许一种图标心智模型：`AtIcon`（模板中使用）与 `useRenderIcon`（脚本/属性/render 函数中使用）。
+
+## 推荐导入
+- 模板内：`<AtIcon icon="ri:search-line" :size="16" />`（已全局注册，无需手动导入）。
+- 按钮/菜单/JSX 属性：`import { useRenderIcon } from "@/components/ReIcon";` + `:icon="useRenderIcon('ep:refresh')"` 或传入 `~icons/*` 组件。
+
+## 支持格式
+- Iconify 标识符（如 `ep:edit`、`ri:search-line`，自动兼容 `/` 写法）。
+- `unplugin-icons` 本地按需组件（如 `import Refresh from "~icons/ep/refresh"`）。
+- Vue 组件、VNode、原始 `<svg>` 字符串（内置 XSS 过滤）、图片 URL。
+
+## 禁区
+- 禁止重新引入已废除的旧图标方案、独立 `iconfont` 字体文件或手动拼接未过滤的 `v-html` SVG。
+
+---
+
+# 页面与区块模板规范
+
+新建后台页面时，优先从以下模板脚手架起手：
+
+- `list-crud`（page）：标准 CRUD 列表页 — 搜索表单 + PureTableBar/AtTable 工具栏与表格 + 分页 + addDialog 新增/编辑弹框 + 权限按钮。
+- `detail-drawer`（block）：详情抽屉展示页 — 搭配 addDrawer 与 AtDescriptions 的记录详情抽屉模板，支持状态标签与快捷操作。
+- `settings-page`（page）：分栏设置中心页 — 左侧分组导航 + 右侧 ElForm 配置表单，适配亮色/暗色与响应式窄屏。
+- `dashboard-overview`（page）：仪表盘概览页 — KPI 统计卡片（ReNormalCountTo）+ 图表占位区 + 最近动态列表。
+- `login-page`（page）：响应式登录页骨架 — 居中卡片登录布局 + ElForm 校验 + ReImageVerify 图形验证码位 + 暗色适配。
+
+## 使用方式
+- 列表：`pnpm ds template --list`
+- 查看：`pnpm ds template <name>`
+- 生成：`pnpm ds template <name> --scaffold src/views/your-module`
+
+---
+
+# 品牌与研发规范
+
+1. 品牌名：`Anta`，产品名：`Anta Admin`。
+2. 前缀规范：新建/迁移组件统一 `At` 前缀；locales key、CSS 变量、Storage key 统一 `anta` 小写前缀。
+3. 零历史残留：代码、注释、文案、文档链接中禁止出现历史品牌名或旧别名。
+4. 单一心智模型：同一功能只保留一种标准实现（如统一使用 `AtIcon` / `useRenderIcon`、`AtDescriptions`、`AtTable`）。
+5. 不为历史兜底，但必须先告知：不留兼容垫片与双轨制，结构变更前先与用户确认。
+
+---
+
+# Anta Admin 组件审计评分细则（Component Audit Rubric）
+
+适配 Vue 3 + Element Plus + Tailwind CSS v4 + `AGENTS.md` 规范的 11 维度加权质量评分体系。
+
+## 权重与维度定义（总权重 100）
+
+| 章节 | Key | 维度 | 权重 | 检查重点 |
+| :--- | :--- | :--- | ---: | :--- |
+| §1 | `accessibility` | 无障碍（Accessibility） | 16 | `aria-*`、`role`、`alt`、`tabindex`、键盘交互（避免仅鼠标可点的 `div`/`span`） |
+| §2 | `theming` | 主题与 Token（Theming） | 14 | 使用 `--anta-*` / `--el-*` / Tailwind `@theme` 语义 Token，暗色适配，避免硬编码色值 |
+| §3 | `publicApi` | 公共 API 与契约 | 14 | 统一 `index.ts` 入口、完整 TS Props 类型、无无效 Vue Prop 写法（如 `Number \|\| String`） |
+| §4 | `behavior` | 行为与状态 | 12 | loading/disabled/error/empty 状态、定时器/监听器卸载清理、严禁直接修改 props |
+| §5a | `designStatic` | 设计规范（静态） | 6 | `!important` 控制、Vue `<style scoped>` 隔离、圆角与层级规范 |
+| §5b | `designRendered` | 设计规范（渲染/人工评审） | 4 | 截图/实机视觉审查（默认 `null`，待人工评审回填；重跑 `audit --write` 会自动保留已有分值） |
+| §6 | `testing` | 测试覆盖 | 8 | 存在对应 `*.spec.*` / `*.test.*` 组件契约测试 |
+| §7 | `codeHealth` | 代码健康（Vue 3 & TS） | 8 | `<script setup lang="ts">` / TSX、控制 `any`、`v-html`/`innerHTML` 安全消毒、零 `console.log`、禁 `withInstall` |
+| §8 | `docs` | 文档与规范 | 8 | `design-system/components/<Name>.doc.mjs` 完整度（简介、Props、示例、Do/Don't）及组件 `README.md` |
+| §9 | `i18n` | 国际化与 RTL | 4 | 接入 `$t` / `useI18n` / `transformI18n`，减少硬编码中文 UI 文案 |
+| §10 | `responsive` | 响应式与触控 | 4 | 弹性布局/断点适配，避免大尺寸固定像素宽度（`>= 400px`）造成窄屏溢出 |
+| §11 | `lifecycle` | 生命周期与品牌对齐 | 2 | 零历史品牌残留、零旧图标别名导出、无独立 `iconfont`、与 `At*` 命名对齐进度 |
+
+## 计分规则
+
+1. 每个适用维度按 **1–5 分** 打分。
+2. 若某维度标记为不适用（`null`，如纯装饰/权限包装组件或尚未进行人工视觉评审的 `§5b`），该维度权重自动剔除，其余适用维度**按比例归一化至 0–100 分**：
+   $$\text{Score} = \text{round}\left(\frac{\sum_{i \in \text{active}} (\text{score}_i / 5) \times w_i}{\sum_{i \in \text{active}} w_i} \times 100\right)$$
+3. 等级映射：
+   - **A**：90–100
+   - **B**：80–89
+   - **C**：70–79
+   - **D**：60–69
+   - **F**：< 60
+4. **Blocking（阻塞项）**：缺少 `index.ts` 入口、无效 Vue Prop 类型声明、缺少 `*.doc.mjs`、出现已废除的 `withInstall` 等问题会标记为 `blocking`。存在阻塞项的组件不应视为“已通过晋升/迁移验收”。
+
+## 台账文件
+
+- 持久化台账：`design-system/component-scores.json`
+- 更新命令：`pnpm ds audit --write`
+- 单组件检查：`pnpm ds audit --component <Name>`
+
+---
+
+# 组件前缀迁移路线（Re* → At*）
+
+当前阶段原则：**暂不动 `src/components/` 代码**，设计系统清单如实反映真实目录与导出，避免虚构不存在的 API。
+
+## 建议分阶段迁移
+1. 阶段一（高频基础组件）：`ReIcon` → `AtIcon`、`RePureTable` → `AtTable`、`RePureTableBar` → `AtTableBar`、`ReDescriptions` → `AtDescriptions`、`ReDialog` → `AtDialog`、`ReDrawer` → `AtDrawer`。
+2. 阶段二（交互与权限）：`ReAuth` → `AtAuth`、`RePerms` → `AtPerms`、`ReSegmented` → `AtSegmented`、`ReText` → `AtText`、`ReCol` → `AtCol`。
+3. 阶段三（业务/媒体组件）：按使用频次迁移其余组件，同步清除旧别名导出并更新 `*.doc.mjs` 与 `llms*.txt`。
+
+每完成一个组件迁移，立即执行 `pnpm ds audit --write && pnpm ds generate && pnpm ds doctor`。
+
+---
+
+# 主题与 CSS 变量 Token（实时解析）
+
+## `:root` Tokens
+- `--anta-transition-duration: 0.3s`
+- `--anta-border-color: rgb(5 5 5 / 6%)`
+- `--anta-switch-off-color: #a6a6a6`
+- `--anta-theme-sub-menu-active-text: initial`
+- `--anta-theme-menu-bg: none`
+- `--anta-theme-menu-hover: none`
+- `--anta-theme-sub-menu-bg: transparent`
+- `--anta-theme-menu-text: initial`
+- `--anta-theme-sidebar-logo: none`
+- `--anta-theme-menu-title-hover: initial`
+- `--anta-theme-menu-active-before: transparent`
+
+## Tailwind v4 `@theme` 映射
+- `--color-bg_color: var(--el-bg-color)`
+- `--color-primary: var(--el-color-primary)`
+- `--color-text_color_primary: var(--el-text-color-primary)`
+- `--color-text_color_regular: var(--el-text-color-regular)`
+
+## Tailwind v4 `@utility`: flex-c, flex-ac, flex-bc, navbar-bg-hover, animate-scale-bounce
+
+---
+
+# 组件 API 规范（28 个）
+
+## AtDescriptions（目标名：AtDescriptions）
+- 路径：`src/components/AtDescriptions`
+- 分类：`data-display` | 全局注册：是 | 迁移状态：`aligned`
+- 导出：`AtDescriptions`
+- 审计得分：77/100 [C]
+- 简介：基于 Element Plus ElDescriptions 的配置化描述列表组件，支持列定义、复制按钮、自定义渲染器与 loading。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `data` | `Array<Record<string, any>>` | `[]` | 描述列表数据源 |
+| `columns` | `Array<DescriptionsColumns>` | `[]` | 列配置（支持 slot、cellRenderer、labelRenderer、copy、hide） |
+| `loading` | `Loading` | `undefined` | 加载态配置（load/text/svg/background） |
+| `align` | `"left" | "center" | "right"` | `undefined` | 内容对齐方式 |
+| `labelAlign` | `"left" | "center" | "right"` | `undefined` | 标签对齐方式 |
+
+### Slots
+- `动态插槽（由 column.slot 指定）`：自定义单元格内容渲染
+
+### Do
+- 新代码统一使用全局注册的 <AtDescriptions>
+- 字段渲染复杂时使用 column.slot 或 cellRenderer
+
+### Don't
+- 禁止在新代码中使用任何已废弃的历史组件名别名
+
+### 示例
+```vue
+<script setup lang="ts">
+const data = [{ name: "Anta Admin", version: "7.0.0" }];
+const columns = [
+  { label: "产品名称", prop: "name" },
+  { label: "版本", prop: "version", copy: true }
+];
+</script>
+
+<template>
+  <AtDescriptions :data="data" :columns="columns" border :column="2" />
+</template>
+```
+
+## AtTable（目标名：AtTable）
+- 路径：`src/components/AtTable`
+- 分类：`data-display` | 全局注册：是 | 迁移状态：`aligned`
+- 导出：`AtTable`
+- 审计得分：87/100 [B]
+- 简介：基于 Element Plus ElTable 的本地化增强表格组件，内置列配置、分页、自适应视口高度（adaptive）与国际化。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `tableKey` | `string | number` | `"0"` | 多表格同页实例标识 |
+| `columns` | `Array<TableColumns>` | `[]` | 列定义数组（支持 slot、cellRenderer、hide、fixed） |
+| `loading` | `boolean` | `false` | 加载态开关 |
+| `loadingConfig` | `LoadingConfig` | `{}` | 加载指示器配置 |
+| `alignWhole` | `Align` | `"left"` | 全局单元格对齐方式 |
+| `headerAlign` | `Align` | `""` | 表头对齐方式 |
+| `showOverflowTooltip` | `boolean | Record<string, any>` | `false` | 超长省略提示 |
+| `rowHoverBgColor` | `string` | `""` | 行悬停背景色（建议传 CSS 变量） |
+| `pagination` | `PaginationProps` | `{ total: 0, pageSize: 5, align: "right", ... }` | 内建分页配置 |
+| `adaptive` | `boolean` | `false` | 是否自动撑满剩余视口高度 |
+| `adaptiveConfig` | `AdaptiveConfig` | `{ offsetBottom: 96, fixHeader: true, timeout: 60, zIndex: 3 }` | 自适应高度配置 |
+| `locale` | `DefaultLanguage | Language` | `""` | 表格内置语言包（其余 ElTable Props 全量透传） |
+
+### Events
+- `page-size-change`（`number`）：每页条数变化
+- `page-current-change`（`number`）：页码变化
+- `selection-change`（`any[]`）：多选变化
+
+### Slots
+- `operation`：操作列插槽
+- `动态插槽（由 column.slot 指定）`：自定义列渲染
+
+### Do
+- 与 PureTableBar 搭配构建标准 CRUD 列表页
+- 优先使用 adaptive 自适应视口高度
+
+### Don't
+- 不要在表格外部再重复包裹一套手动 ElPagination 与 resize 监听
+
+### 示例
+```vue
+<script setup lang="ts">
+const dataList = [{ id: 1, name: "示例条目" }];
+const columns = [
+  { label: "ID", prop: "id", width: 80 },
+  { label: "名称", prop: "name" }
+];
+</script>
+
+<template>
+  <AtTable :data="dataList" :columns="columns" adaptive border />
+</template>
+```
+
+## ReAnimateSelector（目标名：AtAnimateSelector）
+- 路径：`src/components/ReAnimateSelector`
+- 分类：`forms` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`ReAnimateSelector`
+- 审计得分：80/100 [B]
+- 简介：基于 animate.css 的动画效果可视化选择器，支持关键词筛选与 v-model 双向绑定。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `placeholder` | `string` | `"请选择动画"` | 选择器占位文案 |
+| `modelValue` | `string` | `undefined` | 当前选中的 animate.css 类名（通过 defineModel 支持 v-model） |
+
+### Events
+- `update:modelValue`（`string`）：选中或清空动画时触发
+
+### Do
+- 使用 v-model 绑定动画名称
+- 配合 Element Plus 表单项校验使用
+
+### Don't
+- 不要在组件外重复维护全量 animate.css 名称数组
+
+### 示例
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { ReAnimateSelector } from "@/components/ReAnimateSelector";
+
+const animate = ref("fadeIn");
+</script>
+
+<template>
+  <ReAnimateSelector v-model="animate" placeholder="请选择入场动画" />
+</template>
+```
+
+## ReAuth（目标名：AtAuth）
+- 路径：`src/components/ReAuth`
+- 分类：`permissions` | 全局注册：是 | 迁移状态：`pending`
+- 导出：`Auth`
+- 审计得分：82/100 [B]
+- 简介：基于路由级按钮权限（hasAuth）的条件渲染组件，已全局注册为 <Auth>。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `value` | `string | string[]` | `[]` | 所需按钮权限标识或标识数组 |
+
+### Slots
+- `default`：拥有权限时渲染的子节点
+
+### Do
+- 直接使用全局注册的 <Auth value="btn_add">
+- 与 v-auth 指令二选一保持页面风格统一
+
+### Don't
+- 不要仅靠 CSS display:none 隐藏受权限保护的操作按钮
+
+### 示例
+```vue
+<template>
+  <Auth value="btn_add">
+    <el-button type="primary">新增</el-button>
+  </Auth>
+</template>
+```
+
+## ReBarcode（目标名：AtBarcode）
+- 路径：`src/components/ReBarcode`
+- 分类：`data-display` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`ReBarcode`
+- 审计得分：82/100 [B]
+- 简介：基于 JsBarcode 的条形码渲染组件，支持 canvas/svg/img 等输出标签。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `tag` | `string` | `"canvas"` | 渲染标签名（如 canvas、svg、img） |
+| `text` | `string` | `null` | 条形码编码文本 |
+| `options` | `Record<string, any>` | `{}` | JsBarcode 配置对象 |
+| `type` | `string` | `"CODE128"` | 条码格式（优先级高于 options.format） |
+
+### Do
+- 在展示条码时同步显示可读的编号文本
+
+### Don't
+- 当前实现仅在 onMounted 绘制，动态变更 text 时需通过 :key 重建
+
+### 示例
+```vue
+<script setup lang="ts">
+import { ReBarcode } from "@/components/ReBarcode";
+</script>
+
+<template>
+  <ReBarcode text="ANTA-2026-0001" type="CODE128" />
+</template>
+```
+
+## ReCol（目标名：AtCol）
+- 路径：`src/components/ReCol`
+- 分类：`layout` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`default (ReCol)`
+- 审计得分：79/100 [C]
+- 简介：对 Element Plus ElCol 的等比响应式封装，将单个 value 同步映射到 xs/sm/md/lg/xl。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `value` | `number` | `24` | 统一应用到 xs/sm/md/lg/xl 五个断点的栅格列数 |
+
+### Slots
+- `default`：栅格内容区域（其余 ElCol attrs 自动透传）
+
+### Do
+- 在需要各断点保持相同列宽的表单栅格中使用
+- 不同断点需不同列宽时直接使用 <el-col>
+
+### Don't
+- 不要嵌套无意义的空白 <ReCol>
+
+### 示例
+```vue
+<script setup lang="ts">
+import ReCol from "@/components/ReCol";
+</script>
+
+<template>
+  <el-row :gutter="16">
+    <ReCol :value="12"><el-input placeholder="左列" /></ReCol>
+    <ReCol :value="12"><el-input placeholder="右列" /></ReCol>
+  </el-row>
+</template>
+```
+
+## ReCountTo（目标名：AtCountTo）
+- 路径：`src/components/ReCountTo`
+- 分类：`data-display` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`ReNormalCountTo`, `ReboundCountTo`
+- 审计得分：79/100 [C]
+- 简介：数字滚动组件集，提供普通缓动计数（ReNormalCountTo）与回弹滚轮数字（ReboundCountTo）。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `startVal` | `number` | `0` | ReNormalCountTo 起始值 |
+| `endVal` | `number` | `2020` | ReNormalCountTo 目标值 |
+| `duration` | `number` | `1300` | 动画持续时间（ms） |
+| `autoplay` | `boolean` | `true` | 是否自动开始 |
+| `decimals` | `number` | `0` | 小数位数（需 >= 0） |
+| `separator` | `string` | `","` | 千分位分隔符 |
+| `prefix` | `string` | `""` | 前缀文本 |
+| `suffix` | `string` | `""` | 后缀文本 |
+| `useEasing` | `boolean` | `true` | 是否启用缓动函数 |
+| `i` | `number (0-9)` | `0` | ReboundCountTo 目标个位数字 |
+| `delay` | `number` | `1` | ReboundCountTo 延迟时间（s） |
+| `blur` | `number` | `2` | ReboundCountTo 滚动模糊度 |
+
+### Events
+- `mounted`（`void`）：ReNormalCountTo 挂载完成后触发
+- `callback`（`void`）：计数动画结束后触发
+
+### Do
+- 用于仪表盘 KPI 统计指标展示
+
+### Don't
+- 不要在表格高频更新列中大量挂载动画计数器
+
+### 示例
+```vue
+<script setup lang="ts">
+import { ReNormalCountTo } from "@/components/ReCountTo";
+</script>
+
+<template>
+  <ReNormalCountTo :start-val="0" :end-val="12860" :duration="1200" prefix="¥" />
+</template>
+```
+
+## ReCropper（目标名：AtCropper）
+- 路径：`src/components/ReCropper`
+- 分类：`media` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`ReCropper`
+- 审计得分：84/100 [B]
+- 简介：基于 Cropper.js 的图片裁剪组件，支持圆形/矩形裁剪与右键功能菜单。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `src` * | `string` | `—` | 待裁剪图片地址 |
+| `alt` | `string` | `undefined` | 图片替代文本 |
+| `circled` | `boolean` | `false` | 是否启用圆形裁剪预览 |
+| `isClose` | `boolean` | `true` | 点击裁剪区是否关闭右键菜单 |
+| `realTimePreview` | `boolean` | `true` | 是否实时输出裁剪结果 |
+| `height` | `string | number` | `"360px"` | 裁剪区高度 |
+| `crossorigin` | `"" | "anonymous" | "use-credentials"` | `undefined` | 图片跨域策略 |
+
+### Events
+- `cropper`（`{ base64, blob, info }`）：裁剪变化时输出最新图像数据
+- `readied`（`Cropper`）：裁剪器初始化完成时触发
+
+### Do
+- 传入明确 alt 与跨域策略 crossorigin="anonymous"（如涉 CDN 图片）
+
+### Don't
+- 不要忽略裁剪结果体积限制直接上传大图 base64
+
+### 示例
+```vue
+<script setup lang="ts">
+import { ReCropper } from "@/components/ReCropper";
+
+function onCropper(payload: { base64: string; blob: Blob }) {
+  console.info(payload.blob.size);
+}
+</script>
+
+<template>
+  <ReCropper src="/avatar.png" alt="用户头像" circled @cropper="onCropper" />
+</template>
+```
+
+## ReCropperPreview（目标名：AtCropperPreview）
+- 路径：`src/components/ReCropperPreview`
+- 分类：`media` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`ReCropperPreview`
+- 审计得分：83/100 [B]
+- 简介：基于 ReCropper 与 ElPopover 的头像裁剪与实时预览组合组件。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `imgSrc` | `string` | `undefined` | 待裁剪图片源地址 |
+
+### Events
+- `cropper`（`{ base64, blob, info }`）：转发裁剪结果
+
+### Do
+- 在关闭外层弹框前调用 ref.hidePopover()
+
+### Don't
+- 不要在无容器宽度的隐藏节点内直接挂载裁剪预览
+
+### 示例
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { ReCropperPreview } from "@/components/ReCropperPreview";
+
+const previewRef = ref();
+</script>
+
+<template>
+  <ReCropperPreview ref="previewRef" img-src="/avatar.png" />
+</template>
+```
+
+## ReDialog（目标名：AtDialog）
+- 路径：`src/components/ReDialog`
+- 分类：`feedback` | 全局注册：是 | 迁移状态：`pending`
+- 导出：`ReDialog`, `dialogStore`, `addDialog`, `closeDialog`, `updateDialog`, `closeAllDialog`
+- 审计得分：84/100 [B]
+- 简介：命令式全局弹窗系统（已在 src/App.vue 挂载），通过 addDialog / closeDialog 管理嵌套弹窗与确认按钮 loading。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `title` | `string` | `undefined` | 弹窗标题（DialogOptions） |
+| `width` | `string | number` | `"50%"` | 弹窗宽度 |
+| `fullscreen` | `boolean` | `false` | 是否默认全屏 |
+| `fullscreenIcon` | `boolean` | `false` | 是否显示全屏切换图标 |
+| `hideFooter` | `boolean` | `false` | 是否隐藏底部操作区 |
+| `sureBtnLoading` | `boolean` | `false` | 点击确定后是否展示 loading |
+| `contentRenderer` | `({ options, index }) => VNode | Component` | `undefined` | 内容渲染函数 |
+| `headerRenderer` | `({ close, titleId, titleClass }) => VNode | Component` | `undefined` | 自定义头部渲染函数 |
+| `beforeSure` | `(done, { options, index, closeLoading }) => void` | `undefined` | 确定按钮拦截回调 |
+| `closeCallBack` | `({ options, index, args }) => void` | `undefined` | 关闭回调 |
+
+### 函数式 / Hook API
+- `addDialog(options)`：打开一个新弹窗，支持嵌套与 openDelay
+- `closeDialog(options, index, args?)`：关闭指定索引的弹窗
+- `updateDialog(value, key = "title", index = 0)`：动态更新弹窗属性
+- `closeAllDialog()`：清空并关闭全部弹窗
+
+### Do
+- CRUD 新增/编辑弹框优先采用 addDialog + 表单子组件模式
+- 提交前在 beforeSure 内校验表单后再调用 done()
+
+### Don't
+- 不要在业务页重复挂载多个 <ReDialog /> 实例
+- 不要绕过 closeDialog 直接 splice dialogStore
+
+### 示例
+```vue
+<script setup lang="ts">
+import { h } from "vue";
+import { addDialog } from "@/components/ReDialog";
+
+function openForm() {
+  addDialog({
+    title: "新增配置",
+    width: "480px",
+    contentRenderer: () => h("p", "在此渲染表单组件"),
+    beforeSure: done => done()
+  });
+}
+</script>
+
+<template>
+  <el-button type="primary" @click="openForm">打开弹窗</el-button>
+</template>
+```
+
+## ReDrawer（目标名：AtDrawer）
+- 路径：`src/components/ReDrawer`
+- 分类：`feedback` | 全局注册：是 | 迁移状态：`pending`
+- 导出：`ReDrawer`, `drawerStore`, `addDrawer`, `closeDrawer`, `updateDrawer`, `closeAllDrawer`
+- 审计得分：84/100 [B]
+- 简介：命令式全局抽屉系统，支持嵌套抽屉、自定义渲染器、方向控制与关闭拦截。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `visible` | `boolean` | `false` | 抽屉显示状态（DrawerOptions） |
+| `appendToBody` | `boolean` | `false` | 嵌套抽屉必须为 true |
+| `appendTo` | `string` | `"body"` | 挂载目标节点选择器 |
+| `lockScroll` | `boolean` | `true` | 是否锁定背景滚动 |
+| `closeOnClickModal` | `boolean` | `true` | 点击遮罩是否关闭 |
+| `closeOnPressEscape` | `boolean` | `true` | 按 ESC 是否关闭 |
+| `beforeClose` | `(done) => void` | `undefined` | 关闭前拦截钩子 |
+
+### 函数式 / Hook API
+- `addDrawer(options)`：打开一个抽屉
+- `closeDrawer(options, index, args?)`：关闭指定索引的抽屉
+- `updateDrawer(value, key = "title", index = 0)`：动态更新抽屉属性
+- `closeAllDrawer()`：清空并关闭全部抽屉
+
+### Do
+- 详情预览、复杂筛选面板优先使用 addDrawer
+
+### Don't
+- 嵌套抽屉时不要遗漏 appendToBody: true
+
+### 示例
+```vue
+<script setup lang="ts">
+import { h } from "vue";
+import { addDrawer } from "@/components/ReDrawer";
+
+function openDetail() {
+  addDrawer({
+    title: "记录详情",
+    size: "42%",
+    contentRenderer: () => h("p", "在此渲染 AntaDescriptions 或详情表单")
+  });
+}
+</script>
+
+<template>
+  <el-button @click="openDetail">查看详情</el-button>
+</template>
+```
+
+## ReFlicker（目标名：AtFlicker）
+- 路径：`src/components/ReFlicker`
+- 分类：`feedback` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`useRenderFlicker`
+- 审计得分：86/100 [B]
+- 简介：函数式圆点/方形呼吸闪烁指示器，适合状态徽标与在线提示。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `width` | `string` | `"12px"` | 指示点宽度 |
+| `height` | `string` | `"12px"` | 指示点高度 |
+| `borderRadius` | `number | string` | `"50%"` | 圆角（0 为方形，50% 为圆形） |
+| `background` | `string` | `"var(--el-color-primary)"` | 指示点颜色 |
+| `scale` | `number | string` | `"2"` | 扩散动画缩放倍数 |
+
+### 函数式 / Hook API
+- `useRenderFlicker(attrs?)`：返回一个渲染闪烁指示点的 Vue 组件
+
+### Do
+- 传入语义化 CSS 变量（如 var(--el-color-success)）表达状态
+
+### Don't
+- 不要单独用闪烁颜色表达关键告警，需配合文字标签
+
+### 示例
+```vue
+<script setup lang="ts">
+import { useRenderFlicker } from "@/components/ReFlicker";
+const OnlineDot = useRenderFlicker({ background: "var(--el-color-success)" });
+</script>
+
+<template>
+  <span class="inline-flex items-center gap-2">
+    <OnlineDot />
+    <span>运行中</span>
+  </span>
+</template>
+```
+
+## ReFlop（目标名：AtFlop）
+- 路径：`src/components/ReFlop`
+- 分类：`data-display` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`ReFlop`
+- 审计得分：74/100 [C]
+- 简介：机械翻牌式实时时钟展示组件（时/分/秒 6 位翻牌器），卸载时自动清理定时器。
+
+### Do
+- 用于监控大屏或欢迎页时间装饰
+
+### Don't
+- 不要在同一页面密集重复挂载多个实时定时器实例
+
+### 示例
+```vue
+<script setup lang="ts">
+import { ReFlop } from "@/components/ReFlop";
+</script>
+
+<template>
+  <ReFlop />
+</template>
+```
+
+## ReFlowChart（目标名：AtFlowChart）
+- 路径：`src/components/ReFlowChart`
+- 分类：`visualization` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`Control`, `NodePanel`, `DataDialog`
+- 审计得分：88/100 [B]
+- 简介：基于 LogicFlow 的流程图辅助组件集，含画布工具栏（Control）、节点拖拽面板（NodePanel）与 JSON 数据弹窗（DataDialog）。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `lf` | `LogicFlow | null` | `null` | Control / NodePanel 绑定的 LogicFlow 实例 |
+| `nodeList` | `Array<any> | null` | `null` | NodePanel 左侧可拖拽节点清单 |
+| `graphData` | `Record<string, any>` | `undefined` | DataDialog 展示的图数据对象 |
+
+### Events
+- `catData`（`void`）：Control 点击查看数据时触发
+
+### Do
+- 与 @logicflow/core 实例协同使用
+
+### Don't
+- 不要在未初始化 lf 实例时调用 NodePanel 拖拽事件
+
+### 示例
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { Control, NodePanel } from "@/components/ReFlowChart";
+
+const lf = ref(null);
+</script>
+
+<template>
+  <div class="relative h-[500px]">
+    <Control :lf="lf" />
+    <NodePanel :lf="lf" :node-list="[]" />
+  </div>
+</template>
+```
+
+## ReIcon（目标名：AtIcon）
+- 路径：`src/components/ReIcon`
+- 分类：`foundations` | 全局注册：是 | 迁移状态：`partial`
+- 导出：`AtIcon`, `useRenderIcon`, `IconSelect`
+- 审计得分：86/100 [B]
+- 简介：全站统一图标体系：模板组件 <AtIcon>、脚本/属性渲染 Hook useRenderIcon()（内置 SVG XSS 过滤与组件缓存）以及图标选择器 <IconSelect>。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `icon` | `string | Component | VNode` | `undefined` | Iconify 标识（如 ep:edit、ri:search-line，兼容斜杠写法）、Vue 组件、原始 <svg> 或图片 URL |
+| `size` | `number | string` | `undefined` | 图标尺寸（数值按 px 处理） |
+| `color` | `string` | `undefined` | 图标颜色（建议传 CSS 变量） |
+| `inline` | `boolean` | `false` | 是否以 inline-flex 居中内联展示 |
+| `rotate` | `number | string` | `undefined` | 旋转角度（如 90、180） |
+
+### 函数式 / Hook API
+- `useRenderIcon(icon, attrs?)`：统一图标渲染函数，返回可传给 ElButton :icon、菜单或 JSX 的 Vue Component
+
+### Do
+- 模板统一使用全局注册的 <AtIcon icon="ri:search-line" />
+- 按钮/菜单 :icon 属性统一使用 useRenderIcon()
+- 高频图标优先使用 ~icons/* 按需导入组件
+
+### Don't
+- 禁止使用任何旧图标别名导出或引入独立 iconfont 字体文件
+- 禁止直接用 v-html 渲染未过滤的 SVG 字符串
+
+### 示例
+```vue
+<script setup lang="ts">
+import { useRenderIcon } from "@/components/ReIcon";
+import Refresh from "~icons/ep/refresh";
+</script>
+
+<template>
+  <AtIcon icon="ri:search-line" :size="18" inline />
+  <el-button type="primary" :icon="useRenderIcon(Refresh)">刷新</el-button>
+</template>
+```
+
+## ReImageVerify（目标名：AtImageVerify）
+- 路径：`src/components/ReImageVerify`
+- 分类：`forms` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`ReImageVerify`
+- 审计得分：85/100 [B]
+- 简介：前端 Canvas 图形验证码组件，点击画布刷新并通过 v-model:code 同步当前验证码。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `code` | `string` | `""` | 双向绑定的验证码字符串（配合 v-model:code） |
+
+### Events
+- `update:code`（`string`）：生成或刷新验证码时同步输出
+
+### 函数式 / Hook API
+- `ref.getImgCode()`：手动刷新并重绘图形验证码
+
+### Do
+- 仅用于演示或配合后端校验流程
+
+### Don't
+- 不要在生产鉴权场景仅依赖前端 Canvas 验证码
+
+### 示例
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { ReImageVerify } from "@/components/ReImageVerify";
+
+const imgCode = ref("");
+</script>
+
+<template>
+  <ReImageVerify v-model:code="imgCode" />
+</template>
+```
+
+## ReMap（目标名：AtMap）
+- 路径：`src/components/ReMap`
+- 分类：`visualization` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`Amap`
+- 审计得分：78/100 [C]
+- 简介：基于 @amap/amap-jsapi-loader 的高德地图封装组件，含点聚合与加载态。
+
+### Do
+- 确认已在平台配置中注入有效高德 Key 与安全密钥
+
+### Don't
+- 不要在未配置 Key 的离线/受限环境中阻塞主流程
+
+### 示例
+```vue
+<script setup lang="ts">
+import { Amap } from "@/components/ReMap";
+</script>
+
+<template>
+  <div class="h-[400px] w-full">
+    <Amap />
+  </div>
+</template>
+```
+
+## RePerms（目标名：AtPerms）
+- 路径：`src/components/RePerms`
+- 分类：`permissions` | 全局注册：是 | 迁移状态：`pending`
+- 导出：`Perms`
+- 审计得分：82/100 [B]
+- 简介：基于角色权限字符串（hasPerms）的条件渲染组件，已全局注册为 <Perms>。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `value` | `string | string[]` | `[]` | 所需权限码或权限码数组 |
+
+### Slots
+- `default`：拥有权限时渲染的子节点
+
+### Do
+- 直接使用全局注册的 <Perms value="user:edit">
+
+### Don't
+- 不要同时混用前端隐藏与无后端校验的敏感接口调用
+
+### 示例
+```vue
+<template>
+  <Perms value="user:edit">
+    <el-button link type="primary">编辑</el-button>
+  </Perms>
+</template>
+```
+
+## RePureTableBar（目标名：AtTableBar）
+- 路径：`src/components/RePureTableBar`
+- 分类：`data-display` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`PureTableBar`
+- 审计得分：82/100 [B]
+- 简介：搭配 PureTable 的工具栏组件，内置刷新、密度切换、列显隐/固定/拖拽排序、全屏与树表展开折叠。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `title` | `string` | `$t("tableBar.antaList")` | 工具栏左侧标题 |
+| `tableRef` | `any` | `undefined` | 树形表格展开/折叠所需的表格 ref |
+| `columns` | `TableColumnList` | `[]` | 与 PureTable 同步的列配置数组 |
+| `isExpandAll` | `boolean` | `true` | 树表默认是否全展开 |
+| `tableKey` | `string | number` | `"0"` | 同页多表格实例唯一标识 |
+
+### Events
+- `refresh`（`void`）：点击刷新按钮时触发
+- `fullscreen`（`boolean`）：切换全屏状态时触发
+
+### Slots
+- `default`：作用域插槽 { size, dynamicColumns }，内嵌 <pure-table>
+- `title`：自定义标题区
+- `buttons`：右上角业务操作按钮区（如新增、导出）
+
+### Do
+- 通过默认作用域插槽接收 { size, dynamicColumns } 透传给 <pure-table>
+
+### Don't
+- 不要在 PureTableBar 外另写重复的列显示/密度工具条
+
+### 示例
+```vue
+<script setup lang="ts">
+import { PureTableBar } from "@/components/RePureTableBar";
+const columns = [{ label: "名称", prop: "name" }];
+</script>
+
+<template>
+  <PureTableBar title="数据列表" :columns="columns" @refresh="() => {}">
+    <template #default="{ size, dynamicColumns }">
+      <pure-table :size="size" :columns="dynamicColumns" :data="[]" />
+    </template>
+  </PureTableBar>
+</template>
+```
+
+## ReQrcode（目标名：AtQrcode）
+- 路径：`src/components/ReQrcode`
+- 分类：`data-display` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`ReQrcode`
+- 审计得分：78/100 [C]
+- 简介：基于 qrcode 的二维码组件，支持 canvas/img 输出、中心 Logo、失效遮罩与点击刷新。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `tag` | `"canvas" | "img"` | `"canvas"` | 渲染标签（img 模式不支持 logo 嵌套） |
+| `text` | `string | Recordable[]` | `null` | 二维码内容 |
+| `options` | `QRCodeRenderersOptions` | `{}` | qrcode 库配置项 |
+| `width` | `number` | `200` | 二维码尺寸（px） |
+| `logo` | `string | Partial<QrcodeLogo>` | `""` | 中心 logo 地址或配置对象 |
+| `disabled` | `boolean` | `false` | 是否标记为过期并展示遮罩 |
+| `disabledText` | `string` | `""` | 过期遮罩提示文本 |
+
+### Events
+- `done`（`string`）：生成完成
+- `click`（`void`）：点击二维码
+- `disabled-click`（`void`）：过期状态下点击刷新
+
+### Do
+- 涉及扫码登录时使用 disabled + disabledText + @disabled-click 处理过期刷新
+
+### Don't
+- 不要在 tag="img" 时传入 logo 配置
+
+### 示例
+```vue
+<script setup lang="ts">
+import { ReQrcode } from "@/components/ReQrcode";
+</script>
+
+<template>
+  <ReQrcode text="https://example.com" :width="180" />
+</template>
+```
+
+## ReSeamlessScroll（目标名：AtSeamlessScroll）
+- 路径：`src/components/ReSeamlessScroll`
+- 分类：`data-display` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`ReSeamlessScroll`
+- 审计得分：76/100 [C]
+- 简介：无缝滚动列表容器组件，支持悬停暂停、单步停顿与多方向滚动。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `data` | `unknown[]` | `undefined` | 滚动列表数据 |
+| `classOption` | `Record<string, any>` | `undefined` | 滚动参数（step、direction、hoverStop、key 等） |
+
+### Events
+- `scrollEnd`（`void`）：滚动一轮结束时触发
+
+### Slots
+- `default`：列表内容
+
+### Do
+- 同页多实例时为 classOption 显式传入唯一 key
+
+### Don't
+- 不要在可编辑表单列表上启用自动无缝滚动
+
+### 示例
+```vue
+<script setup lang="ts">
+import { ReSeamlessScroll } from "@/components/ReSeamlessScroll";
+const list = ["通知 1", "通知 2", "通知 3"];
+</script>
+
+<template>
+  <ReSeamlessScroll :data="list" :class-option="{ key: 1, step: 0.5 }" class="h-32 overflow-hidden">
+    <div v-for="item in list" :key="item">{{ item }}</div>
+  </ReSeamlessScroll>
+</template>
+```
+
+## ReSegmented（目标名：AtSegmented）
+- 路径：`src/components/ReSegmented`
+- 分类：`forms` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`ReSegmented`
+- 审计得分：85/100 [B]
+- 简介：分段控制器组件，支持图标、Tooltip、禁用态、块级拉伸与暗色模式（.anta-segmented）。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `options` | `Array<OptionsType>` | `[]` | 分段选项数组（label、icon、iconAttrs、value、disabled、tip） |
+| `modelValue` | `number | string` | `"0"` | 当前选中索引（传 number 类型时为响应式受控） |
+| `block` | `boolean` | `false` | 是否撑满父容器宽度 |
+| `size` | `"small" | "default" | "large"` | `undefined` | 控件尺寸 |
+| `disabled` | `boolean` | `false` | 是否全局禁用 |
+| `resize` | `boolean` | `false` | 内容变化时是否监听容器尺寸重算滑块 |
+
+### Events
+- `update:modelValue`（`number`）：受控模式下更新选中索引
+- `change`（`{ index, option }`）：选中项变更时触发
+
+### Do
+- 使用 v-model 绑定 number 索引实现受控切换
+- 图标字段使用 useRenderIcon 兼容格式
+
+### Don't
+- 不要把非 number 值当作受控 v-model 传入
+
+### 示例
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import ReSegmented, { type OptionsType } from "@/components/ReSegmented";
+
+const active = ref(0);
+const options: OptionsType[] = [
+  { label: "日", value: "day" },
+  { label: "周", value: "week" },
+  { label: "月", value: "month" }
+];
+</script>
+
+<template>
+  <ReSegmented v-model="active" :options="options" />
+</template>
+```
+
+## ReSelector（目标名：AtSelector）
+- 路径：`src/components/ReSelector`
+- 分类：`forms` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`ReSelector`
+- 审计得分：65/100 [D]
+- 简介：区间滑块/刻度点选择器组件，支持回显与禁用态。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `HsKey` | `number | string` | `0` | 实例键（源码中 `Number || String` 写法待审计修复为 `[Number, String]`） |
+| `disabled` | `boolean` | `false` | 是否禁用 |
+| `value` | `number` | `0` | 当前值 |
+| `max` | `number[]` | `[1..10]` | 刻度数组 |
+| `echo` | `number[]` | `[]` | 回显起止索引（长度须为 2） |
+
+### Events
+- `selectedVal`（`Record<string, any>`）：选中区间变化时触发
+
+### Do
+- 传入长度固定为 2 的 echo 索引数组回显
+
+### Don't
+- 不要在迁移前向 HsKey 依赖字符串运行时校验
+
+### 示例
+```vue
+<script setup lang="ts">
+import { ReSelector } from "@/components/ReSelector";
+</script>
+
+<template>
+  <ReSelector :echo="[1, 4]" @selected-val="val => console.info(val)" />
+</template>
+```
+
+## ReSplitPane（目标名：AtSplitPane）
+- 路径：`src/components/ReSplitPane`
+- 分类：`layout` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`default (index.tsx)`
+- 审计得分：73/100 [C]
+- 简介：可拖拽调整比例的双栏分屏容器，支持水平（horizontal）与垂直（vertical）分割。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `splitSet` * | `{ minPercent: number; defaultPercent: number; split: "vertical" | "horizontal" }` | `undefined` | 分割方向与最小/默认占比配置 |
+
+### Events
+- `resize`（`number`）：拖拽调整分割比例时触发
+
+### Slots
+- `paneL`：左侧或上侧面板
+- `paneR`：右侧或下侧面板
+
+### Do
+- 直接从 @/components/ReSplitPane/index.tsx 导入并显式指定 splitSet
+
+### Don't
+- 不要依赖该目录下的 iconfont 样式做业务图标
+
+### 示例
+```vue
+<script setup lang="ts">
+import SplitPane from "@/components/ReSplitPane/index.tsx";
+const splitSet = { minPercent: 20, defaultPercent: 30, split: "vertical" as const };
+</script>
+
+<template>
+  <div class="h-[400px]">
+    <SplitPane :split-set="splitSet">
+      <template #paneL><div class="p-4">左栏</div></template>
+      <template #paneR><div class="p-4">右栏</div></template>
+    </SplitPane>
+  </div>
+</template>
+```
+
+## ReText（目标名：AtText）
+- 路径：`src/components/ReText`
+- 分类：`data-display` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`ReText`
+- 审计得分：85/100 [B]
+- 简介：智能文本省略组件，仅在文本真实溢出时按需启用 vue-tippy Tooltip 提示，支持单行与多行截断。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `lineClamp` | `string | number` | `undefined` | 最大显示行数（不传为单行省略） |
+| `tippyProps` | `TippyOptions` | `{}` | 透传给 vue-tippy 的配置对象 |
+
+### Slots
+- `default`：待展示文本内容
+- `content`：自定义 Tooltip 内容（默认复用 default 插槽）
+
+### Do
+- 长标题、卡片摘要与表格窄列优先使用 <ReText> 替代手写 truncate + el-tooltip
+
+### Don't
+- 不要在外层再重复包裹一层 ElTooltip
+
+### 示例
+```vue
+<script setup lang="ts">
+import { ReText } from "@/components/ReText";
+</script>
+
+<template>
+  <div class="w-40">
+    <ReText>这是一段可能会发生溢出的长文本内容</ReText>
+  </div>
+</template>
+```
+
+## ReTreeLine（目标名：AtTreeLine）
+- 路径：`src/components/ReTreeLine`
+- 分类：`data-display` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`default (ReTreeLine)`
+- 审计得分：76/100 [C]
+- 简介：为 Element Plus ElTree 与 ElTreeV2 绘制层级连接线的节点渲染组件。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `node` * | `TreeNode` | `—` | ElTree / ElTreeV2 节点对象 |
+| `data` | `TreeNodeData` | `undefined` | 节点原始数据 |
+| `treeData` | `TreeData` | `[]` | 使用 ElTreeV2 时必传完整树数据 |
+| `indent` | `number` | `16` | 层级缩进（px） |
+| `showLabelLine` | `boolean` | `true` | 是否绘制标签右侧连接横线 |
+
+### Slots
+- `default`：完全自定义节点 label 区域
+- `node-label`：横线左侧标签插槽
+- `after-node-label`：横线右侧附加插槽
+
+### Do
+- 配合 ElTreeV2 时务必传入 treeData
+
+### Don't
+- 不要给纯连接线 span 添加点击交互
+
+### 示例
+```vue
+<script setup lang="ts">
+import ReTreeLine from "@/components/ReTreeLine";
+</script>
+
+<template>
+  <el-tree :data="[]">
+    <template #default="{ node, data }">
+      <ReTreeLine :node="node" :data="data" />
+    </template>
+  </el-tree>
+</template>
+```
+
+## ReTypeit（目标名：AtTypeit）
+- 路径：`src/components/ReTypeit`
+- 分类：`data-display` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`TypeIt`
+- 审计得分：85/100 [B]
+- 简介：基于 typeit 的打字机文字动效组件，需保证内部包含唯一 .type-it 目标元素。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `options` | `TypeItOptions` | `{}` | TypeIt 实例配置对象 |
+
+### Slots
+- `default`：需包含唯一带 class="type-it" 的节点
+
+### Do
+- 确保默认插槽中存在且仅存在一个 .type-it 元素
+
+### Don't
+- 不要在关键报错或操作按钮文案上使用打字机效果
+
+### 示例
+```vue
+<script setup lang="ts">
+import { TypeIt } from "@/components/ReTypeit";
+</script>
+
+<template>
+  <TypeIt :options="{ strings: ['欢迎使用 Anta Admin'], speed: 80 }">
+    <span class="type-it" />
+  </TypeIt>
+</template>
+```
+
+## ReVxeTableBar（目标名：AtVxeTableBar）
+- 路径：`src/components/ReVxeTableBar`
+- 分类：`data-display` | 全局注册：否 | 迁移状态：`pending`
+- 导出：`VxeTableBar`
+- 审计得分：82/100 [B]
+- 简介：配合 vxe-table 的表格工具栏组件，提供刷新、密度切换、列显隐/固定/拖拽排序与全屏。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `title` | `string` | `$t("tableBar.antaList")` | 工具栏左侧标题 |
+| `vxeTableRef` | `any` | `undefined` | vxe-table 实例 ref |
+| `columns` | `any[]` | `[]` | 列配置数组 |
+| `tree` | `boolean` | `false` | 是否为树形列表 |
+| `isExpandAll` | `boolean` | `true` | 树列表默认展开状态 |
+| `tableKey` | `string | number` | `"0"` | 多实例唯一键 |
+
+### Events
+- `refresh`（`void`）：点击刷新按钮
+- `fullscreen`（`boolean`）：全屏切换
+
+### Slots
+- `default`：作用域插槽 { size, dynamicColumns }
+- `title`：自定义标题
+- `buttons`：右侧操作按钮
+
+### Do
+- 仅在使用 vxe-table 的高性能/大数据页搭配使用
+
+### Don't
+- 常规管理列表优先使用 PureTable + PureTableBar，避免混用两套表格心智模型
+
+### 示例
+```vue
+<script setup lang="ts">
+import { VxeTableBar } from "@/components/ReVxeTableBar";
+</script>
+
+<template>
+  <VxeTableBar title="大数据列表" :columns="[]" @refresh="() => {}">
+    <template #default="{ size }">
+      <div :data-size="size">在此挂载 vxe-grid / vxe-table</div>
+    </template>
+  </VxeTableBar>
+</template>
+```
+
+---
+
+# 页面与区块模板（5 个）
+
+## list-crud — 标准 CRUD 列表页
+- 分类：`page`
+- 简介：搜索表单 + PureTableBar/AtTable 工具栏与表格 + 分页 + addDialog 新增/编辑弹框 + 权限按钮。
+- 文件：`design-system/templates/list-crud/index.vue`, `design-system/templates/list-crud/form.vue`
+- 依赖组件：`RePureTableBar`, `AtTable`, `ReDialog`, `ReIcon`, `ReAuth`
+
+## detail-drawer — 详情抽屉展示页
+- 分类：`block`
+- 简介：搭配 addDrawer 与 AtDescriptions 的记录详情抽屉模板，支持状态标签与快捷操作。
+- 文件：`design-system/templates/detail-drawer/index.vue`
+- 依赖组件：`ReDrawer`, `AtDescriptions`, `ReIcon`, `ReText`
+
+## settings-page — 分栏设置中心页
+- 分类：`page`
+- 简介：左侧分组导航 + 右侧 ElForm 配置表单，适配亮色/暗色与响应式窄屏。
+- 文件：`design-system/templates/settings-page/index.vue`
+- 依赖组件：`ReIcon`, `ReSegmented`
+
+## dashboard-overview — 仪表盘概览页
+- 分类：`page`
+- 简介：KPI 统计卡片（ReNormalCountTo）+ 图表占位区 + 最近动态列表。
+- 文件：`design-system/templates/dashboard-overview/index.vue`
+- 依赖组件：`ReCountTo`, `ReIcon`, `ReText`
+
+## login-page — 响应式登录页骨架
+- 分类：`page`
+- 简介：居中卡片登录布局 + ElForm 校验 + ReImageVerify 图形验证码位 + 暗色适配。
+- 文件：`design-system/templates/login-page/index.vue`
+- 依赖组件：`ReIcon`, `ReImageVerify`
+

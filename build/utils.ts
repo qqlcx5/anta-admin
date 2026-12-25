@@ -2,13 +2,9 @@ import dayjs from "dayjs";
 import { readdir, stat } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
-import {
-  name,
-  version,
-  engines,
-  dependencies,
-  devDependencies
-} from "../package.json" with { type: "json" };
+import packageJson from "../package.json" with { type: "json" };
+
+const { name, version, engines, dependencies, devDependencies } = packageJson;
 
 /** 求和计算 */
 const sum = (arr: number[]) =>

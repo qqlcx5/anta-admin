@@ -2,16 +2,16 @@
 
 Anta Admin 是一款开箱即用的通用企业级中后台管理系统脚手架模版。完全采用 `ECMAScript` 模块（`ESM`）规范编写和组织代码，基于最新的 **`Vue 3`、`Vite`、`Element-Plus`、`TypeScript`、`Pinia`、`Tailwindcss v4`** 构建。
 
-本项目已**完全解耦外部特定工具库依赖（彻底去除了 `@pureadmin/descriptions` 与 `@pureadmin/utils`）**，内置完备的**本地通用工具函数库与高阶组件**，结构清晰、依赖极简、零厂商锁定，可直接作为各类中后台系统的项目脚手架与基础底座。
+本项目已**完全解耦外部特定工具库依赖**，内置完备的**本地通用工具函数库与高阶组件**，结构清晰、依赖极简、零厂商锁定，可直接作为各类中后台系统的项目脚手架与基础底座。
 
 ---
 
 ## 🌟 特性亮点
 
 - **最新现代技术栈**：Vue 3.5+、Vite 8+、Element-Plus、TypeScript 6+、Pinia、Tailwindcss v4
-- **零外部私有工具库锁定**：彻底去除 `@pureadmin/utils` 与 `@pureadmin/descriptions`，全部工具函数与描述列表组件本地化至 `src/utils` 和 `src/components/ReDescriptions`，可自由根据企业规范扩展
+- **零外部私有工具库锁定**：全部高阶表格、描述列表与通用工具函数完全本地化至 `src/components/AtTable`、`src/components/AtDescriptions` 和 `src/utils`，可自由根据企业规范扩展
 - **极简彻底净化**：全面清理历史组件库侵入式的 `withInstall` 包装层，所有组件入口均为原生 Vue 组件纯净直接导出
-- **全能混合图标体系**：内置全局免 import 图标组件 `<AtIcon />`，融合 Iconify 20万+在线图标、编译期离线提取、本地 SVG、Element Plus 图标与阿里 iconfont
+- **全能混合图标体系**：内置全局免 import 图标组件 `<AtIcon />`，融合 Iconify 20万+在线图标、编译期离线提取、本地 SVG 与 Element Plus 图标
 - **Tailwind CSS v4 深度整合**：原生集成 `@tailwindcss/vite`，CSS-first 零配置文件，原子类变量与 Element Plus 主题色及暗黑模式无缝联动
 - **开箱即用通用脚手架**：动态路由、多标签页缓存、权限指令控制、国际化多语言、暗黑/明亮主题切换、全屏/水印、全局状态管理等
 - **工业级本地工具库**：涵盖类型安全判断、深浅拷贝、DOM 与剪贴板、颜色计算、防抖节流、文件下载、ECharts 响应式等 50+ 常用方法与 Hooks
@@ -30,7 +30,8 @@ Anta Admin 是一款开箱即用的通用企业级中后台管理系统脚手架
 │   ├── api/               # 业务接口定义
 │   ├── assets/            # 静态资源（SVG、图标、图片等）
 │   ├── components/        # 全局通用组件
-│   │   ├── ReDescriptions/# 本地描述列表组件 (替代 @pureadmin/descriptions)
+│   │   ├── AtTable/       # 本地高阶表格组件
+│   │   ├── AtDescriptions/# 本地描述列表组件
 │   │   ├── ReIcon/        # 全能图标系统 (包含全局组件 AtIcon 与 useRenderIcon)
 │   │   └── ...            # 其它高阶组件
 │   ├── config/            # 运行时配置读取
@@ -40,7 +41,7 @@ Anta Admin 是一款开箱即用的通用企业级中后台管理系统脚手架
 │   ├── router/            # 路由配置与动态鉴权
 │   ├── store/             # Pinia 状态管理
 │   ├── style/             # 全局样式与 Tailwind 配置
-│   ├── utils/             # 本地通用工具函数库 (替代 @pureadmin/utils)
+│   ├── utils/             # 本地通用工具函数库
 │   │   ├── is.ts          # 类型与数据判断
 │   │   ├── clone.ts       # 深浅拷贝 (基于 lodash-es)
 │   │   ├── dom.ts         # DOM、剪贴板、ResizeObserver、水印
@@ -121,21 +122,21 @@ import { Delete } from "@element-plus/icons-vue";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
 </script>
 ```
-> 📖 更多详细配置请查阅 [ReIcon 使用文档](file:///Users/another/Documents/OpenSource/vue-pure-admin/src/components/ReIcon/README.md)。
+> 📖 更多详细配置请查阅 [ReIcon 使用文档](./src/components/ReIcon/README.md)。
 
 ---
 
-## 📋 本地描述列表组件 (`PureDescriptions`)
+## 📋 本地描述列表组件 (`AtDescriptions`)
 
-本地实现的 `<PureDescriptions />`（或 `<AntaDescriptions />`）基于 Element Plus `el-descriptions` 进行深度高阶封装，支持配置化声明、自定义渲染器与复制：
+本地实现的 `<AtDescriptions />` 基于 Element Plus `el-descriptions` 进行深度高阶封装，支持配置化声明、自定义渲染器与复制：
 
 ```vue
 <template>
-  <PureDescriptions border :columns="columns" :data="data" :column="3" />
+  <AtDescriptions border :columns="columns" :data="data" :column="3" />
 </template>
 
 <script setup lang="ts">
-import type { DescriptionsColumns } from "@/components/ReDescriptions";
+import type { DescriptionsColumns } from "@/components/AtDescriptions";
 
 const columns: DescriptionsColumns[] = [
   { label: "用户名", prop: "username" },
@@ -154,7 +155,7 @@ const columns: DescriptionsColumns[] = [
 const data = [{ username: "admin", role: "管理员", phone: "13800138000", status: 1 }];
 </script>
 ```
-> 📖 更多详细配置请查阅 [ReDescriptions 使用文档](file:///Users/another/Documents/OpenSource/vue-pure-admin/src/components/ReDescriptions/README.md)。
+> 📖 更多详细配置请查阅 [AtDescriptions 使用文档](./src/components/AtDescriptions/README.md)。
 
 ---
 
@@ -176,15 +177,15 @@ import {
   downloadByUrl
 } from "@/utils";
 ```
-> 📖 50+ 工具函数详细使用示例请查阅 [本地工具库详细 API 指南](file:///Users/another/Documents/OpenSource/vue-pure-admin/src/utils/README.md)。
+> 📖 50+ 工具函数详细使用示例请查阅 [本地工具库详细 API 指南](./src/utils/README.md)。
 
 ---
 
 ## 🚀 快速开始
 
 ### 运行环境推荐
-- **Node.js**: `>= 20.x` (推荐最新 LTS)
-- **PNPM**: `>= 9.x`
+- **Node.js**: `>= 22.22.3`
+- **PNPM**: `>= 11`
 
 ### 安装与启动
 
