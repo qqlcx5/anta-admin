@@ -18,45 +18,45 @@ const emit = defineEmits<{
 const focusIndex = ref<Number>(-1);
 const titleLists = ref([
   {
-    icon: "icon-zoom-out-hs",
+    icon: "ep:zoom-out",
     text: "缩小",
-    size: "18",
+    size: 18,
     disabled: false
   },
   {
-    icon: "icon-enlarge-hs",
+    icon: "ep:zoom-in",
     text: "放大",
-    size: "18",
+    size: 18,
     disabled: false
   },
   {
-    icon: "icon-full-screen-hs",
+    icon: "ep:full-screen",
     text: "适应",
-    size: "15",
+    size: 15,
     disabled: false
   },
   {
-    icon: "icon-previous-hs",
+    icon: "ri:arrow-go-back-line",
     text: "上一步",
-    size: "15",
+    size: 15,
     disabled: true
   },
   {
-    icon: "icon-next-step-hs",
+    icon: "ri:arrow-go-forward-line",
     text: "下一步",
-    size: "17",
+    size: 17,
     disabled: true
   },
   {
-    icon: "icon-download-hs",
+    icon: "ep:download",
     text: "下载图片",
-    size: "17",
+    size: 17,
     disabled: false
   },
   {
-    icon: "icon-watch-hs",
+    icon: "ep:view",
     text: "查看数据",
-    size: "17",
+    size: 17,
     disabled: false
   }
 ]);
@@ -115,10 +115,7 @@ onMounted(() => {
           }"
           @click="onControl(item, key)"
         >
-          <span
-            :class="'iconfont ' + item.icon"
-            :style="{ fontSize: `${item.size}px` }"
-          />
+          <AtIcon :icon="item.icon" :size="item.size" class="control-icon" />
         </button>
       </li>
     </ul>
@@ -126,8 +123,6 @@ onMounted(() => {
 </template>
 
 <style scoped>
-@import url("./assets/iconfont/iconfont.css");
-
 .control-container {
   background: hsl(0deg 0% 100% / 80%);
   box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
@@ -138,7 +133,7 @@ onMounted(() => {
   text-align: center;
 }
 
-.control-container ul li span:hover {
+.control-container ul li .control-icon:hover {
   color: var(--el-color-primary);
 }
 </style>

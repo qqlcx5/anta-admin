@@ -62,7 +62,7 @@ watch(size, val =>
       </div>
       <el-link
         class="mt-2"
-        href="https://github.com/qqlcx5/anta-admin/blob/main/src/views/components/check-card.vue"
+        href="https://github.com/qqlcx5/anta-admin/blob/master/src/views/components/check-card.vue"
         target="_blank"
       >
         代码位置 src/views/components/check-card.vue

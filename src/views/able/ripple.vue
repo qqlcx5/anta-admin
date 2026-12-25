@@ -10,7 +10,7 @@ defineOptions({
       <p class="font-medium">波纹(Ripple)</p>
       <el-link
         class="mt-2"
-        href="https://github.com/qqlcx5/anta-admin/blob/main/src/views/able/ripple.vue"
+        href="https://github.com/qqlcx5/anta-admin/blob/master/src/views/able/ripple.vue"
         target="_blank"
       >
         代码位置 src/views/able/ripple.vue

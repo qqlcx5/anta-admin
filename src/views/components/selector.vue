@@ -40,7 +40,7 @@ const selectedVal = ({ left, right }): void => {
           <p class="font-medium">{{ item.title }}</p>
           <el-link
             class="mt-2"
-            href="https://github.com/qqlcx5/anta-admin/blob/main/src/views/components/selector.vue"
+            href="https://github.com/qqlcx5/anta-admin/blob/master/src/views/components/selector.vue"
             target="_blank"
           >
             代码位置 src/views/components/selector.vue

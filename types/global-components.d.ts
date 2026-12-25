@@ -1,7 +1,7 @@
 import type { DefineComponent } from "vue";
-import type { PureDescriptions } from "@/components/ReDescriptions";
+import type { AtDescriptions } from "@/components/AtDescriptions";
 import type { AtIcon } from "@/components/ReIcon";
-import type { PureTable } from "@/components/RePureTable";
+import type { AtTable } from "@/components/AtTable";
 
 /** 权限控制组件公共 `Props` */
 type AuthorityProps = {
@@ -10,11 +10,9 @@ type AuthorityProps = {
 
 declare module "vue" {
   export interface GlobalComponents {
-    PureDescriptions: typeof PureDescriptions;
-    AntaDescriptions: typeof PureDescriptions;
+    AtDescriptions: typeof AtDescriptions;
     AtIcon: typeof AtIcon;
-    PureTable: typeof PureTable;
-    "pure-table": typeof PureTable;
+    AtTable: typeof AtTable;
     Auth: DefineComponent<AuthorityProps>;
     Perms: DefineComponent<AuthorityProps>;
   }

@@ -10,8 +10,8 @@ import { useVxeTable } from "@/plugins/vxeTable";
 import { useElementPlus } from "@/plugins/elementPlus";
 import { injectResponsiveStorage } from "@/utils/responsive";
 
-import { PureTable } from "@/components/RePureTable";
-import PureDescriptions from "@/components/ReDescriptions";
+import { AtTable } from "@/components/AtTable";
+import AtDescriptions from "@/components/AtDescriptions";
 import { AtIcon } from "@/components/ReIcon";
 
 // 引入重置样式
@@ -51,11 +51,10 @@ getPlatformConfig(app).then(async config => {
     .use(MotionPlugin)
     .use(useI18n)
     .use(useElementPlus)
-    .use(PureTable)
+    .use(AtTable)
     .use(useVxeTable)
     .use(useEcharts)
-    .component("PureDescriptions", PureDescriptions)
-    .component("AntaDescriptions", PureDescriptions)
+    .component("AtDescriptions", AtDescriptions)
     .component("AtIcon", AtIcon);
   app.mount("#app");
 });

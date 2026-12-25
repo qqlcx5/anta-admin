@@ -85,7 +85,7 @@ const onTour = () => {
       </div>
       <el-link
         class="mt-2"
-        href="https://github.com/qqlcx5/anta-admin/blob/main/src/views/guide/index.vue"
+        href="https://github.com/qqlcx5/anta-admin/blob/master/src/views/guide/index.vue"
         target="_blank"
       >
         代码位置 src/views/guide/index.vue

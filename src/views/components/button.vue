@@ -18,7 +18,7 @@ const url = ref(`${VITE_PUBLIC_PATH}html/button.html`);
       </div>
       <el-link
         class="mt-2"
-        href="https://github.com/qqlcx5/anta-admin/blob/main/src/views/components/button.vue"
+        href="https://github.com/qqlcx5/anta-admin/blob/master/src/views/components/button.vue"
         target="_blank"
       >
         代码位置 src/views/components/button.vue

@@ -43,7 +43,7 @@ const handleChange = (val: string[]) => {
       </div>
       <el-link
         class="mt-2"
-        href="https://github.com/qqlcx5/anta-admin/blob/main/src/views/components/collapse.vue"
+        href="https://github.com/qqlcx5/anta-admin/blob/master/src/views/components/collapse.vue"
         target="_blank"
       >
         代码位置 src/views/components/collapse.vue

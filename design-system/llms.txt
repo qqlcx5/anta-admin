@@ -1,0 +1,75 @@
+# Anta Admin Design System
+
+> Vue 3 + Element Plus + Tailwind CSS v4 + TypeScript 后台设计系统与 Agent 工具链索引。
+
+## 快速命令
+- `pnpm ds manifest --json` — 输出 CLI 机器可读契约
+- `pnpm ds search <query>` — 跨组件、文档、模板、主题搜索
+- `pnpm ds component <Name> [--props]` — 查看组件真实 API 与用法
+- `pnpm ds template <name> [--scaffold <dir>]` — 查看或生成页面模板
+- `pnpm ds docs <topic>` — 查看设计规范与迁移指南
+- `pnpm ds theme [name]` — 实时读取 `src/style/` 主题与 Token
+- `pnpm ds doctor` — 工程健康度与品牌规范检查
+- `pnpm ds audit [--write]` — 11 维度组件审计与台账更新
+- `pnpm ds mcp` — 启动 stdio MCP Server
+
+## 文档主题
+- `overview`: Anta Design System 总览 — Anta Admin 的设计系统架构、CLI/MCP 入口、单一事实源原则。
+- `tokens`: Design Tokens 规范 — 现有 --anta-*、--el-* 与 Tailwind v4 @theme Token 清单与使用约束。
+- `theming`: 多主题与暗色模式 — 8 套 data-theme 主题变量与 html.dark 暗色覆盖机制。
+- `icons`: 统一图标体系（AtIcon / useRenderIcon） — 全站唯一图标心智模型、支持格式、安全过滤与禁区。
+- `templates`: 页面与区块模板规范 — 新页面从模板起手的标准流程与现有模板索引。
+- `conventions`: 品牌与研发规范 — At 前缀、anta 小写前缀、零历史残留、单一心智模型。
+- `audit-rubric`: 组件审计评分细则（11 维度） — 加权评分规则（总权重 100）、N/A 重分配、A–F 等级与阻塞项。
+- `migration`: 组件前缀迁移路线（Re* → At*） — 现有组件目录暂未重命名时的对齐原则与分阶段迁移策略。
+
+## 组件清单（28 个）
+- `ReAnimateSelector`（目标 `AtAnimateSelector`，状态 `pending`）: 基于 animate.css 的动画效果可视化选择器，支持关键词筛选与 v-model 双向绑定。
+- `ReAuth`（目标 `AtAuth`，状态 `pending`）: 基于路由级按钮权限（hasAuth）的条件渲染组件，已全局注册为 <Auth>。
+- `ReBarcode`（目标 `AtBarcode`，状态 `pending`）: 基于 JsBarcode 的条形码渲染组件，支持 canvas/svg/img 等输出标签。
+- `ReCol`（目标 `AtCol`，状态 `pending`）: 对 Element Plus ElCol 的等比响应式封装，将单个 value 同步映射到 xs/sm/md/lg/xl。
+- `ReCountTo`（目标 `AtCountTo`，状态 `pending`）: 数字滚动组件集，提供普通缓动计数（ReNormalCountTo）与回弹滚轮数字（ReboundCountTo）。
+- `ReCropper`（目标 `AtCropper`，状态 `pending`）: 基于 Cropper.js 的图片裁剪组件，支持圆形/矩形裁剪与右键功能菜单。
+- `ReCropperPreview`（目标 `AtCropperPreview`，状态 `pending`）: 基于 ReCropper 与 ElPopover 的头像裁剪与实时预览组合组件。
+- `ReDescriptions`（目标 `AtDescriptions`，状态 `partial`）: 基于 Element Plus ElDescriptions 的配置化描述列表组件，支持列定义、复制按钮、自定义渲染器与 loading。
+- `ReDialog`（目标 `AtDialog`，状态 `pending`）: 命令式全局弹窗系统（已在 src/App.vue 挂载），通过 addDialog / closeDialog 管理嵌套弹窗与确认按钮 loading。
+- `ReDrawer`（目标 `AtDrawer`，状态 `pending`）: 命令式全局抽屉系统，支持嵌套抽屉、自定义渲染器、方向控制与关闭拦截。
+- `ReFlicker`（目标 `AtFlicker`，状态 `pending`）: 函数式圆点/方形呼吸闪烁指示器，适合状态徽标与在线提示。
+- `ReFlop`（目标 `AtFlop`，状态 `pending`）: 机械翻牌式实时时钟展示组件（时/分/秒 6 位翻牌器），卸载时自动清理定时器。
+- `ReFlowChart`（目标 `AtFlowChart`，状态 `pending`）: 基于 LogicFlow 的流程图辅助组件集，含画布工具栏（Control）、节点拖拽面板（NodePanel）与 JSON 数据弹窗（DataDialog）。
+- `ReIcon`（目标 `AtIcon`，状态 `partial`）: 全站统一图标体系：模板组件 <AtIcon>、脚本/属性渲染 Hook useRenderIcon()（内置 SVG XSS 过滤与组件缓存）以及图标选择器 <IconSelect>。
+- `ReImageVerify`（目标 `AtImageVerify`，状态 `pending`）: 前端 Canvas 图形验证码组件，点击画布刷新并通过 v-model:code 同步当前验证码。
+- `ReMap`（目标 `AtMap`，状态 `pending`）: 基于 @amap/amap-jsapi-loader 的高德地图封装组件，含点聚合与加载态。
+- `RePerms`（目标 `AtPerms`，状态 `pending`）: 基于角色权限字符串（hasPerms）的条件渲染组件，已全局注册为 <Perms>。
+- `RePureTable`（目标 `AtTable`，状态 `pending`）: 基于 Element Plus ElTable 的本地化增强表格组件，内置列配置、分页、自适应视口高度（adaptive）与国际化。
+- `RePureTableBar`（目标 `AtTableBar`，状态 `pending`）: 搭配 PureTable 的工具栏组件，内置刷新、密度切换、列显隐/固定/拖拽排序、全屏与树表展开折叠。
+- `ReQrcode`（目标 `AtQrcode`，状态 `pending`）: 基于 qrcode 的二维码组件，支持 canvas/img 输出、中心 Logo、失效遮罩与点击刷新。
+- `ReSeamlessScroll`（目标 `AtSeamlessScroll`，状态 `pending`）: 无缝滚动列表容器组件，支持悬停暂停、单步停顿与多方向滚动。
+- `ReSegmented`（目标 `AtSegmented`，状态 `pending`）: 分段控制器组件，支持图标、Tooltip、禁用态、块级拉伸与暗色模式（.anta-segmented）。
+- `ReSelector`（目标 `AtSelector`，状态 `pending`）: 区间滑块/刻度点选择器组件，支持回显与禁用态。
+- `ReSplitPane`（目标 `AtSplitPane`，状态 `pending`）: 可拖拽调整比例的双栏分屏容器，支持水平（horizontal）与垂直（vertical）分割。
+- `ReText`（目标 `AtText`，状态 `pending`）: 智能文本省略组件，仅在文本真实溢出时按需启用 vue-tippy Tooltip 提示，支持单行与多行截断。
+- `ReTreeLine`（目标 `AtTreeLine`，状态 `pending`）: 为 Element Plus ElTree 与 ElTreeV2 绘制层级连接线的节点渲染组件。
+- `ReTypeit`（目标 `AtTypeit`，状态 `pending`）: 基于 typeit 的打字机文字动效组件，需保证内部包含唯一 .type-it 目标元素。
+- `ReVxeTableBar`（目标 `AtVxeTableBar`，状态 `pending`）: 配合 vxe-table 的表格工具栏组件，提供刷新、密度切换、列显隐/固定/拖拽排序与全屏。
+
+## 页面模板（5 个）
+- `list-crud`（page）: 标准 CRUD 列表页 — 搜索表单 + PureTableBar/PureTable 工具栏与表格 + 分页 + addDialog 新增/编辑弹框 + 权限按钮。
+- `detail-drawer`（block）: 详情抽屉展示页 — 搭配 addDrawer 与 AntaDescriptions 的记录详情抽屉模板，支持状态标签与快捷操作。
+- `settings-page`（page）: 分栏设置中心页 — 左侧分组导航 + 右侧 ElForm 配置表单，适配亮色/暗色与响应式窄屏。
+- `dashboard-overview`（page）: 仪表盘概览页 — KPI 统计卡片（ReNormalCountTo）+ 图表占位区 + 最近动态列表。
+- `login-page`（page）: 响应式登录页骨架 — 居中卡片登录布局 + ElForm 校验 + ReImageVerify 图形验证码位 + 暗色适配。
+
+## 主题（8 套）
+- `light`（亮白色）
+- `default`（道奇蓝）
+- `saucePurple`（深紫罗兰色）
+- `pink`（深粉色）
+- `dusk`（猩红色）
+- `volcano`（橙红色）
+- `mingQing`（绿宝石）
+- `auroraGreen`（酸橙绿）
+
+## 审计概览
+- 已审计 28 个组件，平均分 81/100（等级 B），阻塞项 1，警告项 26。
+
