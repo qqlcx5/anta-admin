@@ -6,26 +6,24 @@ export default {
   "globalRegistered": false,
   "path": "src/components/AtLoading",
   "exports": [
-    "Loading",
-    "Spinner",
-    "registerLoadingDirective"
+    "AtLoading"
   ],
-  "summary": "加载遮罩与 Spinner 组件集，提供 v-at-loading 与 v-spinning 指令（已避免覆盖 Element Plus 内置 v-loading）。",
+  "summary": "双形态加载遮罩组件（dots 四点旋转 / cube 方块弹跳）。",
   "props": [],
   "events": [],
   "slots": [],
   "tokens": [
-    "hsl(var(--primary))",
-    "hsl(var(--background))",
-    "hsl(var(--foreground))",
-    "hsl(var(--border))"
+    "var(--el-color-primary)",
+    "var(--el-bg-color)",
+    "var(--el-text-color-primary)",
+    "var(--el-border-color-light)"
   ],
-  "a11y": "遵循 Reka UI / WAI-ARIA 语义与键盘交互规范，兼顾亮色与 html.dark 对比度。",
+  "a11y": "底层基于 Reka UI 原语与 WAI-ARIA 语义。",
   "do": [
-    "新代码统一从 @/components/AtLoading 导入使用"
+    "直接从 @/components/AtLoading 引入单组件使用"
   ],
   "dont": [
-    "禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token"
+    "禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token"
   ],
-  "example": "<div v-at-loading=\"loading\">内容区域</div>"
+  "example": "<AtLoading />"
 };

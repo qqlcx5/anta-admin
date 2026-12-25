@@ -1,11 +1,8 @@
 <script lang="ts" setup>
 import type { CountToProps } from './types';
 
-import { computed, onMounted, ref, watch } from 'vue';
-
-import { isString } from '@/core/shared/utils';
-
-import { TransitionPresets, useTransition } from '@vueuse/core';
+import { computed, onMounted, ref, watch } from "vue";
+import { TransitionPresets, useTransition } from "@vueuse/core";
 
 const props = withDefaults(defineProps<CountToProps>(), {
   startVal: 0,
@@ -37,7 +34,7 @@ const currentValue = useTransition(lastValue, {
   duration: computed(() => props.duration),
   disabled: computed(() => props.disabled),
   transition: computed(() => {
-    return isString(props.transition)
+    return typeof props.transition === "string"
       ? TransitionPresets[props.transition]
       : props.transition;
   }),

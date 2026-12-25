@@ -8,51 +8,22 @@ export default {
   "exports": [
     "AtEllipsisText"
   ],
-  "summary": "智能文本省略与展开组件（已取代 ReText），基于 ResizeObserver 仅在真实溢出时展示 Tooltip，支持单行/多行截断与点击展开。",
-  "props": [
-    {
-      "name": "line",
-      "type": "number",
-      "default": "1",
-      "required": false,
-      "description": "最大显示行数"
-    },
-    {
-      "name": "expand",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "是否支持点击展开"
-    },
-    {
-      "name": "tooltip",
-      "type": "boolean",
-      "default": "true",
-      "required": false,
-      "description": "是否启用 Tooltip"
-    },
-    {
-      "name": "tooltipWhenEllipsis",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "仅在截断时显示 Tooltip"
-    }
-  ],
+  "summary": "基于 ElTooltip + ResizeObserver 的单文件溢出省略文本组件。",
+  "props": [],
   "events": [],
   "slots": [],
   "tokens": [
-    "hsl(var(--primary))",
-    "hsl(var(--background))",
-    "hsl(var(--foreground))",
-    "hsl(var(--border))"
+    "var(--el-color-primary)",
+    "var(--el-bg-color)",
+    "var(--el-text-color-primary)",
+    "var(--el-border-color-light)"
   ],
-  "a11y": "遵循 Reka UI / WAI-ARIA 语义与键盘交互规范，兼顾亮色与 html.dark 对比度。",
+  "a11y": "直接继承 Element Plus 原生键盘与语义可访问性。",
   "do": [
-    "新代码统一从 @/components/AtEllipsisText 导入使用"
+    "直接从 @/components/AtEllipsisText 引入单文件组件使用"
   ],
   "dont": [
-    "禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token"
+    "禁止为单组件引入额外多 UI 库适配层或状态总线"
   ],
-  "example": "<AtEllipsisText :line=\"2\" tooltip-when-ellipsis>超长文本内容...</AtEllipsisText>"
+  "example": "<AtEllipsisText />"
 };

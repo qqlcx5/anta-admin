@@ -80,7 +80,7 @@ const changeTooltipContent = () => {
           </AtEllipsisText>
         </li>
         <li class="mt-2">
-          <AtEllipsisText :line="4" class="text-muted-foreground" expand>
+          <AtEllipsisText :line="4" class="text-text_color_regular" expand>
             测试文本，这是一个非常非常长，非常非常长，非常非常长，非常非常长，非常非常长，非常非常长，非常非常长，非常非常长，非常非常长，非常非常长，非常非常长，非常非常长，非常非常长，非常非常长的文本，line 参数为 4，支持点击展开与收起
           </AtEllipsisText>
         </li>

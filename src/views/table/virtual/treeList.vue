@@ -1,36 +1,21 @@
 <script setup lang="ts">
 import treeList from "./tree.json";
-import { useAtVxeGrid } from "@/adapter/vxe-table";
+import { AtVxeGrid } from "@/components/AtVxeGrid";
 
-const [Grid] = useAtVxeGrid({
-  gridOptions: {
-    height: 500,
-    showOverflow: true,
-    treeConfig: { transform: true },
-    scrollY: { enabled: true, gt: 20 },
-    toolbarConfig: {
-      refresh: true,
-      zoom: true,
-      custom: true
-    },
-    pagerConfig: { enabled: false },
-    columns: [
-      { type: "seq", field: "seq", title: "序号", width: 200, treeNode: true },
-      { field: "id", title: "Id" },
-      { field: "name", title: "地点" }
-    ],
-    proxyConfig: {
-      ajax: {
-        query: async () => ({
-          items: treeList,
-          total: treeList.length
-        })
-      }
-    }
-  }
-});
+const columns = [
+  { type: "seq" as const, field: "seq", title: "序号", width: 200, treeNode: true },
+  { field: "id", title: "Id" },
+  { field: "name", title: "地点" }
+];
 </script>
 
 <template>
-  <Grid table-title="虚拟树形表格" />
+  <AtVxeGrid
+    title="虚拟树形表格"
+    :columns="columns"
+    :data="treeList"
+    :height="500"
+    :tree-config="{ transform: true }"
+    :scroll-y="{ enabled: true, gt: 20 }"
+  />
 </template>

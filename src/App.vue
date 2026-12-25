@@ -3,6 +3,7 @@
     <router-view />
     <AtModalHost />
     <AtDrawerHost />
+    <AtAlertHost />
   </el-config-provider>
 </template>
 
@@ -12,12 +13,9 @@ import { ElConfigProvider } from "element-plus";
 import { useRouter, useRoute } from "vue-router";
 import { useGlobal, useWatermark } from "@/utils";
 import { defineComponent, computed, watch, nextTick } from "vue";
-import {
-  AtModalHost,
-  AtDrawerHost,
-  closeAllModal,
-  closeAllDrawer
-} from "@/components/AtPopup";
+import { AtModalHost, closeAllModal } from "@/components/AtModal";
+import { AtDrawerHost, closeAllDrawer } from "@/components/AtDrawer";
+import { AtAlertHost } from "@/components/AtAlert";
 import en from "element-plus/es/locale/lang/en";
 import zhCn from "element-plus/es/locale/lang/zh-cn";
 import plusEn from "plus-pro-components/es/locale/lang/en";
@@ -28,7 +26,8 @@ export default defineComponent({
   components: {
     [ElConfigProvider.name]: ElConfigProvider,
     AtModalHost,
-    AtDrawerHost
+    AtDrawerHost,
+    AtAlertHost
   },
   setup() {
     const route = useRoute();
@@ -58,14 +57,10 @@ export default defineComponent({
           clear();
         }
       },
-      {
-        immediate: true
-      }
+      { immediate: true }
     );
 
-    return {
-      currentLocale
-    };
+    return { currentLocale };
   },
   beforeCreate() {
     const { version, name: title } = __APP_INFO__.pkg;

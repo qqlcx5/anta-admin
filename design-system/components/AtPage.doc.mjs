@@ -6,44 +6,24 @@ export default {
   "globalRegistered": false,
   "path": "src/components/AtPage",
   "exports": [
-    "Page"
+    "AtPage"
   ],
-  "summary": "标准后台页面容器，支持标题/描述栏、固定底部工具条与自适应视口高度（autoContentHeight）。",
-  "props": [
-    {
-      "name": "title",
-      "type": "string",
-      "required": false,
-      "description": "页面标题"
-    },
-    {
-      "name": "description",
-      "type": "string",
-      "required": false,
-      "description": "页面描述"
-    },
-    {
-      "name": "autoContentHeight",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "内容区自动占满剩余高度"
-    }
-  ],
+  "summary": "简洁页面容器组件，含标题/描述/右侧操作/底部插槽与 autoContentHeight。",
+  "props": [],
   "events": [],
   "slots": [],
   "tokens": [
-    "hsl(var(--primary))",
-    "hsl(var(--background))",
-    "hsl(var(--foreground))",
-    "hsl(var(--border))"
+    "var(--el-color-primary)",
+    "var(--el-bg-color)",
+    "var(--el-text-color-primary)",
+    "var(--el-border-color-light)"
   ],
-  "a11y": "遵循 Reka UI / WAI-ARIA 语义与键盘交互规范，兼顾亮色与 html.dark 对比度。",
+  "a11y": "底层基于 Reka UI 原语与 WAI-ARIA 语义。",
   "do": [
-    "新代码统一从 @/components/AtPage 导入使用"
+    "直接从 @/components/AtPage 引入单组件使用"
   ],
   "dont": [
-    "禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token"
+    "禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token"
   ],
-  "example": "<Page title=\"用户管理\" auto-content-height>内容</Page>"
+  "example": "<AtPage />"
 };

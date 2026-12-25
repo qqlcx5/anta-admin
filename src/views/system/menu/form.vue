@@ -4,7 +4,7 @@ import ReCol from "@/components/ReCol";
 import { formRules } from "./utils/rule";
 import { FormProps } from "./utils/types";
 import { transformI18n } from "@/plugins/i18n";
-import { IconPicker } from "@/components/AtIconPicker";
+import { AtIconPicker } from "@/components/AtIconPicker";
 import { AtSegmented as Segmented } from "@/components/AtSegmented";
 import ReAnimateSelector from "@/components/ReAnimateSelector";
 import {
@@ -171,7 +171,7 @@ defineExpose({ getRef });
         :sm="24"
       >
         <el-form-item label="菜单图标">
-          <IconPicker v-model="newFormInline.icon" prefix="ep" class="w-full" />
+          <AtIconPicker v-model="newFormInline.icon" prefix="ep" class="w-full" />
         </el-form-item>
       </re-col>
       <re-col

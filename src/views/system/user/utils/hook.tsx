@@ -7,7 +7,7 @@ import { message } from "@/utils/message";
 import userAvatar from "@/assets/user.jpg";
 import { usePublicHooks } from "../../hooks";
 import { ZxcvbnFactory } from "@zxcvbn-ts/core";
-import { addModal } from "@/components/AtPopup";
+import { addModal } from "@/components/AtModal";
 import type { PaginationProps } from "@/components/AtTable";
 import { AtCropper } from "@/components/AtCropper";
 import type { FormItemProps, RoleFormItemProps } from "../utils/types";

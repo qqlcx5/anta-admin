@@ -26,8 +26,8 @@ defineOptions({
         :duration="1000"
         :start-val="1"
         :end-val="1000"
-        :main-style="{ fontSize: '40px', color: 'hsl(var(--primary))' }"
-        :prefix-style="{ fontSize: '28px', color: 'hsl(var(--primary))' }"
+        :main-style="{ fontSize: '40px', color: 'var(--el-color-primary)' }"
+        :prefix-style="{ fontSize: '28px', color: 'var(--el-color-primary)' }"
       />
       <AtCountTo
         :duration="1800"

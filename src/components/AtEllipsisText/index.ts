@@ -1,1 +1,1 @@
-export { default as AtEllipsisText } from "./ellipsis-text.vue";
+export { default as AtEllipsisText } from "./AtEllipsisText.vue";

@@ -1,1 +1,1 @@
-export { default as AtResize } from "./resize.vue";
+export { default as AtResize } from "./AtResize.vue";

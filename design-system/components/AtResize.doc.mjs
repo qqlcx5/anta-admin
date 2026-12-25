@@ -8,22 +8,22 @@ export default {
   "exports": [
     "AtResize"
   ],
-  "summary": "轻量级拖拽调整尺寸容器组件。",
+  "summary": "轻量级拖拽与缩放容器组件（需置于 relative 容器内）。",
   "props": [],
   "events": [],
   "slots": [],
   "tokens": [
-    "hsl(var(--primary))",
-    "hsl(var(--background))",
-    "hsl(var(--foreground))",
-    "hsl(var(--border))"
+    "var(--el-color-primary)",
+    "var(--el-bg-color)",
+    "var(--el-text-color-primary)",
+    "var(--el-border-color-light)"
   ],
-  "a11y": "遵循 Reka UI / WAI-ARIA 语义与键盘交互规范，兼顾亮色与 html.dark 对比度。",
+  "a11y": "底层基于 Reka UI 原语与 WAI-ARIA 语义。",
   "do": [
-    "新代码统一从 @/components/AtResize 导入使用"
+    "直接从 @/components/AtResize 引入单组件使用"
   ],
   "dont": [
-    "禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token"
+    "禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token"
   ],
-  "example": "<AtResize>可调尺寸内容</AtResize>"
+  "example": "<AtResize />"
 };

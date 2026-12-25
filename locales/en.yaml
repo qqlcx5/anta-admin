@@ -113,12 +113,7 @@ menus:
   antaContextmenu: Context Menu
   antaTypeit: Typeit
   antaJsonEditor: JSON Editor
-  antaAtShowcase: At Suite Showcase
-  antaAtShowcaseUI: AtUI Primitives & Composites
-  antaAtShowcaseFormPopup: AtForm & AtPopup
-  antaAtShowcaseGridPlugins: AtVxeGrid & Plugins
-  antaAtShowcaseCommon: Common Components
-  antaAtShowcaseBlocks: AtBlocks Page Blocks
+  antaAtShowcase: At Components
   antaColorPicker: Color Picker
   antaColorPickerPanel: Color PickerPanel
   antaDatePicker: Date Picker

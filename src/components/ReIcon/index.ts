@@ -1,7 +1,12 @@
 import AtIcon from "./src/AtIcon.vue";
 import { useRenderIcon } from "./src/hooks";
+import { createIconifyIcon } from "./src/lucide";
+import { loadSvgIcons } from "./src/svgLoader";
 
-/** 全局图标组件与渲染 Hook（图标选择器统一使用 @/components/AtIconPicker） */
-export { AtIcon, useRenderIcon };
+loadSvgIcons();
+
+/** 统一图标出口：AtIcon、useRenderIcon、createIconifyIcon、loadSvgIcons 与常用 Lucide 图标 */
+export { AtIcon, useRenderIcon, createIconifyIcon, loadSvgIcons };
+export * from "./src/lucide";
 
 export default AtIcon;

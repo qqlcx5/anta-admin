@@ -113,12 +113,7 @@ menus:
   antaContextmenu: 右键菜单
   antaTypeit: 打字机
   antaJsonEditor: JSON编辑器
-  antaAtShowcase: At组件套件示例
-  antaAtShowcaseUI: AtUI 基础与复合组件
-  antaAtShowcaseFormPopup: AtForm 与 AtPopup
-  antaAtShowcaseGridPlugins: AtVxeGrid 与插件
-  antaAtShowcaseCommon: 通用业务组件
-  antaAtShowcaseBlocks: AtBlocks 页面块
+  antaAtShowcase: At 组件示例
   antaColorPicker: 颜色选择器
   antaColorPickerPanel: 颜色选择器面板
   antaDatePicker: 日期选择器

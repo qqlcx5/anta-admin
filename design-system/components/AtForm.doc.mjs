@@ -6,28 +6,24 @@ export default {
   "globalRegistered": false,
   "path": "src/components/AtForm",
   "exports": [
-    "useAtForm",
-    "setupAtForm",
-    "AtForm",
-    "AtUseForm",
-    "z"
+    "AtForm"
   ],
-  "summary": "基于 @tanstack/vue-form + Zod 的声明式表单引擎，支持动态联动（dependencies）、分组表单、数组字段、校验规则注册与 Element Plus 适配器（@/adapter/form）。",
+  "summary": "基于 Element Plus ElForm 的单文件配置化表单，支持内置控件、异步选项 api、动态 show 联动与折叠查询栏。",
   "props": [],
   "events": [],
   "slots": [],
   "tokens": [
-    "hsl(var(--primary))",
-    "hsl(var(--background))",
-    "hsl(var(--foreground))",
-    "hsl(var(--border))"
+    "var(--el-color-primary)",
+    "var(--el-bg-color)",
+    "var(--el-text-color-primary)",
+    "var(--el-border-color-light)"
   ],
-  "a11y": "遵循 Reka UI / WAI-ARIA 语义与键盘交互规范，兼顾亮色与 html.dark 对比度。",
+  "a11y": "直接继承 Element Plus 原生键盘与语义可访问性。",
   "do": [
-    "新代码统一从 @/components/AtForm 导入使用"
+    "直接从 @/components/AtForm 引入单文件组件使用"
   ],
   "dont": [
-    "禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token"
+    "禁止为单组件引入额外多 UI 库适配层或状态总线"
   ],
-  "example": "const [Form, formApi] = useAtForm({ schema: [{ component: \"Input\", fieldName: \"name\", label: \"名称\" }] });"
+  "example": "<AtForm />"
 };

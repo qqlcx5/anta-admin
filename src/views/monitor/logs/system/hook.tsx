@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 import Detail from "./detail.vue";
 import { message } from "@/utils/message";
-import { addModal } from "@/components/AtPopup";
+import { addModal } from "@/components/AtModal";
 import type { PaginationProps } from "@/components/AtTable";
 import { type Ref, reactive, ref, onMounted, toRaw } from "vue";
 import { getKeyList, useCopyToClipboard } from "@/utils";

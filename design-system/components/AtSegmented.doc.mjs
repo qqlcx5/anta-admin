@@ -8,51 +8,22 @@ export default {
   "exports": [
     "AtSegmented"
   ],
-  "summary": "统一分段控制器（已取代 ReSegmented），兼容 tabs 与 options（含 icon、tip、disabled、block、size、change 事件）双模式。",
-  "props": [
-    {
-      "name": "options",
-      "type": "OptionsType[]",
-      "default": "[]",
-      "required": false,
-      "description": "选项列表"
-    },
-    {
-      "name": "tabs",
-      "type": "SegmentedItem[]",
-      "default": "[]",
-      "required": false,
-      "description": "标签列表"
-    },
-    {
-      "name": "size",
-      "type": "\"small\" | \"default\" | \"large\"",
-      "default": "\"default\"",
-      "required": false,
-      "description": "控件尺寸"
-    },
-    {
-      "name": "block",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "是否占满宽度"
-    }
-  ],
+  "summary": "基于 Reka UI TabsIndicator 的滑动分段控制器，支持图标、Tooltip、禁用态与 block。",
+  "props": [],
   "events": [],
   "slots": [],
   "tokens": [
-    "hsl(var(--primary))",
-    "hsl(var(--background))",
-    "hsl(var(--foreground))",
-    "hsl(var(--border))"
+    "var(--el-color-primary)",
+    "var(--el-bg-color)",
+    "var(--el-text-color-primary)",
+    "var(--el-border-color-light)"
   ],
-  "a11y": "遵循 Reka UI / WAI-ARIA 语义与键盘交互规范，兼顾亮色与 html.dark 对比度。",
+  "a11y": "底层基于 Reka UI 原语与 WAI-ARIA 语义。",
   "do": [
-    "新代码统一从 @/components/AtSegmented 导入使用"
+    "直接从 @/components/AtSegmented 引入单组件使用"
   ],
   "dont": [
-    "禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token"
+    "禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token"
   ],
-  "example": "<AtSegmented v-model=\"val\" :options=\"[{ label: \"日\" }, { label: \"周\" }]\" />"
+  "example": "<AtSegmented />"
 };

@@ -4,7 +4,7 @@ import { handleTree } from "@/utils/tree";
 import { message } from "@/utils/message";
 import { getDeptList } from "@/api/system";
 import { usePublicHooks } from "../../hooks";
-import { addModal } from "@/components/AtPopup";
+import { addModal } from "@/components/AtModal";
 import { reactive, ref, onMounted, h } from "vue";
 import type { FormItemProps } from "../utils/types";
 import { cloneDeep, isAllEmpty, deviceDetection } from "@/utils";

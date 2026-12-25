@@ -94,7 +94,7 @@ onMounted(async () => {
             <AtEllipsisText tooltip-when-ellipsis class="font-bold self-baseline!">
               {{ userInfo.nickname }}
             </AtEllipsisText>
-            <AtEllipsisText tooltip-when-ellipsis class="self-baseline! text-muted-foreground text-sm">
+            <AtEllipsisText tooltip-when-ellipsis class="self-baseline! text-text_color_regular text-sm">
               {{ userInfo.username }}
             </AtEllipsisText>
           </div>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { IconPicker } from "@/components/AtIconPicker";
+import { AtIconPicker } from "@/components/AtIconPicker";
 
 defineOptions({
   name: "IconSelect"
@@ -23,6 +23,6 @@ const icon = ref("ep:add-location");
         代码位置 src/views/components/icon-select.vue
       </el-link>
     </template>
-    <IconPicker v-model="icon" prefix="ep" class="w-60" />
+    <AtIconPicker v-model="icon" prefix="ep" class="w-60" />
   </el-card>
 </template>

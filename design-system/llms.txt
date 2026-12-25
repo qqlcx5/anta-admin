@@ -25,31 +25,35 @@
 - `audit-rubric`: 组件审计评分细则（11 维度） — 加权评分规则（总权重 100）、N/A 重分配、A–F 等级与阻塞项。
 - `migration`: 组件前缀迁移路线（Re* → At*） — 现有组件目录暂未重命名时的对齐原则与分阶段迁移策略。
 
-## 组件清单（42 个）
-- `AtApiComponent`（目标 `AtApiComponent`，状态 `aligned`）: 远程 API 数据驱动包装组件，自动处理异步拉取、加载态、选项映射与缓存，配合 AtForm / Element Plus Select/TreeSelect 适配器使用。
-- `AtBlocks`（目标 `AtBlocks`，状态 `aligned`）: 开箱即用的业务区块组件集，涵盖关于页（About）、认证页（Login/Register/QR/SMS/ForgetPassword）、仪表盘（Analysis/Workbench）、异常缺省页（Fallback）与个人中心（Profile）。
-- `AtCaptcha`（目标 `AtCaptcha`，状态 `aligned`）: 人机验证组件集，内置点选验证码、滑块验证、旋转拼图验证与平移拼图验证，适配亮色/暗色主题。
-- `AtColPage`（目标 `AtColPage`，状态 `aligned`）: 可拖拽调整比例的左右双栏页面容器，内置左侧折叠、最小/最大宽度限制与分隔线控制。
-- `AtCountTo`（目标 `AtCountTo`，状态 `aligned`）: 基于 @vueuse/core useTransition 的高性能数字滚动动画组件（已取代 ReCountTo），支持千分位分隔符、小数位、前后缀与自定义缓动曲线。
-- `AtCropper`（目标 `AtCropper`，状态 `aligned`）: 零外部依赖的 Canvas 图片裁剪组件（已取代 ReCropper 与 ReCropperPreview），支持固定比例/自由裁剪、Retina 高清导出与 blob/base64 输出。
+## 组件清单（46 个）
+- `AtAlert`（目标 `AtAlert`，状态 `aligned`）: 基于 Reka UI AlertDialog + Lucide 图标的命令式提示、确认与输入对话框。
+- `AtCaptcha`（目标 `AtCaptcha`，状态 `aligned`）: 全套 4 种验证码组件（滑块 / 旋转 / 拼图平移 / 点选），零重抽象、原生 Canvas + Lucide。
+- `AtColPage`（目标 `AtColPage`，状态 `aligned`）: 基于 Reka UI Splitter 的可拖拽双栏布局容器。
+- `AtCollapsible`（目标 `AtCollapsible`，状态 `aligned`）: 基于 Reka UI Collapsible 的平滑折叠面板组件。
+- `AtContextMenu`（目标 `AtContextMenu`，状态 `aligned`）: 基于 Reka UI ContextMenu 的无障碍右键菜单组件。
+- `AtCountTo`（目标 `AtCountTo`，状态 `aligned`）: 基于 @vueuse/core useTransition 的轻量数字滚动组件。
+- `AtCropper`（目标 `AtCropper`，状态 `aligned`）: 零外部依赖的 Canvas 图片裁剪组件。
 - `AtDescriptions`（目标 `AtDescriptions`，状态 `aligned`）: 基于 Element Plus ElDescriptions 的配置化描述列表组件，支持列定义、复制按钮、自定义渲染器与 loading。
-- `AtEcharts`（目标 `AtEcharts`，状态 `aligned`）: ECharts 6 响应式图表封装，提供 <EchartsUI /> 容器与 useEcharts() Hook，自动跟随容器尺寸与亮/暗色主题切换重绘。
-- `AtEllipsisText`（目标 `AtEllipsisText`，状态 `aligned`）: 智能文本省略与展开组件（已取代 ReText），基于 ResizeObserver 仅在真实溢出时展示 Tooltip，支持单行/多行截断与点击展开。
-- `AtForm`（目标 `AtForm`，状态 `aligned`）: 基于 @tanstack/vue-form + Zod 的声明式表单引擎，支持动态联动（dependencies）、分组表单、数组字段、校验规则注册与 Element Plus 适配器（@/adapter/form）。
-- `AtIconPicker`（目标 `AtIconPicker`，状态 `aligned`）: 分页式 Iconify 图标选择器（已取代 ReIcon/IconSelect），内置关键词防抖搜索、图标集远程拉取缓存与 SVG 列表模式，默认 prefix 为 ep。
-- `AtJsonViewer`（目标 `AtJsonViewer`，状态 `aligned`）: 基于 vue-json-pretty 的 JSON 格式化查看器，支持节点展开/折叠、一键复制与亮/暗色主题同步。
-- `AtLoading`（目标 `AtLoading`，状态 `aligned`）: 加载遮罩与 Spinner 组件集，提供 v-at-loading 与 v-spinning 指令（已避免覆盖 Element Plus 内置 v-loading）。
-- `AtMotion`（目标 `AtMotion`，状态 `aligned`）: 基于 @vueuse/motion 的动效组件与类型统一导出入口。
-- `AtPage`（目标 `AtPage`，状态 `aligned`）: 标准后台页面容器，支持标题/描述栏、固定底部工具条与自适应视口高度（autoContentHeight）。
-- `AtPopup`（目标 `AtPopup`，状态 `aligned`）: 统一弹窗、抽屉与 Alert 对话框体系（已取代 ReDialog 与 ReDrawer），支持 Hook 声明式（useAtModal/useAtDrawer）与命令式（addModal/addDrawer/alert/confirm/prompt）调用。
-- `AtResize`（目标 `AtResize`，状态 `aligned`）: 轻量级拖拽调整尺寸容器组件。
-- `AtSegmented`（目标 `AtSegmented`，状态 `aligned`）: 统一分段控制器（已取代 ReSegmented），兼容 tabs 与 options（含 icon、tip、disabled、block、size、change 事件）双模式。
+- `AtDrawer`（目标 `AtDrawer`，状态 `aligned`）: 基于 Reka UI Dialog 的四方向抽屉组件，支持声明式 v-model 与命令式 addDrawer。
+- `AtDropdownMenu`（目标 `AtDropdownMenu`，状态 `aligned`）: 基于 Reka UI DropdownMenu 的下拉菜单组件。
+- `AtEcharts`（目标 `AtEcharts`，状态 `aligned`）: 基于主项目 echarts 实例的单文件自适应图表组件，自动监听 Resize 与 html.dark。
+- `AtEllipsisText`（目标 `AtEllipsisText`，状态 `aligned`）: 基于 ElTooltip + ResizeObserver 的单文件溢出省略文本组件。
+- `AtForm`（目标 `AtForm`，状态 `aligned`）: 基于 Element Plus ElForm 的单文件配置化表单，支持内置控件、异步选项 api、动态 show 联动与折叠查询栏。
+- `AtHoverCard`（目标 `AtHoverCard`，状态 `aligned`）: 基于 Reka UI HoverCard 的悬停卡片组件。
+- `AtIconPicker`（目标 `AtIconPicker`，状态 `aligned`）: 增强版 Iconify 图标选择器，支持 Lucide / EP / RI / 本地 svg: 前缀切换、防抖搜索与分页。
+- `AtInputPassword`（目标 `AtInputPassword`，状态 `aligned`）: 带显隐切换与 5 段动画密码强度条的密码输入框。
+- `AtJsonViewer`（目标 `AtJsonViewer`，状态 `aligned`）: 基于 vue-json-pretty 的单文件 JSON 查看器，支持复制与暗色模式。
+- `AtLoading`（目标 `AtLoading`，状态 `aligned`）: 双形态加载遮罩组件（dots 四点旋转 / cube 方块弹跳）。
+- `AtModal`（目标 `AtModal`，状态 `aligned`）: 基于 Reka UI Dialog 的弹窗组件，含毛玻璃遮罩、拖拽标题栏、全屏切换与异步确认。
+- `AtPage`（目标 `AtPage`，状态 `aligned`）: 简洁页面容器组件，含标题/描述/右侧操作/底部插槽与 autoContentHeight。
+- `AtPinInput`（目标 `AtPinInput`，状态 `aligned`）: 基于 Reka UI PinInput 的分格验证码输入框，内置同步文案与倒计时发送按钮。
+- `AtResize`（目标 `AtResize`，状态 `aligned`）: 轻量级拖拽与缩放容器组件（需置于 relative 容器内）。
+- `AtSegmented`（目标 `AtSegmented`，状态 `aligned`）: 基于 Reka UI TabsIndicator 的滑动分段控制器，支持图标、Tooltip、禁用态与 block。
 - `AtTable`（目标 `AtTable`，状态 `aligned`）: 基于 Element Plus ElTable 的本地化增强表格组件，内置列配置、分页、自适应视口高度（adaptive）与国际化。
-- `AtTippy`（目标 `AtTippy`，状态 `aligned`）: vue-tippy 主题自适应包装组件与初始化工具，自动跟随 html.dark 切换亮/暗色主题。
-- `AtTiptap`（目标 `AtTiptap`，状态 `aligned`）: 基于 Tiptap v3 的富文本编辑器与只读预览组件，内置标题、列表、引用、链接、图片上传、文字高亮/颜色、对齐与撤销重做工具栏。
-- `AtTree`（目标 `AtTree`，状态 `aligned`）: 基于 Reka UI Tree 的可勾选、可搜索、支持半选与节点图标的树形展示组件。
-- `AtUI`（目标 `AtUI`，状态 `aligned`）: 基于 Reka UI + Tailwind CSS v4 + CVA 的无样式/原子化基础组件库，提供 33 组底层原语与 27 组复合交互组件，语义 Token 全量跟随 --primary 与 html.dark。
-- `AtVxeGrid`（目标 `AtVxeGrid`，状态 `aligned`）: 基于 vxe-table 4.24+ 与 vxe-pc-ui 4.21+ 的增强表格引擎（已取代 ReVxeTableBar），内置 AtForm 搜索栏联动、proxy 代理分页、工具栏刷新/缩放/列配置、虚拟滚动与暗色主题同步。
+- `AtTableAction`（目标 `AtTableAction`，状态 `aligned`）: 表格行操作栏组件，内置权限过滤、Reka Popover 确认框与更多下拉菜单。
+- `AtTiptap`（目标 `AtTiptap`，状态 `aligned`）: 基于 Tiptap v3 的单文件轻量富文本编辑器（ElMessageBox 插入链接/图片）。
+- `AtTree`（目标 `AtTree`，状态 `aligned`）: 基于 Element Plus ElTree 的单文件树形组件，内置搜索过滤、展开/折叠与全选/清空。
+- `AtVxeGrid`（目标 `AtVxeGrid`，状态 `aligned`）: 基于 vxe-table 4.24+ 的单文件表格封装，可选内置 AtForm 搜索栏与 proxyQuery 异步分页。
 - `ReAnimateSelector`（目标 `AtAnimateSelector`，状态 `pending`）: 基于 animate.css 的动画效果可视化选择器，支持关键词筛选与 v-model 双向绑定。
 - `ReAuth`（目标 `AtAuth`，状态 `pending`）: 基于路由级按钮权限（hasAuth）的条件渲染组件，已全局注册为 <Auth>。
 - `ReBarcode`（目标 `AtBarcode`，状态 `pending`）: 基于 JsBarcode 的条形码渲染组件，支持 canvas/svg/img 等输出标签。
@@ -87,5 +91,5 @@
 - `auroraGreen`（酸橙绿）
 
 ## 审计概览
-- 已审计 42 个组件，平均分 82/100（等级 B），阻塞项 1，警告项 32。
+- 已审计 46 个组件，平均分 84/100（等级 B），阻塞项 1，警告项 20。
 

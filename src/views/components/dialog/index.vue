@@ -10,7 +10,7 @@ import {
   closeModal,
   updateModal,
   closeAllModal
-} from "@/components/AtPopup";
+} from "@/components/AtModal";
 
 defineOptions({
   name: "DialogPage"

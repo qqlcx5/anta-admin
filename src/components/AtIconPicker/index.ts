@@ -1,2 +1,1 @@
-export { default as IconPicker } from './icon-picker.vue';
-export type { IconPickerProps } from './types';
+export { default as AtIconPicker } from "./AtIconPicker.vue";

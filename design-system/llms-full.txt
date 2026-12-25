@@ -50,8 +50,8 @@ pnpm ds theme --json
 - 主题数量：8（light, default, saucePurple, pink, dusk, volcano, mingQing, auroraGreen）
 - `:root` 自定义 Token：11 项
 - `html.dark` `--anta-*` Token：2 项
-- Tailwind `@theme` 映射：--spacing, --color-bg_color, --color-text_color_primary, --color-text_color_regular
-- Tailwind `@utility` 工具类：flex-c, flex-center, flex-col-center, flex-ac, flex-bc, navbar-bg-hover, animate-scale-bounce
+- Tailwind `@theme` 映射：--color-bg_color, --color-primary, --color-text_color_primary, --color-text_color_regular
+- Tailwind `@utility` 工具类：flex-c, flex-ac, flex-bc, navbar-bg-hover, animate-scale-bounce
 
 ---
 
@@ -191,155 +191,141 @@ pnpm ds theme --json
 - `--anta-theme-menu-active-before: transparent`
 
 ## Tailwind v4 `@theme` 映射
-- `--spacing: 0.25rem`
 - `--color-bg_color: var(--el-bg-color)`
+- `--color-primary: var(--el-color-primary)`
 - `--color-text_color_primary: var(--el-text-color-primary)`
 - `--color-text_color_regular: var(--el-text-color-regular)`
 
-## Tailwind v4 `@utility`: flex-c, flex-center, flex-col-center, flex-ac, flex-bc, navbar-bg-hover, animate-scale-bounce
+## Tailwind v4 `@utility`: flex-c, flex-ac, flex-bc, navbar-bg-hover, animate-scale-bounce
 
 ---
 
-# 组件 API 规范（42 个）
+# 组件 API 规范（46 个）
 
-## AtApiComponent（目标名：AtApiComponent）
-- 路径：`src/components/AtApiComponent`
-- 分类：`form` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`ApiComponent`
-- 审计得分：83/100 [B]
-- 简介：远程 API 数据驱动包装组件，自动处理异步拉取、加载态、选项映射与缓存，配合 AtForm / Element Plus Select/TreeSelect 适配器使用。
-
-### Props
-| 名称 | 类型 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- |
-| `api` | `(arg?: any) => Promise<any>` | `—` | 远程数据请求函数 |
-| `component` * | `Component` | `—` | 被包装的目标基础组件 |
-| `params` | `Record<string, any>` | `—` | 请求参数 |
-| `resultField` | `string` | `—` | 响应列表字段路径 |
+## AtAlert（目标名：AtAlert）
+- 路径：`src/components/AtAlert`
+- 分类：`feedback` | 全局注册：否 | 迁移状态：`aligned`
+- 导出：`AtAlertHost`, `atAlert`, `atConfirm`, `atPrompt`
+- 审计得分：84/100 [B]
+- 简介：基于 Reka UI AlertDialog + Lucide 图标的命令式提示、确认与输入对话框。
 
 ### Do
-- 新代码统一从 @/components/AtApiComponent 导入使用
+- 直接从 @/components/AtAlert 引入单组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
 
 ### 示例
 ```vue
-<ApiComponent :component="ElSelectV2" :api="fetchOptions" />
-```
-
-## AtBlocks（目标名：AtBlocks）
-- 路径：`src/components/AtBlocks`
-- 分类：`layout` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`About`, `AuthenticationLogin`, `AuthenticationRegister`, `AuthenticationCodeLogin`, `AuthenticationForgetPassword`, `AuthenticationQrCodeLogin`, `AuthenticationDingdingLogin`, `AnalysisOverview`, `AnalysisChartCard`, `AnalysisChartsTabs`, `WorkbenchHeader`, `WorkbenchProject`, `WorkbenchQuickNav`, `WorkbenchTodo`, `WorkbenchTrends`, `Fallback`, `Profile`, `ProfileBaseSetting`, `ProfilePasswordSetting`, `ProfileNotificationSetting`, `ProfileSecuritySetting`
-- 审计得分：82/100 [B]
-- 简介：开箱即用的业务区块组件集，涵盖关于页（About）、认证页（Login/Register/QR/SMS/ForgetPassword）、仪表盘（Analysis/Workbench）、异常缺省页（Fallback）与个人中心（Profile）。
-
-### Do
-- 新代码统一从 @/components/AtBlocks 导入使用
-
-### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
-
-### 示例
-```vue
-<Fallback status="404" />
+<AtAlertHost />
 ```
 
 ## AtCaptcha（目标名：AtCaptcha）
 - 路径：`src/components/AtCaptcha`
 - 分类：`interaction` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`PointSelectionCaptcha`, `PointSelectionCaptchaCard`, `SliderCaptcha`, `SliderRotateCaptcha`, `SliderTranslateCaptcha`
-- 审计得分：90/100 [A]
-- 简介：人机验证组件集，内置点选验证码、滑块验证、旋转拼图验证与平移拼图验证，适配亮色/暗色主题。
+- 导出：`AtSliderCaptcha`, `AtSliderRotateCaptcha`, `AtSliderTranslateCaptcha`, `AtPointSelectionCaptcha`
+- 审计得分：83/100 [B]
+- 简介：全套 4 种验证码组件（滑块 / 旋转 / 拼图平移 / 点选），零重抽象、原生 Canvas + Lucide。
 
 ### Do
-- 新代码统一从 @/components/AtCaptcha 导入使用
+- 直接从 @/components/AtCaptcha 引入单组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
 
 ### 示例
 ```vue
-<SliderCaptcha @success="onVerified" />
+<AtSliderCaptcha />
 ```
 
 ## AtColPage（目标名：AtColPage）
 - 路径：`src/components/AtColPage`
 - 分类：`layout` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`ColPage`
-- 审计得分：86/100 [B]
-- 简介：可拖拽调整比例的左右双栏页面容器，内置左侧折叠、最小/最大宽度限制与分隔线控制。
-
-### Props
-| 名称 | 类型 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- |
-| `leftWidth` | `number` | `30` | 左侧宽度百分比 |
-| `rightWidth` | `number` | `70` | 右侧宽度百分比 |
-| `resizable` | `boolean` | `true` | 是否允许拖拽调宽 |
+- 导出：`AtColPage`
+- 审计得分：88/100 [B]
+- 简介：基于 Reka UI Splitter 的可拖拽双栏布局容器。
 
 ### Do
-- 新代码统一从 @/components/AtColPage 导入使用
+- 直接从 @/components/AtColPage 引入单组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
 
 ### 示例
 ```vue
-<ColPage :left-width="25" :right-width="75"><template #left>左侧</template>右侧</ColPage>
+<AtColPage />
+```
+
+## AtCollapsible（目标名：AtCollapsible）
+- 路径：`src/components/AtCollapsible`
+- 分类：`data-display` | 全局注册：否 | 迁移状态：`aligned`
+- 导出：`AtCollapsible`
+- 审计得分：88/100 [B]
+- 简介：基于 Reka UI Collapsible 的平滑折叠面板组件。
+
+### Do
+- 直接从 @/components/AtCollapsible 引入单组件使用
+
+### Don't
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
+
+### 示例
+```vue
+<AtCollapsible />
+```
+
+## AtContextMenu（目标名：AtContextMenu）
+- 路径：`src/components/AtContextMenu`
+- 分类：`navigation` | 全局注册：否 | 迁移状态：`aligned`
+- 导出：`AtContextMenu`
+- 审计得分：88/100 [B]
+- 简介：基于 Reka UI ContextMenu 的无障碍右键菜单组件。
+
+### Do
+- 直接从 @/components/AtContextMenu 引入单组件使用
+
+### Don't
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
+
+### 示例
+```vue
+<AtContextMenu />
 ```
 
 ## AtCountTo（目标名：AtCountTo）
 - 路径：`src/components/AtCountTo`
 - 分类：`data-display` | 全局注册：否 | 迁移状态：`aligned`
 - 导出：`AtCountTo`, `TransitionPresetsKeys`
-- 审计得分：85/100 [B]
-- 简介：基于 @vueuse/core useTransition 的高性能数字滚动动画组件（已取代 ReCountTo），支持千分位分隔符、小数位、前后缀与自定义缓动曲线。
-
-### Props
-| 名称 | 类型 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- |
-| `startVal` | `number` | `0` | 起始数值 |
-| `endVal` * | `number` | `—` | 目标数值 |
-| `duration` | `number` | `2000` | 动画时长（ms） |
-| `decimals` | `number` | `0` | 小数位数 |
-| `separator` | `string` | `","` | 千分位分隔符 |
+- 审计得分：83/100 [B]
+- 简介：基于 @vueuse/core useTransition 的轻量数字滚动组件。
 
 ### Do
-- 新代码统一从 @/components/AtCountTo 导入使用
+- 直接从 @/components/AtCountTo 引入单文件组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止为单组件引入额外多 UI 库适配层或状态总线
 
 ### 示例
 ```vue
-<AtCountTo prefix="$" :start-val="0" :end-val="12800" :decimals="2" />
+<AtCountTo />
 ```
 
 ## AtCropper（目标名：AtCropper）
 - 路径：`src/components/AtCropper`
 - 分类：`media` | 全局注册：否 | 迁移状态：`aligned`
 - 导出：`AtCropper`
-- 审计得分：82/100 [B]
-- 简介：零外部依赖的 Canvas 图片裁剪组件（已取代 ReCropper 与 ReCropperPreview），支持固定比例/自由裁剪、Retina 高清导出与 blob/base64 输出。
-
-### Props
-| 名称 | 类型 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- |
-| `img` * | `string` | `—` | 待裁剪图片地址或 DataURL |
-| `aspectRatio` | `string` | `—` | 固定比例（如 1:1、16:9） |
-| `width` | `number` | `500` | 容器最大宽度 |
-| `height` | `number` | `400` | 容器最大高度 |
+- 审计得分：80/100 [B]
+- 简介：零外部依赖的 Canvas 图片裁剪组件。
 
 ### Do
-- 新代码统一从 @/components/AtCropper 导入使用
+- 直接从 @/components/AtCropper 引入单文件组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止为单组件引入额外多 UI 库适配层或状态总线
 
 ### 示例
 ```vue
-<AtCropper ref="cropRef" :img="src" aspect-ratio="1:1" />
+<AtCropper />
 ```
 
 ## AtDescriptions（目标名：AtDescriptions）
@@ -383,232 +369,274 @@ const columns = [
 </template>
 ```
 
-## AtEcharts（目标名：AtEcharts）
-- 路径：`src/components/AtEcharts`
-- 分类：`data-display` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`EchartsUI`, `useEcharts`, `echarts`
-- 审计得分：84/100 [B]
-- 简介：ECharts 6 响应式图表封装，提供 <EchartsUI /> 容器与 useEcharts() Hook，自动跟随容器尺寸与亮/暗色主题切换重绘。
+## AtDrawer（目标名：AtDrawer）
+- 路径：`src/components/AtDrawer`
+- 分类：`feedback` | 全局注册：否 | 迁移状态：`aligned`
+- 导出：`AtDrawer`, `AtDrawerHost`, `addDrawer`, `closeDrawer`, `updateDrawer`, `closeAllDrawer`
+- 审计得分：85/100 [B]
+- 简介：基于 Reka UI Dialog 的四方向抽屉组件，支持声明式 v-model 与命令式 addDrawer。
 
 ### Do
-- 新代码统一从 @/components/AtEcharts 导入使用
+- 直接从 @/components/AtDrawer 引入单组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
 
 ### 示例
 ```vue
-const chartRef = ref(); const { renderEcharts } = useEcharts(chartRef);
+<AtDrawer />
+```
+
+## AtDropdownMenu（目标名：AtDropdownMenu）
+- 路径：`src/components/AtDropdownMenu`
+- 分类：`navigation` | 全局注册：否 | 迁移状态：`aligned`
+- 导出：`AtDropdownMenu`
+- 审计得分：88/100 [B]
+- 简介：基于 Reka UI DropdownMenu 的下拉菜单组件。
+
+### Do
+- 直接从 @/components/AtDropdownMenu 引入单组件使用
+
+### Don't
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
+
+### 示例
+```vue
+<AtDropdownMenu />
+```
+
+## AtEcharts（目标名：AtEcharts）
+- 路径：`src/components/AtEcharts`
+- 分类：`data-display` | 全局注册：否 | 迁移状态：`aligned`
+- 导出：`AtEcharts`
+- 审计得分：84/100 [B]
+- 简介：基于主项目 echarts 实例的单文件自适应图表组件，自动监听 Resize 与 html.dark。
+
+### Do
+- 直接从 @/components/AtEcharts 引入单文件组件使用
+
+### Don't
+- 禁止为单组件引入额外多 UI 库适配层或状态总线
+
+### 示例
+```vue
+<AtEcharts />
 ```
 
 ## AtEllipsisText（目标名：AtEllipsisText）
 - 路径：`src/components/AtEllipsisText`
 - 分类：`data-display` | 全局注册：否 | 迁移状态：`aligned`
 - 导出：`AtEllipsisText`
-- 审计得分：88/100 [B]
-- 简介：智能文本省略与展开组件（已取代 ReText），基于 ResizeObserver 仅在真实溢出时展示 Tooltip，支持单行/多行截断与点击展开。
-
-### Props
-| 名称 | 类型 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- |
-| `line` | `number` | `1` | 最大显示行数 |
-| `expand` | `boolean` | `false` | 是否支持点击展开 |
-| `tooltip` | `boolean` | `true` | 是否启用 Tooltip |
-| `tooltipWhenEllipsis` | `boolean` | `false` | 仅在截断时显示 Tooltip |
+- 审计得分：87/100 [B]
+- 简介：基于 ElTooltip + ResizeObserver 的单文件溢出省略文本组件。
 
 ### Do
-- 新代码统一从 @/components/AtEllipsisText 导入使用
+- 直接从 @/components/AtEllipsisText 引入单文件组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止为单组件引入额外多 UI 库适配层或状态总线
 
 ### 示例
 ```vue
-<AtEllipsisText :line="2" tooltip-when-ellipsis>超长文本内容...</AtEllipsisText>
+<AtEllipsisText />
 ```
 
 ## AtForm（目标名：AtForm）
 - 路径：`src/components/AtForm`
 - 分类：`form` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`useAtForm`, `setupAtForm`, `AtForm`, `AtUseForm`, `z`
-- 审计得分：89/100 [B]
-- 简介：基于 @tanstack/vue-form + Zod 的声明式表单引擎，支持动态联动（dependencies）、分组表单、数组字段、校验规则注册与 Element Plus 适配器（@/adapter/form）。
+- 导出：`AtForm`
+- 审计得分：83/100 [B]
+- 简介：基于 Element Plus ElForm 的单文件配置化表单，支持内置控件、异步选项 api、动态 show 联动与折叠查询栏。
 
 ### Do
-- 新代码统一从 @/components/AtForm 导入使用
+- 直接从 @/components/AtForm 引入单文件组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止为单组件引入额外多 UI 库适配层或状态总线
 
 ### 示例
 ```vue
-const [Form, formApi] = useAtForm({ schema: [{ component: "Input", fieldName: "name", label: "名称" }] });
+<AtForm />
+```
+
+## AtHoverCard（目标名：AtHoverCard）
+- 路径：`src/components/AtHoverCard`
+- 分类：`data-display` | 全局注册：否 | 迁移状态：`aligned`
+- 导出：`AtHoverCard`
+- 审计得分：88/100 [B]
+- 简介：基于 Reka UI HoverCard 的悬停卡片组件。
+
+### Do
+- 直接从 @/components/AtHoverCard 引入单组件使用
+
+### Don't
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
+
+### 示例
+```vue
+<AtHoverCard />
 ```
 
 ## AtIconPicker（目标名：AtIconPicker）
 - 路径：`src/components/AtIconPicker`
 - 分类：`form` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`IconPicker`
+- 导出：`AtIconPicker`
 - 审计得分：87/100 [B]
-- 简介：分页式 Iconify 图标选择器（已取代 ReIcon/IconSelect），内置关键词防抖搜索、图标集远程拉取缓存与 SVG 列表模式，默认 prefix 为 ep。
-
-### Props
-| 名称 | 类型 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- |
-| `prefix` | `string` | `"ep"` | Iconify 图标集前缀 |
-| `pageSize` | `number` | `36` | 每页展示数量 |
-| `autoFetchApi` | `boolean` | `true` | 是否自动拉取在线图标列表 |
+- 简介：增强版 Iconify 图标选择器，支持 Lucide / EP / RI / 本地 svg: 前缀切换、防抖搜索与分页。
 
 ### Do
-- 新代码统一从 @/components/AtIconPicker 导入使用
+- 直接从 @/components/AtIconPicker 引入单组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
 
 ### 示例
 ```vue
-<IconPicker v-model="icon" prefix="ep" />
+<AtIconPicker />
+```
+
+## AtInputPassword（目标名：AtInputPassword）
+- 路径：`src/components/AtInputPassword`
+- 分类：`form` | 全局注册：否 | 迁移状态：`aligned`
+- 导出：`AtInputPassword`
+- 审计得分：88/100 [B]
+- 简介：带显隐切换与 5 段动画密码强度条的密码输入框。
+
+### Do
+- 直接从 @/components/AtInputPassword 引入单组件使用
+
+### Don't
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
+
+### 示例
+```vue
+<AtInputPassword />
 ```
 
 ## AtJsonViewer（目标名：AtJsonViewer）
 - 路径：`src/components/AtJsonViewer`
 - 分类：`data-display` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`JsonViewer`
-- 审计得分：73/100 [C]
-- 简介：基于 vue-json-pretty 的 JSON 格式化查看器，支持节点展开/折叠、一键复制与亮/暗色主题同步。
+- 导出：`AtJsonViewer`
+- 审计得分：89/100 [B]
+- 简介：基于 vue-json-pretty 的单文件 JSON 查看器，支持复制与暗色模式。
 
 ### Do
-- 新代码统一从 @/components/AtJsonViewer 导入使用
+- 直接从 @/components/AtJsonViewer 引入单文件组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止为单组件引入额外多 UI 库适配层或状态总线
 
 ### 示例
 ```vue
-<JsonViewer :value="data" copyable boxed />
+<AtJsonViewer />
 ```
 
 ## AtLoading（目标名：AtLoading）
 - 路径：`src/components/AtLoading`
 - 分类：`feedback` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`Loading`, `Spinner`, `registerLoadingDirective`
-- 审计得分：83/100 [B]
-- 简介：加载遮罩与 Spinner 组件集，提供 v-at-loading 与 v-spinning 指令（已避免覆盖 Element Plus 内置 v-loading）。
+- 导出：`AtLoading`
+- 审计得分：88/100 [B]
+- 简介：双形态加载遮罩组件（dots 四点旋转 / cube 方块弹跳）。
 
 ### Do
-- 新代码统一从 @/components/AtLoading 导入使用
+- 直接从 @/components/AtLoading 引入单组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
 
 ### 示例
 ```vue
-<div v-at-loading="loading">内容区域</div>
+<AtLoading />
 ```
 
-## AtMotion（目标名：AtMotion）
-- 路径：`src/components/AtMotion`
-- 分类：`interaction` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`Motion`, `MotionGroup`, `MotionDirective`, `MotionPlugin`
-- 审计得分：80/100 [B]
-- 简介：基于 @vueuse/motion 的动效组件与类型统一导出入口。
+## AtModal（目标名：AtModal）
+- 路径：`src/components/AtModal`
+- 分类：`feedback` | 全局注册：否 | 迁移状态：`aligned`
+- 导出：`AtModal`, `AtModalHost`, `addModal`, `closeModal`, `updateModal`, `closeAllModal`
+- 审计得分：90/100 [A]
+- 简介：基于 Reka UI Dialog 的弹窗组件，含毛玻璃遮罩、拖拽标题栏、全屏切换与异步确认。
 
 ### Do
-- 新代码统一从 @/components/AtMotion 导入使用
+- 直接从 @/components/AtModal 引入单组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
 
 ### 示例
 ```vue
-<Motion :initial="{ opacity: 0 }" :enter="{ opacity: 1 }" />
+<AtModal />
 ```
 
 ## AtPage（目标名：AtPage）
 - 路径：`src/components/AtPage`
 - 分类：`layout` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`Page`
-- 审计得分：85/100 [B]
-- 简介：标准后台页面容器，支持标题/描述栏、固定底部工具条与自适应视口高度（autoContentHeight）。
-
-### Props
-| 名称 | 类型 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- |
-| `title` | `string` | `—` | 页面标题 |
-| `description` | `string` | `—` | 页面描述 |
-| `autoContentHeight` | `boolean` | `false` | 内容区自动占满剩余高度 |
+- 导出：`AtPage`
+- 审计得分：88/100 [B]
+- 简介：简洁页面容器组件，含标题/描述/右侧操作/底部插槽与 autoContentHeight。
 
 ### Do
-- 新代码统一从 @/components/AtPage 导入使用
+- 直接从 @/components/AtPage 引入单组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
 
 ### 示例
 ```vue
-<Page title="用户管理" auto-content-height>内容</Page>
+<AtPage />
 ```
 
-## AtPopup（目标名：AtPopup）
-- 路径：`src/components/AtPopup`
-- 分类：`feedback` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`AtModal`, `AtModalHost`, `useAtModal`, `addModal`, `closeModal`, `updateModal`, `closeAllModal`, `AtDrawer`, `AtDrawerHost`, `useAtDrawer`, `addDrawer`, `closeDrawer`, `updateDrawer`, `closeAllDrawer`, `alert`, `confirm`, `prompt`, `clearAllAlerts`
-- 审计得分：85/100 [B]
-- 简介：统一弹窗、抽屉与 Alert 对话框体系（已取代 ReDialog 与 ReDrawer），支持 Hook 声明式（useAtModal/useAtDrawer）与命令式（addModal/addDrawer/alert/confirm/prompt）调用。
+## AtPinInput（目标名：AtPinInput）
+- 路径：`src/components/AtPinInput`
+- 分类：`form` | 全局注册：否 | 迁移状态：`aligned`
+- 导出：`AtPinInput`
+- 审计得分：90/100 [A]
+- 简介：基于 Reka UI PinInput 的分格验证码输入框，内置同步文案与倒计时发送按钮。
 
 ### Do
-- 新代码统一从 @/components/AtPopup 导入使用
+- 直接从 @/components/AtPinInput 引入单组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
 
 ### 示例
 ```vue
-addModal({ title: "编辑", contentRenderer: () => h(MyForm) });
+<AtPinInput />
 ```
 
 ## AtResize（目标名：AtResize）
 - 路径：`src/components/AtResize`
 - 分类：`layout` | 全局注册：否 | 迁移状态：`aligned`
 - 导出：`AtResize`
-- 审计得分：73/100 [C]
-- 简介：轻量级拖拽调整尺寸容器组件。
+- 审计得分：88/100 [B]
+- 简介：轻量级拖拽与缩放容器组件（需置于 relative 容器内）。
 
 ### Do
-- 新代码统一从 @/components/AtResize 导入使用
+- 直接从 @/components/AtResize 引入单组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
 
 ### 示例
 ```vue
-<AtResize>可调尺寸内容</AtResize>
+<AtResize />
 ```
 
 ## AtSegmented（目标名：AtSegmented）
 - 路径：`src/components/AtSegmented`
 - 分类：`navigation` | 全局注册：否 | 迁移状态：`aligned`
 - 导出：`AtSegmented`
-- 审计得分：82/100 [B]
-- 简介：统一分段控制器（已取代 ReSegmented），兼容 tabs 与 options（含 icon、tip、disabled、block、size、change 事件）双模式。
-
-### Props
-| 名称 | 类型 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- |
-| `options` | `OptionsType[]` | `[]` | 选项列表 |
-| `tabs` | `SegmentedItem[]` | `[]` | 标签列表 |
-| `size` | `"small" | "default" | "large"` | `"default"` | 控件尺寸 |
-| `block` | `boolean` | `false` | 是否占满宽度 |
+- 审计得分：88/100 [B]
+- 简介：基于 Reka UI TabsIndicator 的滑动分段控制器，支持图标、Tooltip、禁用态与 block。
 
 ### Do
-- 新代码统一从 @/components/AtSegmented 导入使用
+- 直接从 @/components/AtSegmented 引入单组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
 
 ### 示例
 ```vue
-<AtSegmented v-model="val" :options="[{ label: "日" }, { label: "周" }]" />
+<AtSegmented />
 ```
 
 ## AtTable（目标名：AtTable）
@@ -665,94 +693,76 @@ const columns = [
 </template>
 ```
 
-## AtTippy（目标名：AtTippy）
-- 路径：`src/components/AtTippy`
-- 分类：`feedback` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`Tippy`, `initTippy`
-- 审计得分：83/100 [B]
-- 简介：vue-tippy 主题自适应包装组件与初始化工具，自动跟随 html.dark 切换亮/暗色主题。
+## AtTableAction（目标名：AtTableAction）
+- 路径：`src/components/AtTableAction`
+- 分类：`data-display` | 全局注册：否 | 迁移状态：`aligned`
+- 导出：`AtTableAction`
+- 审计得分：87/100 [B]
+- 简介：表格行操作栏组件，内置权限过滤、Reka Popover 确认框与更多下拉菜单。
 
 ### Do
-- 新代码统一从 @/components/AtTippy 导入使用
+- 直接从 @/components/AtTableAction 引入单组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止硬编码黑白灰 hex，样式统一走 --el-* 与 Tailwind 语义 Token
 
 ### 示例
 ```vue
-<Tippy content="提示文案"><button>悬停</button></Tippy>
+<AtTableAction />
 ```
 
 ## AtTiptap（目标名：AtTiptap）
 - 路径：`src/components/AtTiptap`
 - 分类：`form` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`Tiptap`, `TiptapPreview`
-- 审计得分：90/100 [A]
-- 简介：基于 Tiptap v3 的富文本编辑器与只读预览组件，内置标题、列表、引用、链接、图片上传、文字高亮/颜色、对齐与撤销重做工具栏。
+- 导出：`AtTiptap`
+- 审计得分：87/100 [B]
+- 简介：基于 Tiptap v3 的单文件轻量富文本编辑器（ElMessageBox 插入链接/图片）。
 
 ### Do
-- 新代码统一从 @/components/AtTiptap 导入使用
+- 直接从 @/components/AtTiptap 引入单文件组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止为单组件引入额外多 UI 库适配层或状态总线
 
 ### 示例
 ```vue
-<Tiptap v-model="html" />
+<AtTiptap />
 ```
 
 ## AtTree（目标名：AtTree）
 - 路径：`src/components/AtTree`
 - 分类：`data-display` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`Tree`
-- 审计得分：85/100 [B]
-- 简介：基于 Reka UI Tree 的可勾选、可搜索、支持半选与节点图标的树形展示组件。
+- 导出：`AtTree`
+- 审计得分：87/100 [B]
+- 简介：基于 Element Plus ElTree 的单文件树形组件，内置搜索过滤、展开/折叠与全选/清空。
 
 ### Do
-- 新代码统一从 @/components/AtTree 导入使用
+- 直接从 @/components/AtTree 引入单文件组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止为单组件引入额外多 UI 库适配层或状态总线
 
 ### 示例
 ```vue
-<Tree :tree-data="items" multiple />
-```
-
-## AtUI（目标名：AtUI）
-- 路径：`src/components/AtUI`
-- 分类：`foundation` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`AtAvatar`, `AtBackTop`, `AtBreadcrumb`, `AtButton`, `AtButtonGroup`, `AtCheckButtonGroup`, `AtIconButton`, `AtCheckbox`, `AtCollapsible`, `AtCollapsibleParams`, `AtContextMenu`, `AtCountToAnimator`, `AtUIDescriptions`, `AtUIDescriptionsItem`, `AtDropdownMenu`, `AtExpandableArrow`, `AtFullScreen`, `AtHoverCard`, `AtUIIcon`, `AtInputPassword`, `AtLogo`, `AtPinInput`, `AtPopover`, `AtRenderContent`, `AtScrollbar`, `AtSegmented`, `AtSelect`, `AtSpineText`, `AtSpinner`, `AtTableAction`, `AtTooltip`, `Accordion`, `AlertDialog`, `Avatar`, `Badge`, `Breadcrumb`, `Button`, `Card`, `Checkbox`, `ContextMenu`, `Dialog`, `DropdownMenu`, `Form`, `HoverCard`, `Input`, `Label`, `NumberField`, `Pagination`, `PinInput`, `Popover`, `Progress`, `RadioGroup`, `Resizable`, `ScrollArea`, `Select`, `Separator`, `Sheet`, `Switch`, `Tabs`, `Textarea`, `Toggle`, `ToggleGroup`, `Tooltip`, `Tree`
-- 审计得分：78/100 [C]
-- 简介：基于 Reka UI + Tailwind CSS v4 + CVA 的无样式/原子化基础组件库，提供 33 组底层原语与 27 组复合交互组件，语义 Token 全量跟随 --primary 与 html.dark。
-
-### Do
-- 新代码统一从 @/components/AtUI 导入使用
-
-### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
-
-### 示例
-```vue
-<AtButton variant="default" size="sm">提交</AtButton>
+<AtTree />
 ```
 
 ## AtVxeGrid（目标名：AtVxeGrid）
 - 路径：`src/components/AtVxeGrid`
 - 分类：`data-display` | 全局注册：否 | 迁移状态：`aligned`
-- 导出：`AtVxeGrid`, `useAtVxeGrid`, `setupAtVxeTable`
-- 审计得分：84/100 [B]
-- 简介：基于 vxe-table 4.24+ 与 vxe-pc-ui 4.21+ 的增强表格引擎（已取代 ReVxeTableBar），内置 AtForm 搜索栏联动、proxy 代理分页、工具栏刷新/缩放/列配置、虚拟滚动与暗色主题同步。
+- 导出：`AtVxeGrid`
+- 审计得分：87/100 [B]
+- 简介：基于 vxe-table 4.24+ 的单文件表格封装，可选内置 AtForm 搜索栏与 proxyQuery 异步分页。
 
 ### Do
-- 新代码统一从 @/components/AtVxeGrid 导入使用
+- 直接从 @/components/AtVxeGrid 引入单文件组件使用
 
 ### Don't
-- 禁止硬编码黑白灰 hex，样式统一走语义化 CSS Token
+- 禁止为单组件引入额外多 UI 库适配层或状态总线
 
 ### 示例
 ```vue
-const [Grid] = useAtVxeGrid({ gridOptions: { columns, proxyConfig } });
+<AtVxeGrid />
 ```
 
 ## ReAnimateSelector（目标名：AtAnimateSelector）

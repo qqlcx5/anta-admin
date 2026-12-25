@@ -1,3 +1,1 @@
-export { default as JsonViewer } from './index.vue';
-
-export * from './types';
+export { default as AtJsonViewer } from "./AtJsonViewer.vue";
