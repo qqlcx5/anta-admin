@@ -1,73 +1,89 @@
 ---
 name: sync-upstream
 description: >-
-  将上游模板仓库（vue-pure-admin）的工程配置、依赖升级、Bug 修复与大版本 API 适配安全迁移至当前 anta-admin 项目，同时保留 Anta 品牌规范与本地化架构（不回退 @pureadmin/* 或旧图标组件）。当用户提到同步上游、迁移 vue-pure-admin 更新、拉取新工程配置并执行本 skill 时使用。
+  通过 Git Vendor Branch（upstream-sync）与原生三方合并（zdiff3 + rerere）将上游模板仓库（vue-pure-admin）的工程配置、依赖升级、Bug 修复与大版本 API 适配同步至当前 anta-admin 项目，同时保留 Anta 核心架构与本地化改动。当用户提到同步上游、迁移 vue-pure-admin 更新或执行本 skill 时使用。
 ---
 
-# 同步上游工程更新（Anta Admin）
+# 同步上游工程更新（Vendor Branch + 三方合并）
 
-按以下流程将上游新版本的工程变更、依赖升级、Bug 修复与 API 适配迁移到当前项目，并严格遵守根目录 `AGENTS.md` 规范。
+采用纯净供应商分支 `upstream-sync` + Git 原生三方合并，不再克隆上游到项目子目录，也不再使用正则过滤脚本。先阅读策略清单：[sync-state.md](./references/sync-state.md)。
 
-## 前置约束（不可违反）
+## 前置约束
 
-- **严禁覆盖本地架构重构**：不得重新引入 `@pureadmin/utils`、`@pureadmin/descriptions`、`@pureadmin/table`、`withInstall` 或 `IconifyIconOffline` / `IconifyIconOnline` / `FontIcon` / `iconfont`。
-- **严禁恢复已主动移除的工程文件**：不得加回 `.github/`、`.dockerignore`、`.nvmrc`、`Dockerfile`、`.husky/`、`CHANGELOG*.md`、`README.en-US.md`、`public/logo.svg`（详见 [sync-state.md](./references/sync-state.md)）。
-- **严禁覆盖品牌与仓库信息**：保留 `package.json` 的 `name`、`description`、`keywords`、`homepage`、`repository`、`bugs`、`author`、`lodash-es`、`@types/lodash-es`；保留 `anta-admin` 的 `README.md`、`public/*.png`、`build/info.ts`、`index.html`、`public/platform-config.json`、`src/views/about/index.vue`、`src/utils/*`、`src/components/ReDescriptions/*`、`src/components/RePureTable/*`、`src/components/ReIcon/src/AtIcon.vue`。
-- **零历史兜底与先告知**：如本次迁移涉及需要破坏旧用法或存在架构冲突，先明确告知用户再行动；不要写兼容垫片或双轨代码。
-- **不擅自操作 git 或删除目录**：除非用户明确要求，不执行 `git add` / `git commit` / `git reset`，也不删除用户克隆的上游目录（如 `./vue-pure-admin`）。
-
-参考当前同步基线与排除清单：[sync-state.md](./references/sync-state.md)。
+- **遵守 `AGENTS.md` 与 `sync-state.md` 中的 `keepOurs` 清单**：不得重新引入 `@pureadmin/utils`、`@pureadmin/descriptions`、`@pureadmin/table`、`withInstall` 或旧图标组件（`IconifyIconOffline`、`IconifyIconOnline`、`FontIcon`、`iconfont`）；不得恢复已主动移除的文件（`.github/`、`.dockerignore`、`.nvmrc`、`Dockerfile`、`.husky/`、`CHANGELOG*.md`、`README.en-US.md`、`public/logo.svg` 等）。
+- **不再对上游演示页与 mock 改名**：保持上游 `mock/` 及非业务示例页的原命名（减少无意义冲突），不要再做批量 `pure*` → `anta*` 替换；确实用不到的演示页直接删除并加入 `keepOurs`。
+- **不擅自推送或提交**：合并与验证完成后保留结果供用户核对，除非用户明确要求，不执行 `git commit` 或 `git push`。
 
 ## 执行步骤
 
-### 1. 确认上游目录与基线状态
-
-1. 检查当前仓库状态与上游目录（默认 `./vue-pure-admin`）：
-   ```bash
-   git status -s && node -v && pnpm -v
-   git -C vue-pure-admin log -n 5 --oneline --format="%h %ad %s" --date=short
-   ```
-2. 若 `./vue-pure-admin` 不存在，向用户确认上游仓库路径或本地克隆位置后再继续。
-3. 读取 [sync-state.md](./references/sync-state.md)，对比当前上游 commit 与上次已同步 commit，确认是否有新更新。
-
-### 2. 运行差异分析脚本
-
-使用内置 Node.js 脚本（零依赖）[diff_upstream.mjs](./scripts/diff_upstream.mjs) 自动过滤已知品牌、本地替代模块与纯导入路径差异：
+### 1. 预检仓库状态
 
 ```bash
-node .agent/skills/sync-upstream/scripts/diff_upstream.mjs --upstream vue-pure-admin
+git status -s && git merge-base master upstream-sync && git rev-parse --short upstream-sync
+git config --local merge.conflictStyle && git config --local rerere.enabled
 ```
 
-如果本地保留了上一次同步对应的上游快照目录，可额外传入 `--base <上次上游目录>` 做精确三方对比：
+- 确保工作区无未提交业务改动；确认 `upstream` remote 指向 `https://github.com/pure-admin/vue-pure-admin.git`。
+- 若 `merge.conflictStyle` 不是 `zdiff3` 或 `rerere.enabled` 不是 `true`，先设置：
+  ```bash
+  git config --local merge.conflictStyle zdiff3
+  git config --local rerere.enabled true
+  ```
+
+### 2. 更新纯净快照分支 `upstream-sync`
+
+无需切换分支，也不污染 `master` 工作区；用临时目录与临时索引原子推进 `upstream-sync`：
 
 ```bash
-node .agent/skills/sync-upstream/scripts/diff_upstream.mjs --upstream vue-pure-admin --base <old_upstream_dir>
+git fetch --depth=1 upstream main
+OLD_UP=$(git rev-parse upstream-sync)
+NEW_SHA=$(git rev-parse --short FETCH_HEAD)
+NEW_DATE=$(git show -s --format=%cs FETCH_HEAD)
+TMP_DIR=$(mktemp -d)
+IDX_DIR=$(mktemp -d)
+trap 'rm -rf "$TMP_DIR" "$IDX_DIR"' EXIT
+git archive --format=tar FETCH_HEAD | tar -x -C "$TMP_DIR"
+GIT_DIR="$(git rev-parse --absolute-git-dir)" GIT_WORK_TREE="$TMP_DIR" GIT_INDEX_FILE="$IDX_DIR/index" git add -f -A -- .
+TREE=$(GIT_INDEX_FILE="$IDX_DIR/index" git write-tree)
+if [ "$TREE" = "$(git rev-parse upstream-sync^{tree})" ]; then
+  echo "NO_UPSTREAM_CHANGES"
+else
+  NEW_UP=$(git commit-tree "$TREE" -p "$OLD_UP" -m "chore(upstream): snapshot vue-pure-admin@$NEW_SHA ($NEW_DATE)")
+  git update-ref refs/heads/upstream-sync "$NEW_UP" "$OLD_UP"
+  echo "UPDATED: $(echo "$OLD_UP" | cut -c1-7) -> $(git rev-parse --short upstream-sync) ($NEW_SHA $NEW_DATE)"
+fi
 ```
 
-重点审查脚本输出的 5 个区块：
-- **新增 / 删除文件**：只迁移真正的新功能/工程配置，跳过 `CHANGELOG*.md`、`README.en-US.md`、`public/logo.svg`、旧图标资源及已主动移除的 `.github/`、`.dockerignore`、`.nvmrc`、`Dockerfile`、`.husky/`。
-- **`package.json` 差异**：逐项核对 `scripts`、`engines`、`dependencies`、`devDependencies`。遇到大版本升级（如 `major` 变更）时，务必在 `src/`、`build/` 中 `grep` 所有引用点核实破坏性变更。
-- **工程配置差异**：检查 `pnpm-workspace.yaml`、`build/*`、`tsconfig.json`、`vite.config.ts`、`eslint.config.js`、`stylelint.config.js`、`postcss.config.js`、`commitlint.config.js`、`.lintstagedrc`、`.prettierrc.js`。
-  - 注意：保留 `build/utils.ts` 的本地 `sum` / `formatBytes` 和默认 JSON 导入（兼容 Vite `configLoader: 'native'`），不要改回 `@pureadmin/utils` 或路径别名。
-- **源码实质差异**：重点合入 Bug 修复、样式兼容（如 Sass 插值）及大版本 API 适配；保留 `anta-admin` 的仓库外链（`qqlcx5/anta-admin`）和 `AtIcon` / `anta-*` 前缀。
-- **`types/global-components.d.ts`**：仅同步当前 `src/main.ts` 实际全局注册的组件（如 `Auth`、`Perms`），不要恢复已移除的旧图标组件声明。
+若输出 `NO_UPSTREAM_CHANGES`，直接告知用户上游无新变更并结束。
 
-### 3. 应用迁移变更
+### 3. 只看“上游真正改了什么”
 
-1. 先更新工程配置文件（如 `pnpm-workspace.yaml`、`eslint.config.js`、`stylelint.config.js`、`vite.config.ts` 等），不要恢复已主动移除的 `.github/`、`.dockerignore`、`.nvmrc`、`Dockerfile`、`.husky/`。
-2. 更新 `package.json`：
-   - 保留 `anta-admin` 元信息与 `lodash-es` / `@types/lodash-es`。
-   - 排除 `@pureadmin/descriptions`、`@pureadmin/table`、`@pureadmin/utils`。
-   - 同步上游 `scripts`、`engines` 及其他依赖版本（移除上游已废弃的 `@types/*`）。
-3. 合入源码 Bug 修复与大版本 API 适配，确保不引入上游品牌链接或旧依赖导入。
-4. 安装依赖以重新生成匹配当前 `package.json` 的 `pnpm-lock.yaml`（**不要**直接拷贝上游 `pnpm-lock.yaml`）：
-   ```bash
-   pnpm install
-   ```
+```bash
+git diff --stat "$OLD_UP..upstream-sync"
+git diff "$OLD_UP..upstream-sync"
+```
 
-### 4. 验证与修复工具链兼容性
+重点检查两件事：
+1. `package.json` 是否有 **major（大版本）** 依赖升级；若有，在 `src/`、`build/` 中 `grep` 引用点，警惕合并零冲突但运行报错的“沉默破坏”。
+2. 是否有文件触及 [sync-state.md](./references/sync-state.md) 的 `keepOurs` / `keepDeleted` 清单。
 
-依次执行全套校验（`stylelint` 显式限定目录，避免扫描未跟踪的 `vue-pure-admin/`）：
+### 4. 执行三方合并并处理冲突
+
+在 `master` 上发起可审阅的三方合并（不自动提交）：
+
+```bash
+git merge --no-commit --no-ff upstream-sync
+```
+
+按以下规则处理冲突与排除项：
+- **命中 `keepDeleted` 的新增/修改冲突**：直接 `git rm -f -- <path>`（保持删除，不要恢复）。
+- **命中 `keepOurs` 的修改冲突**：`git checkout --ours -- <path> && git add -- <path>`。
+- **`pnpm-lock.yaml`**：不手工解冲突，直接保留 ours 后重跑 `pnpm install` 重新生成。
+- **`package.json`**：保留 `anta-admin` 元信息、`lodash-es` / `@types/lodash-es`，排除 `@pureadmin/*`，同步其余依赖版本、脚本与 `engines`。
+- **其余真实代码冲突**：结合 `zdiff3` 的共同祖先块（`|||||||`）精准合并；不要把上游 `mock/` 或示例页批量改名为 `anta*`。
+- 若 `package.json` 有变动，执行 `pnpm install` 更新依赖与锁文件。
+
+### 5. 验证工具链并更新记录
 
 ```bash
 pnpm typecheck
@@ -76,14 +92,6 @@ pnpm exec stylelint "src/**/*.{css,scss,vue}" index.html
 pnpm build
 ```
 
-- 若新版本 `prettier` / `eslint` / `stylelint` / `vite` 产生格式报错或新配置警告，按最小改动修复后重跑对应检查直至全部退出码为 `0`。
-- 对 `pnpm` 或 Node 版本不匹配产生的非阻塞警告，记录并在最终报告中告知用户。
-
-### 5. 更新同步记录并汇报
-
-1. 更新 [sync-state.md](./references/sync-state.md)，记录新的上游 commit SHA、提交日期、迁移文件摘要与关键依赖大版本变更。
-2. 检查 `git status -s` 与 `git diff --stat`（不执行提交）。
-3. 向用户简明汇报：
-   - 上游新旧版本与实际迁移的文件/依赖清单；
-   - 按 `AGENTS.md` 跳过的冲突项/排除项；
-   - 各项校验结果与环境提示（如 `pnpm` 未知字段警告、Node 版本要求、未跟踪的 `vue-pure-admin/` 建议清理或加入 `.gitignore`、以及本次范围外发现的历史残留）。
+- 若新版本 `prettier` / `eslint` / `stylelint` / `vite` 引入格式或配置警告，做最小修复并重跑对应检查直至通过。
+- 更新 [sync-state.md](./references/sync-state.md) 中的 `lastSyncedUpstreamCommit`、`upstreamSyncBranchCommit` 与简要变更记录。
+- 向用户汇报：上游新旧提交、实际合并文件与大版本升级项、按 `keepOurs`/`keepDeleted` 跳过项、校验结果与环境警告，提醒用户确认后自行提交 `master` 并推送 `master` 与 `upstream-sync`（也可视情况执行 `git merge --abort` 回退）。

@@ -1,4 +1,12 @@
-# 上游同步状态记录
+# 上游同步策略与状态清单
+
+## 同步锚点
+
+- **上游仓库**：`upstream` → `https://github.com/pure-admin/vue-pure-admin.git`
+- **供应商分支**：`upstream-sync`（当前快照提交：`d75e5f1`）
+- **已同步上游提交**：`02d4399`（`2026-12-08`，`chore: 更新 vue-waterfall-plugin-next 至 v3 版本`）
+- **共同祖先（merge-base）**：已通过 `git merge -s ours --allow-unrelated-histories` 锚定到 `master`
+- **上游 mock / 示例页策略**：**A. 不再改名**（不再批量将 `pure*` 改为 `anta*`，用不到的直接删除并加入 `keepDeleted`）
 
 ## 与上游“仅改名”的实际架构差异
 
@@ -8,42 +16,45 @@
 - **组件与图标体系重构**：已移除 `withInstall` 以及 `IconifyIconOffline`、`IconifyIconOnline`、`FontIcon`（含 `iconfont`），统一使用 `AtIcon` 与全局组件注册。
 - **文档与静态资源替换**：已替换静态资源（`public/logo.png` 等）并重写 `README.md`，移除了 `CHANGELOG*.md` 与 `README.en-US.md`。
 
-因此每次同步**不得**重新引入 `@pureadmin/*` 依赖、旧图标组件、`withInstall` 或上游文档，也**不得**覆盖 `anta-admin` 的仓库信息、品牌文案及本地化改动（如 `build/info.ts`、`build/optimize.ts`、`index.html`、`public/platform-config.json`、`tsconfig.json`、`src/main.ts`、`src/views/about/index.vue`、`src/utils/*`）。
+因此每次同步**不得**重新引入 `@pureadmin/*` 依赖、旧图标组件、`withInstall` 或上游文档，也**不得**覆盖 `anta-admin` 的仓库信息、品牌文案及本地化改动。
 
-## 最近一次同步
+## `keepOurs` 清单（冲突时保留本地版本）
 
-- **上游仓库**：`https://github.com/pure-admin/vue-pure-admin.git`
-- **已同步上游提交**：`02d4399`（`2026-12-08`，`chore: 更新 vue-waterfall-plugin-next 至 v3 版本`）
-- **当前项目提交（anta-admin）**：`b7a7537`（`2026-12-26`，`chore: 升级项目依赖并优化构建脚本警告输出`）
-- **上一基线提交（anta-admin）**：`3813bfb`（`2026-09-17`）
+| 路径 | 长期分叉理由（Patch Note） |
+| :--- | :--- |
+| `package.json`（部分字段） | 保留 `anta-admin` 元信息与 `lodash-es`/`@types/lodash-es`，排除 `@pureadmin/*` |
+| `build/info.ts` | Anta Admin 构建横幅文案，去除上游文档外链 |
+| `build/optimize.ts` | 不预构建已移除的 `@pureadmin/utils` |
+| `build/utils.ts` | 本地 `sum` / `formatBytes` 与默认 JSON 导入（消除 Vite native 警告） |
+| `build/compress.ts` | 使用原生 `Array.isArray`，不引入 `@pureadmin/utils` |
+| `build/plugins.ts` | 已移除 `iconfont`，无需 `removeConsole` 排除项 |
+| `tsconfig.json` | 不声明已移除的 `@pureadmin/*/volar` 类型 |
+| `types/global-components.d.ts` | 仅声明实际全局注册的组件（`AtIcon`、`PureDescriptions`/`AntaDescriptions`、`PureTable`、`Auth`、`Perms`） |
+| `index.html`、`public/platform-config.json`、`README.md`、`src/views/about/index.vue` | Anta 品牌文案、标题与平台配置 |
+| `src/main.ts` | 全局注册本地组件与 `AtIcon`，不引入 `@pureadmin/*` |
+| `src/utils/*`、`src/components/ReDescriptions/*`、`src/components/RePureTable/*`、`src/components/ReIcon/src/AtIcon.vue` | 本地替代实现与统一图标心智模型 |
+| `public/{apple-touch-icon,favicon,logo}.png` | Anta 品牌静态资源 |
+| `AGENTS.md`、`.agent/` | 本仓库研发规范与 Skill |
 
-### 本次已迁移内容
+## `keepDeleted` 清单（上游更新时保持删除，不恢复）
 
-- **工程配置**：`pnpm-workspace.yaml`（`permissions.vue-virtual-scroller.skills: false`）。（注：`.github/`、`.dockerignore`、`.nvmrc`、`Dockerfile`、`.husky/` 已在 `1f0462f` / `b7a7537` 主动移除，后续同步不再恢复。）
-- **依赖与脚本**：`package.json` 同步上游版本（含 `intro.js` v8、`vditor` v4、`vue-waterfall-plugin-next` v3、`wavesurfer.js` v8、`@vueuse/core` v15、`stylelint` v18、`cssnano` v10、`boxen` v9、`unplugin-icons` v24、`vite-plugin-router-warn` v3、`@types/node` v26 等），移除 `@types/intro.js`，`scripts` 增加 `--no-warnings`，`engines.node >=22.22.3`。
-- **源码修复与适配**：
-  - `src/layout/components/lay-content/index.vue`（`layout.value` 判断修复）
-  - `src/layout/hooks/useDataThemeChange.ts`（`async onReset` 与 `resetRouter` 顺序）
-  - `src/store/modules/user.ts`（`async logOut` 与 `resetRouter` 顺序）
-  - `src/style/dark.scss`（`#{color.adjust(...)}` Sass 插值）
-  - `src/views/able/wavesurfer/index.vue`（`wavesurfer.js` v8：`ref<WaveSurfer | null>(null)` + `getDuration()`）
-  - `src/views/components/selector.vue`（`div v-for` 包裹与 `#header` 位置，保留 `anta-admin` 链接）
-  - `src/views/components/waterfall/index.vue`（`vue-waterfall-plugin-next` v3：`#item` → `#default`）
-  - `src/views/guide/index.vue`（`intro.js` v8：`intro()` → `intro.tour()`）
-  - `src/views/markdown/components/Vditor.vue`（`vditor` v4：`rose-pine` → `github-dark`）
-  - `types/global-components.d.ts`（新增 `Auth`、`Perms` 全局类型声明）
-- **工具链兼容修复**：
-  - `build/utils.ts`（默认导入 `package.json` 消除 Vite `configLoader: 'native'` 警告）
-  - `src/utils/tools.ts`（按 Prettier 3.10 换行）
+| 路径 | 长期分叉理由（Patch Note） |
+| :--- | :--- |
+| `.github/` | 已在 `1f0462f` 主动移除上游 issue 模板与 CI workflow |
+| `.dockerignore`、`.nvmrc`、`Dockerfile` | 已在 `b7a7537` 主动移除 |
+| `.husky/` | 当前仓库已移除 husky 钩子目录 |
+| `CHANGELOG*.md`、`README.en-US.md` | 不保留上游变更日志与英文文档 |
+| `public/logo.svg` | 已替换为 Anta PNG 图标 |
+| `src/assets/iconfont/*`、`src/components/ReIcon/src/{iconfont,iconifyIconOffline,iconifyIconOnline}.ts` | 统一收口为 `AtIcon`，移除旧图标方案 |
 
-## 长期排除项（不得回退）
+## 最近同步摘要
 
-- **排除的上游依赖**：`@pureadmin/utils`、`@pureadmin/descriptions`、`@pureadmin/table`
-- **保留的本地依赖**：`lodash-es`、`@types/lodash-es`
-- **保留的本地模块与资源**：`src/utils/*`、`src/components/ReDescriptions/*`、`src/components/RePureTable/*`、`src/components/ReIcon/src/AtIcon.vue`、`public/{apple-touch-icon,favicon,logo}.png`、`README.md`、`AGENTS.md`
-- **跳过恢复的上游文件**：`.github/`、`.dockerignore`、`.nvmrc`、`Dockerfile`、`.husky/`、`CHANGELOG*.md`、`README.en-US.md`、`public/logo.svg`、`src/assets/iconfont/*`、`src/components/ReIcon/src/{iconfont,iconifyIconOffline,iconifyIconOnline}.ts`
+- **`02d4399`（`2026-12-08`，提交 `b7a7537`）**：
+  - 工程：`pnpm-workspace.yaml` 新增 `permissions.vue-virtual-scroller.skills: false`；`package.json` 依赖升级（含 `intro.js` v8、`vditor` v4、`vue-waterfall-plugin-next` v3、`wavesurfer.js` v8、`@vueuse/core` v15、`stylelint` v18、`cssnano` v10、`boxen` v9、`unplugin-icons` v24、`vite-plugin-router-warn` v3、`@types/node` v26），移除 `@types/intro.js`，`scripts` 增加 `--no-warnings`，`engines.node >=22.22.3`。
+  - 修复/适配：`lay-content/index.vue`、`useDataThemeChange.ts`、`user.ts`、`dark.scss`、`wavesurfer/index.vue`、`selector.vue`、`waterfall/index.vue`、`guide/index.vue`、`Vditor.vue`、`types/global-components.d.ts`、`build/utils.ts`、`src/utils/tools.ts`。
 
 ## 已知环境提示
 
 - `pnpm@12.3.4` 暂不识别 `pnpm-workspace.yaml` 中的 `permissions` 字段并会输出警告，不影响安装。
-- 本地 Node 版本（`v24.14.1`）满足 `engines.node >=22.22.3`。
+- 本地 Node（`v24.14.1`）满足 `engines.node >=22.22.3`。
+- `.git/config` 中仍存在 `core.hookspath=.husky/_`（因 `.husky/` 已移除，后续可按需 `git config --local --unset core.hookspath` 清理）。
