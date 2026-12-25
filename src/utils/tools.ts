@@ -171,7 +171,9 @@ export function getQueryMap(url?: string): Record<string, string> {
  */
 export function sanitizeSvg(svgElement: SVGElement | Element): void {
   if (!svgElement) return;
-  svgElement.querySelectorAll("script, foreignObject").forEach(el => el.remove());
+  svgElement
+    .querySelectorAll("script, foreignObject")
+    .forEach(el => el.remove());
   const sanitizeNode = (el: Element) => {
     const attrs = Array.from(el.attributes);
     for (const attr of attrs) {
