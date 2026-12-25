@@ -17,4 +17,4 @@
 - 技能入口：[`.agent/skills/anta-design-system/SKILL.md`](./.agent/skills/anta-design-system/SKILL.md)
 - 规范索引：[`design-system/llms.txt`](./design-system/llms.txt) / [`design-system/llms-full.txt`](./design-system/llms-full.txt)
 - 工作规则：新建页面先查 `pnpm ds template --list`，调用组件前先查 `pnpm ds component <Name> [--props]`；样式仅用 `--anta-*` / `--el-*` / Tailwind `@theme` 语义 Token；变更后执行 `pnpm ds generate`、`pnpm ds audit --write` 与 `pnpm ds doctor`。
-- MCP Server：`pnpm ds mcp`（zero-dependency stdio JSON-RPC 2.0，提供 `anta_search` / `anta_component` / `anta_template` / `anta_docs` / `anta_theme` / `anta_doctor` / `anta_audit`）。
+- MCP Server：`pnpm ds mcp`（zero-dependency stdio JSON-RPC 2.0，提供 `anta_search` / `anta_component` / `anta_template` / `anta_docs` / `anta_theme` / `anta_check_props` / `anta_doctor` / `anta_audit`）。

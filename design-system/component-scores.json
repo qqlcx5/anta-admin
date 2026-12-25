@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "rubricVersion": "1.0.0",
   "generatedBy": "anta-ds/1.0.0",
-  "generatedAt": "2026-12-25T19:18:26.298Z",
+  "generatedAt": "2026-12-25T19:24:47.549Z",
   "rubric": [
     {
       "key": "accessibility",
@@ -89,9 +89,98 @@
       "F": 0
     },
     "totalBlocking": 1,
-    "totalWarnings": 26
+    "totalWarnings": 21
   },
   "components": [
+    {
+      "name": "AtDescriptions",
+      "targetName": "AtDescriptions",
+      "migrationStatus": "aligned",
+      "score": 77,
+      "grade": "C",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 3,
+      "sections": {
+        "accessibility": 3,
+        "theming": 5,
+        "publicApi": 5,
+        "behavior": 3,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 4,
+        "docs": 5,
+        "i18n": 4,
+        "responsive": 4,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§1",
+          "severity": "warning",
+          "message": "检测到 1 处 div/span 点击事件且缺少键盘交互处理。"
+        },
+        {
+          "section": "§4",
+          "severity": "warning",
+          "message": "检测到定时器/监听器/Observer，但未发现对应的卸载清理钩子。"
+        },
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        },
+        {
+          "section": "§7",
+          "severity": "warning",
+          "message": "类型声明中出现 13 处 any，建议逐步收紧类型。"
+        }
+      ]
+    },
+    {
+      "name": "AtTable",
+      "targetName": "AtTable",
+      "migrationStatus": "aligned",
+      "score": 87,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 1,
+      "sections": {
+        "accessibility": 5,
+        "theming": 5,
+        "publicApi": 5,
+        "behavior": 5,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 4,
+        "docs": 5,
+        "i18n": 2,
+        "responsive": 4,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        },
+        {
+          "section": "§7",
+          "severity": "warning",
+          "message": "类型声明中出现 25 处 any，建议逐步收紧类型。"
+        },
+        {
+          "section": "§9",
+          "severity": "info",
+          "message": "检测到约 30 行潜在硬编码中文文案，建议逐步接入 locales/ 与 $t()。"
+        }
+      ]
+    },
     {
       "name": "ReAnimateSelector",
       "targetName": "AtAnimateSelector",
@@ -412,59 +501,6 @@
       ]
     },
     {
-      "name": "ReDescriptions",
-      "targetName": "AtDescriptions",
-      "migrationStatus": "partial",
-      "score": 76,
-      "grade": "C",
-      "activeWeight": 96,
-      "totalWeight": 100,
-      "blockingCount": 0,
-      "warningCount": 4,
-      "sections": {
-        "accessibility": 3,
-        "theming": 5,
-        "publicApi": 5,
-        "behavior": 3,
-        "designStatic": 4,
-        "designRendered": null,
-        "testing": 1,
-        "codeHealth": 4,
-        "docs": 5,
-        "i18n": 4,
-        "responsive": 4,
-        "lifecycle": 2
-      },
-      "findings": [
-        {
-          "section": "§1",
-          "severity": "warning",
-          "message": "检测到 1 处 div/span 点击事件且缺少键盘交互处理。"
-        },
-        {
-          "section": "§4",
-          "severity": "warning",
-          "message": "检测到定时器/监听器/Observer，但未发现对应的卸载清理钩子。"
-        },
-        {
-          "section": "§6",
-          "severity": "info",
-          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
-        },
-        {
-          "section": "§7",
-          "severity": "warning",
-          "message": "类型声明中出现 13 处 any，建议逐步收紧类型。"
-        },
-        {
-          "section": "§11",
-          "severity": "warning",
-          "message": "检测到 6 处历史品牌残留（待迁移阶段统一清除）。",
-          "file": "src/components/ReDescriptions/index.ts"
-        }
-      ]
-    },
-    {
       "name": "ReDialog",
       "targetName": "AtDialog",
       "migrationStatus": "pending",
@@ -661,32 +697,27 @@
       "name": "ReFlowChart",
       "targetName": "AtFlowChart",
       "migrationStatus": "pending",
-      "score": 86,
+      "score": 88,
       "grade": "B",
       "activeWeight": 96,
       "totalWeight": 100,
       "blockingCount": 0,
-      "warningCount": 1,
+      "warningCount": 0,
       "sections": {
         "accessibility": 5,
         "theming": 5,
         "publicApi": 5,
         "behavior": 4,
-        "designStatic": 4,
+        "designStatic": 5,
         "designRendered": null,
         "testing": 1,
         "codeHealth": 5,
         "docs": 5,
         "i18n": 2,
         "responsive": 5,
-        "lifecycle": 3
+        "lifecycle": 4
       },
       "findings": [
-        {
-          "section": "§5a",
-          "severity": "info",
-          "message": "样式中存在 1 处 !important。"
-        },
         {
           "section": "§6",
           "severity": "info",
@@ -699,11 +730,6 @@
         },
         {
           "section": "§11",
-          "severity": "warning",
-          "message": "检测到内置 iconfont 资产目录，建议统一迁移到 AtIcon / Iconify。"
-        },
-        {
-          "section": "§11",
           "severity": "info",
           "message": "组件目录待按 AGENTS.md 迁移为目标名 AtFlowChart。"
         }
@@ -713,12 +739,12 @@
       "name": "ReIcon",
       "targetName": "AtIcon",
       "migrationStatus": "partial",
-      "score": 85,
+      "score": 86,
       "grade": "B",
       "activeWeight": 96,
       "totalWeight": 100,
       "blockingCount": 0,
-      "warningCount": 1,
+      "warningCount": 0,
       "sections": {
         "accessibility": 5,
         "theming": 4,
@@ -731,7 +757,7 @@
         "docs": 5,
         "i18n": 3,
         "responsive": 5,
-        "lifecycle": 3
+        "lifecycle": 4
       },
       "findings": [
         {
@@ -753,11 +779,6 @@
           "section": "§9",
           "severity": "info",
           "message": "检测到约 1 行潜在硬编码中文文案，建议逐步接入 locales/ 与 $t()。"
-        },
-        {
-          "section": "§11",
-          "severity": "warning",
-          "message": "检测到旧图标别名导出（IconifyIconOffline/Online/FontIcon），应仅保留 AtIcon / useRenderIcon。"
         }
       ]
     },
@@ -894,53 +915,6 @@
           "section": "§11",
           "severity": "info",
           "message": "组件目录待按 AGENTS.md 迁移为目标名 AtPerms。"
-        }
-      ]
-    },
-    {
-      "name": "RePureTable",
-      "targetName": "AtTable",
-      "migrationStatus": "pending",
-      "score": 87,
-      "grade": "B",
-      "activeWeight": 96,
-      "totalWeight": 100,
-      "blockingCount": 0,
-      "warningCount": 1,
-      "sections": {
-        "accessibility": 5,
-        "theming": 5,
-        "publicApi": 5,
-        "behavior": 5,
-        "designStatic": 4,
-        "designRendered": null,
-        "testing": 1,
-        "codeHealth": 4,
-        "docs": 5,
-        "i18n": 2,
-        "responsive": 4,
-        "lifecycle": 4
-      },
-      "findings": [
-        {
-          "section": "§6",
-          "severity": "info",
-          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
-        },
-        {
-          "section": "§7",
-          "severity": "warning",
-          "message": "类型声明中出现 25 处 any，建议逐步收紧类型。"
-        },
-        {
-          "section": "§9",
-          "severity": "info",
-          "message": "检测到约 30 行潜在硬编码中文文案，建议逐步接入 locales/ 与 $t()。"
-        },
-        {
-          "section": "§11",
-          "severity": "info",
-          "message": "组件目录待按 AGENTS.md 迁移为目标名 AtTable。"
         }
       ]
     },
@@ -1104,7 +1078,7 @@
       "activeWeight": 96,
       "totalWeight": 100,
       "blockingCount": 0,
-      "warningCount": 2,
+      "warningCount": 1,
       "sections": {
         "accessibility": 3,
         "theming": 5,
@@ -1117,7 +1091,7 @@
         "docs": 5,
         "i18n": 4,
         "responsive": 5,
-        "lifecycle": 2
+        "lifecycle": 4
       },
       "findings": [
         {
@@ -1134,12 +1108,6 @@
           "section": "§6",
           "severity": "info",
           "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
-        },
-        {
-          "section": "§11",
-          "severity": "warning",
-          "message": "检测到 1 处历史品牌残留（待迁移阶段统一清除）。",
-          "file": "src/components/ReSegmented/src/type.ts"
         },
         {
           "section": "§11",
@@ -1209,25 +1177,25 @@
       "name": "ReSplitPane",
       "targetName": "AtSplitPane",
       "migrationStatus": "pending",
-      "score": 72,
+      "score": 73,
       "grade": "C",
       "activeWeight": 96,
       "totalWeight": 100,
       "blockingCount": 0,
-      "warningCount": 3,
+      "warningCount": 2,
       "sections": {
         "accessibility": 3,
         "theming": 2,
         "publicApi": 5,
         "behavior": 4,
-        "designStatic": 4,
+        "designStatic": 5,
         "designRendered": null,
         "testing": 1,
         "codeHealth": 5,
         "docs": 5,
         "i18n": 4,
         "responsive": 4,
-        "lifecycle": 3
+        "lifecycle": 4
       },
       "findings": [
         {
@@ -1238,22 +1206,12 @@
         {
           "section": "§2",
           "severity": "warning",
-          "message": "检测到 5 处硬编码色值且未引用语义化 Token（--anta-* / --el-* / Tailwind @theme）。"
-        },
-        {
-          "section": "§5a",
-          "severity": "info",
-          "message": "样式中存在 1 处 !important。"
+          "message": "检测到 3 处硬编码色值且未引用语义化 Token（--anta-* / --el-* / Tailwind @theme）。"
         },
         {
           "section": "§6",
           "severity": "info",
           "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
-        },
-        {
-          "section": "§11",
-          "severity": "warning",
-          "message": "检测到内置 iconfont 资产目录，建议统一迁移到 AtIcon / Iconify。"
         },
         {
           "section": "§11",

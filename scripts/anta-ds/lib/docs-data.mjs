@@ -155,7 +155,7 @@ export async function getDocTopic(topicId) {
         "1. 品牌名：`Anta`，产品名：`Anta Admin`。",
         "2. 前缀规范：新建/迁移组件统一 `At` 前缀；locales key、CSS 变量、Storage key 统一 `anta` 小写前缀。",
         "3. 零历史残留：代码、注释、文案、文档链接中禁止出现历史品牌名或旧别名。",
-        "4. 单一心智模型：同一功能只保留一种标准实现（如统一使用 `AtIcon` / `useRenderIcon`、`AntaDescriptions`）。",
+        "4. 单一心智模型：同一功能只保留一种标准实现（如统一使用 `AtIcon` / `useRenderIcon`、`AtDescriptions`、`AtTable`）。",
         "5. 不为历史兜底，但必须先告知：不留兼容垫片与双轨制，结构变更前先与用户确认。"
       ].join("\n");
       break;

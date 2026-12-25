@@ -19,6 +19,8 @@ import {
   toPosixRel
 } from "./lib/registry.mjs";
 import { buildLlmsFullTxt, buildLlmsTxt } from "./generate.mjs";
+import { checkPropsDrift } from "./lib/props-drift.mjs";
+import { checkThemes } from "./lib/theme-tools.mjs";
 import { okEnvelope, parseArgs, printJson } from "./lib/json-envelope.mjs";
 
 function parseMinVersion(range) {
@@ -96,11 +98,56 @@ export async function runDoctor() {
 
   // 5. Design tokens & themes
   const parsedTokens = parseThemesAndTokens();
+  const themeCheck = checkThemes();
   addCheck(
     "tokens-and-themes",
-    parsedTokens.themes.length > 0 && parsedTokens.rootTokens.length > 0 ? "pass" : "fail",
-    "主题与 Token 源检查",
-    `已解析 ${parsedTokens.themes.length} 套主题，${parsedTokens.rootTokens.length} 个 :root Token，${parsedTokens.tailwindTokens.length} 个 Tailwind @theme 映射`
+    parsedTokens.themes.length > 0 &&
+      parsedTokens.rootTokens.length > 0 &&
+      themeCheck.summary.healthy
+      ? "pass"
+      : "fail",
+    "主题与 Token 源及键完整性检查",
+    `已解析 ${parsedTokens.themes.length} 套主题（标准键 ${themeCheck.summary.canonicalKeyCount} 个，缺键/重复/空值主题 ${themeCheck.summary.inconsistentThemeCount} 个，:root 缺失 ${themeCheck.summary.missingInRootCount} 个），${parsedTokens.rootTokens.length} 个 :root Token，${parsedTokens.tailwindTokens.length} 个 Tailwind @theme 映射`
+  );
+
+  // 5b. MCP config (.mcp.json)
+  const mcpPath = path.join(REPO_ROOT, ".mcp.json");
+  let mcpOk = false;
+  let mcpDetail = "缺少 .mcp.json（可运行 pnpm ds init --targets mcp）";
+  if (fs.existsSync(mcpPath)) {
+    try {
+      const mcpJson = JSON.parse(fs.readFileSync(mcpPath, "utf8"));
+      const entry = mcpJson?.mcpServers?.["anta-ds"];
+      const scriptArg = entry?.args?.[0];
+      if (
+        entry?.command === "node" &&
+        typeof scriptArg === "string" &&
+        fs.existsSync(path.join(REPO_ROOT, scriptArg))
+      ) {
+        mcpOk = true;
+        mcpDetail = `已配置 anta-ds -> ${entry.command} ${scriptArg}`;
+      } else {
+        mcpDetail = ".mcp.json 中 anta-ds 配置缺失或脚本路径不存在";
+      }
+    } catch {
+      mcpDetail = ".mcp.json 不是合法 JSON";
+    }
+  }
+  addCheck("mcp-config", mcpOk ? "pass" : "warn", "MCP 客户端配置（.mcp.json）", mcpDetail);
+
+  // 5c. Component Props drift check (AST vs *.doc.mjs)
+  const drift = await checkPropsDrift();
+  const driftedSample = drift.components
+    .filter(c => c.unknownInSource.length > 0)
+    .slice(0, 3)
+    .map(c => `${c.name}(${c.unknownInSource.join(",")})`);
+  addCheck(
+    "props-drift",
+    drift.summary.staleDocPropCount === 0 ? "pass" : "warn",
+    "组件 Props 漂移校验（源码 AST vs *.doc.mjs）",
+    drift.summary.staleDocPropCount === 0
+      ? `已校验 ${drift.summary.checkedCount} 个组件，零虚构/过期文档 Prop（另有 ${drift.summary.undocumentedPropCount} 个透传/未录入源码字段）`
+      : `发现 ${drift.summary.driftedComponents} 个组件共 ${drift.summary.staleDocPropCount} 个文档 Prop 未在源码声明中匹配到：${driftedSample.join("；")}`
   );
 
   // 6. Audit ledger sync

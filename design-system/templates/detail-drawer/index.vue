@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { h } from "vue";
 import { addDrawer } from "@/components/ReDrawer";
-import { AntaDescriptions } from "@/components/ReDescriptions";
+import { AtDescriptions } from "@/components/AtDescriptions";
 import { ReText } from "@/components/ReText";
 import { useRenderIcon } from "@/components/ReIcon";
 
@@ -14,7 +14,7 @@ const record = {
   title: "示例业务记录",
   owner: "系统管理员",
   status: "运行中",
-  description: "使用 addDrawer + AntaDescriptions 构建标准化只读详情面板。"
+  description: "使用 addDrawer + AtDescriptions 构建标准化只读详情面板。"
 };
 
 const detailColumns = [
@@ -31,7 +31,7 @@ function openDetailDrawer() {
     size: "42%",
     contentRenderer: () =>
       h("div", { class: "p-2" }, [
-        h(AntaDescriptions, {
+        h(AtDescriptions, {
           data: [record],
           columns: detailColumns,
           border: true,

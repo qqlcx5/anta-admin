@@ -23,6 +23,8 @@
     "ds:doctor": "node scripts/anta-ds/doctor.mjs",
     "ds:audit": "node scripts/anta-ds/audit.mjs",
     "ds:generate": "node scripts/anta-ds/generate.mjs",
+    "ds:check-props": "node scripts/anta-ds/cli.mjs check-props",
+    "ds:init": "node scripts/anta-ds/init.mjs",
     "ds:mcp": "node scripts/anta-ds/mcp.mjs",
     "preinstall": "npx only-allow pnpm"
   },

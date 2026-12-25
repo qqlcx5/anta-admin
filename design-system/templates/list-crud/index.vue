@@ -158,7 +158,7 @@ function handleDelete(_row: RowItem) {
       </template>
 
       <template #default="{ size, dynamicColumns }">
-        <pure-table
+        <AtTable
           :size="size"
           :loading="loading"
           :data="dataList"
@@ -198,7 +198,7 @@ function handleDelete(_row: RowItem) {
               </template>
             </el-popconfirm>
           </template>
-        </pure-table>
+        </AtTable>
       </template>
     </PureTableBar>
   </div>

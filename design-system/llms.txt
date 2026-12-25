@@ -8,7 +8,9 @@
 - `pnpm ds component <Name> [--props]` — 查看组件真实 API 与用法
 - `pnpm ds template <name> [--scaffold <dir>]` — 查看或生成页面模板
 - `pnpm ds docs <topic>` — 查看设计规范与迁移指南
-- `pnpm ds theme [name]` — 实时读取 `src/style/` 主题与 Token
+- `pnpm ds theme [name]` — 实时读取 `src/style/` 主题与 Token（支持 `check` 校验与 `create <name>` 脚手架）
+- `pnpm ds check-props [--component <Name>]` — TypeScript AST 对比源码 Props 与文档漂移
+- `pnpm ds init [--targets agents,mcp,claude,cursor,gemini]` — 幂等初始化 Agent 入口与 `.mcp.json`
 - `pnpm ds doctor` — 工程健康度与品牌规范检查
 - `pnpm ds audit [--write]` — 11 维度组件审计与台账更新
 - `pnpm ds mcp` — 启动 stdio MCP Server
@@ -24,6 +26,8 @@
 - `migration`: 组件前缀迁移路线（Re* → At*） — 现有组件目录暂未重命名时的对齐原则与分阶段迁移策略。
 
 ## 组件清单（28 个）
+- `AtDescriptions`（目标 `AtDescriptions`，状态 `aligned`）: 基于 Element Plus ElDescriptions 的配置化描述列表组件，支持列定义、复制按钮、自定义渲染器与 loading。
+- `AtTable`（目标 `AtTable`，状态 `aligned`）: 基于 Element Plus ElTable 的本地化增强表格组件，内置列配置、分页、自适应视口高度（adaptive）与国际化。
 - `ReAnimateSelector`（目标 `AtAnimateSelector`，状态 `pending`）: 基于 animate.css 的动画效果可视化选择器，支持关键词筛选与 v-model 双向绑定。
 - `ReAuth`（目标 `AtAuth`，状态 `pending`）: 基于路由级按钮权限（hasAuth）的条件渲染组件，已全局注册为 <Auth>。
 - `ReBarcode`（目标 `AtBarcode`，状态 `pending`）: 基于 JsBarcode 的条形码渲染组件，支持 canvas/svg/img 等输出标签。
@@ -31,7 +35,6 @@
 - `ReCountTo`（目标 `AtCountTo`，状态 `pending`）: 数字滚动组件集，提供普通缓动计数（ReNormalCountTo）与回弹滚轮数字（ReboundCountTo）。
 - `ReCropper`（目标 `AtCropper`，状态 `pending`）: 基于 Cropper.js 的图片裁剪组件，支持圆形/矩形裁剪与右键功能菜单。
 - `ReCropperPreview`（目标 `AtCropperPreview`，状态 `pending`）: 基于 ReCropper 与 ElPopover 的头像裁剪与实时预览组合组件。
-- `ReDescriptions`（目标 `AtDescriptions`，状态 `partial`）: 基于 Element Plus ElDescriptions 的配置化描述列表组件，支持列定义、复制按钮、自定义渲染器与 loading。
 - `ReDialog`（目标 `AtDialog`，状态 `pending`）: 命令式全局弹窗系统（已在 src/App.vue 挂载），通过 addDialog / closeDialog 管理嵌套弹窗与确认按钮 loading。
 - `ReDrawer`（目标 `AtDrawer`，状态 `pending`）: 命令式全局抽屉系统，支持嵌套抽屉、自定义渲染器、方向控制与关闭拦截。
 - `ReFlicker`（目标 `AtFlicker`，状态 `pending`）: 函数式圆点/方形呼吸闪烁指示器，适合状态徽标与在线提示。
@@ -41,7 +44,6 @@
 - `ReImageVerify`（目标 `AtImageVerify`，状态 `pending`）: 前端 Canvas 图形验证码组件，点击画布刷新并通过 v-model:code 同步当前验证码。
 - `ReMap`（目标 `AtMap`，状态 `pending`）: 基于 @amap/amap-jsapi-loader 的高德地图封装组件，含点聚合与加载态。
 - `RePerms`（目标 `AtPerms`，状态 `pending`）: 基于角色权限字符串（hasPerms）的条件渲染组件，已全局注册为 <Perms>。
-- `RePureTable`（目标 `AtTable`，状态 `pending`）: 基于 Element Plus ElTable 的本地化增强表格组件，内置列配置、分页、自适应视口高度（adaptive）与国际化。
 - `RePureTableBar`（目标 `AtTableBar`，状态 `pending`）: 搭配 PureTable 的工具栏组件，内置刷新、密度切换、列显隐/固定/拖拽排序、全屏与树表展开折叠。
 - `ReQrcode`（目标 `AtQrcode`，状态 `pending`）: 基于 qrcode 的二维码组件，支持 canvas/img 输出、中心 Logo、失效遮罩与点击刷新。
 - `ReSeamlessScroll`（目标 `AtSeamlessScroll`，状态 `pending`）: 无缝滚动列表容器组件，支持悬停暂停、单步停顿与多方向滚动。
@@ -54,8 +56,8 @@
 - `ReVxeTableBar`（目标 `AtVxeTableBar`，状态 `pending`）: 配合 vxe-table 的表格工具栏组件，提供刷新、密度切换、列显隐/固定/拖拽排序与全屏。
 
 ## 页面模板（5 个）
-- `list-crud`（page）: 标准 CRUD 列表页 — 搜索表单 + PureTableBar/PureTable 工具栏与表格 + 分页 + addDialog 新增/编辑弹框 + 权限按钮。
-- `detail-drawer`（block）: 详情抽屉展示页 — 搭配 addDrawer 与 AntaDescriptions 的记录详情抽屉模板，支持状态标签与快捷操作。
+- `list-crud`（page）: 标准 CRUD 列表页 — 搜索表单 + PureTableBar/AtTable 工具栏与表格 + 分页 + addDialog 新增/编辑弹框 + 权限按钮。
+- `detail-drawer`（block）: 详情抽屉展示页 — 搭配 addDrawer 与 AtDescriptions 的记录详情抽屉模板，支持状态标签与快捷操作。
 - `settings-page`（page）: 分栏设置中心页 — 左侧分组导航 + 右侧 ElForm 配置表单，适配亮色/暗色与响应式窄屏。
 - `dashboard-overview`（page）: 仪表盘概览页 — KPI 统计卡片（ReNormalCountTo）+ 图表占位区 + 最近动态列表。
 - `login-page`（page）: 响应式登录页骨架 — 居中卡片登录布局 + ElForm 校验 + ReImageVerify 图形验证码位 + 暗色适配。
@@ -71,5 +73,5 @@
 - `auroraGreen`（酸橙绿）
 
 ## 审计概览
-- 已审计 28 个组件，平均分 81/100（等级 B），阻塞项 1，警告项 26。
+- 已审计 28 个组件，平均分 81/100（等级 B），阻塞项 1，警告项 21。
 

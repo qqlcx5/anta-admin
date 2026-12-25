@@ -13,6 +13,8 @@ import { DOC_TOPICS, getDocTopic } from "./lib/docs-data.mjs";
 import { findComponent, searchAll } from "./cli.mjs";
 import { runAudit } from "./audit.mjs";
 import { runDoctor } from "./doctor.mjs";
+import { checkPropsDrift } from "./lib/props-drift.mjs";
+import { buildThemeScaffold, checkThemes } from "./lib/theme-tools.mjs";
 
 const MCP_TOOLS = [
   {
@@ -63,11 +65,25 @@ const MCP_TOOLS = [
   },
   {
     name: "anta_theme",
-    description: "实时读取 src/style/ 中的多主题定义、:root CSS 变量与 Tailwind v4 @theme Token。",
+    description: "实时读取 src/style/ 主题与 Token，校验全部主题键完整性（action=check）或预览新主题骨架（action=create）。",
     inputSchema: {
       type: "object",
       properties: {
-        name: { type: "string", description: "可选主题名（如 light、default、auroraGreen）" }
+        action: { type: "string", enum: ["list", "get", "check", "create"], description: "操作类型，默认 list/get" },
+        name: { type: "string", description: "主题名（get 或 create 时使用）" },
+        label: { type: "string", description: "新主题中文备注名（create 时可选）" },
+        accent: { type: "string", description: "新主题主强调色 hex（create 时可选）" },
+        menuBg: { type: "string", description: "新主题菜单背景色（create 时可选）" }
+      }
+    }
+  },
+  {
+    name: "anta_check_props",
+    description: "使用 TypeScript AST 对比源码真实 Props/Options 与组件规范文档（*.doc.mjs）的漂移情况。",
+    inputSchema: {
+      type: "object",
+      properties: {
+        component: { type: "string", description: "可选组件名；省略则全量检查" }
       }
     }
   },
@@ -166,13 +182,41 @@ async function handleToolCall(name, args = {}) {
       return toolOk(doc);
     }
     case "anta_theme": {
+      const action = args.action ?? (args.name ? "get" : "list");
+      if (action === "check") {
+        return toolOk(checkThemes());
+      }
+      if (action === "create") {
+        try {
+          return toolOk(
+            buildThemeScaffold({
+              name: args.name ? String(args.name) : "",
+              label: args.label ? String(args.label) : null,
+              accent: args.accent ? String(args.accent) : "#4091f7",
+              menuBg: args.menuBg ? String(args.menuBg) : "#141a24",
+              write: false
+            })
+          );
+        } catch (err) {
+          return toolErr(err instanceof Error ? err.message : String(err));
+        }
+      }
       const parsed = parseThemesAndTokens();
-      if (!args.name) return toolOk(parsed);
+      if (!args.name || action === "list") return toolOk(parsed);
       const theme = parsed.themes.find(t => t.name.toLowerCase() === String(args.name).toLowerCase());
       if (!theme) {
         return toolErr(`Theme "${args.name}" not found. Available: ${parsed.themes.map(t => t.name).join(", ")}`);
       }
       return toolOk(theme);
+    }
+    case "anta_check_props": {
+      const res = await checkPropsDrift({
+        component: args.component ? String(args.component) : null
+      });
+      if (args.component && res.components.length === 0) {
+        return toolErr(`Component "${args.component}" not found.`);
+      }
+      return toolOk(res);
     }
     case "anta_doctor":
       return toolOk(await runDoctor());

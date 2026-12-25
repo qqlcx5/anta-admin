@@ -3,8 +3,8 @@ export const templates = [
     name: "list-crud",
     title: "标准 CRUD 列表页",
     category: "page",
-    summary: "搜索表单 + PureTableBar/PureTable 工具栏与表格 + 分页 + addDialog 新增/编辑弹框 + 权限按钮。",
-    components: ["RePureTableBar", "RePureTable", "ReDialog", "ReIcon", "ReAuth"],
+    summary: "搜索表单 + PureTableBar/AtTable 工具栏与表格 + 分页 + addDialog 新增/编辑弹框 + 权限按钮。",
+    components: ["RePureTableBar", "AtTable", "ReDialog", "ReIcon", "ReAuth"],
     files: [
       "design-system/templates/list-crud/index.vue",
       "design-system/templates/list-crud/form.vue"
@@ -14,8 +14,8 @@ export const templates = [
     name: "detail-drawer",
     title: "详情抽屉展示页",
     category: "block",
-    summary: "搭配 addDrawer 与 AntaDescriptions 的记录详情抽屉模板，支持状态标签与快捷操作。",
-    components: ["ReDrawer", "ReDescriptions", "ReIcon", "ReText"],
+    summary: "搭配 addDrawer 与 AtDescriptions 的记录详情抽屉模板，支持状态标签与快捷操作。",
+    components: ["ReDrawer", "AtDescriptions", "ReIcon", "ReText"],
     files: ["design-system/templates/detail-drawer/index.vue"]
   },
   {

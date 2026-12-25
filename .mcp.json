@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "anta-ds": {
+      "command": "node",
+      "args": ["scripts/anta-ds/mcp.mjs"]
+    }
+  }
+}

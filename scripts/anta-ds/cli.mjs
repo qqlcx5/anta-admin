@@ -12,6 +12,9 @@ import { DOC_TOPICS, getDocTopic } from "./lib/docs-data.mjs";
 import { runAudit } from "./audit.mjs";
 import { runDoctor } from "./doctor.mjs";
 import { runGenerate } from "./generate.mjs";
+import { VALID_INIT_TARGETS, runInit } from "./init.mjs";
+import { checkPropsDrift } from "./lib/props-drift.mjs";
+import { buildThemeScaffold, checkThemes } from "./lib/theme-tools.mjs";
 import { startMcpServer } from "./mcp.mjs";
 import {
   errorEnvelope,
@@ -71,10 +74,38 @@ export const CLI_MANIFEST = [
   },
   {
     name: "theme",
-    description: "实时解析 src/style/ 中的多主题定义、CSS 变量与 Tailwind v4 @theme Token。",
-    arguments: [{ name: "name", required: false, description: "主题名称（如 light、default、auroraGreen）" }],
+    description: "实时解析 src/style/ 主题与 Token，校验键完整性（check）或生成新主题骨架（create）。",
+    arguments: [
+      { name: "nameOrAction", required: false, description: "主题名、check 或 create" },
+      { name: "newThemeName", required: false, description: "配合 create 指定新主题名（lowerCamelCase）" }
+    ],
     options: [
       { name: "--list", type: "boolean", default: false, description: "列出全部主题" },
+      { name: "--label", type: "string", default: null, description: "配合 create 指定中文备注名" },
+      { name: "--accent", type: "string", default: "#4091f7", description: "配合 create 指定主强调色 hex" },
+      { name: "--menu-bg", type: "string", default: "#141a24", description: "配合 create 指定菜单背景色" },
+      { name: "--write", type: "boolean", default: false, description: "配合 create 追加写入 src/style/theme.scss（默认仅预览）" },
+      { name: "--json", type: "boolean", default: false, description: "以 JSON envelope 输出" }
+    ],
+    jsonSupported: true
+  },
+  {
+    name: "init",
+    description: "幂等初始化 Agent 入口与 MCP 配置（支持 agents、mcp、claude、cursor、gemini）。",
+    arguments: [],
+    options: [
+      { name: "--targets", type: "string", default: "agents,mcp", description: "逗号分隔的目标列表" },
+      { name: "--dry-run", type: "boolean", default: false, description: "仅预览将要执行的变更" },
+      { name: "--json", type: "boolean", default: false, description: "以 JSON envelope 输出" }
+    ],
+    jsonSupported: true
+  },
+  {
+    name: "check-props",
+    description: "使用 TypeScript AST 对比源码真实 Props/Options 与 design-system/components/*.doc.mjs。",
+    arguments: [],
+    options: [
+      { name: "--component", type: "string", default: null, description: "仅校验指定组件" },
       { name: "--json", type: "boolean", default: false, description: "以 JSON envelope 输出" }
     ],
     jsonSupported: true
@@ -520,12 +551,60 @@ async function main() {
     }
 
     case "theme": {
+      const first = args[0];
+      if (first === "check") {
+        const result = checkThemes();
+        if (asJson) {
+          printJson(okEnvelope("theme-check", result));
+        } else {
+          console.log(
+            `Theme Check — ${result.summary.themeCount} themes | ${result.summary.canonicalKeyCount} canonical keys | inconsistent=${result.summary.inconsistentThemeCount} missingInRoot=${result.summary.missingInRootCount} brokenTailwindRefs=${result.summary.brokenLocalTailwindRefCount}`
+          );
+          for (const t of result.themes) {
+            console.log(
+              `  [${t.status === "ok" ? "PASS" : "FAIL"}] ${t.name.padEnd(14)} (${t.tokenCount} tokens)` +
+                (t.missingKeys.length ? ` missing=${t.missingKeys.join(",")}` : "") +
+                (t.emptyKeys.length ? ` empty=${t.emptyKeys.join(",")}` : "") +
+                (t.duplicateKeys.length ? ` dup=${t.duplicateKeys.join(",")}` : "")
+            );
+          }
+          if (result.missingInRoot.length) {
+            console.log(`Missing in :root: ${result.missingInRoot.join(", ")}`);
+          }
+        }
+        if (!result.summary.healthy) process.exitCode = 1;
+        return;
+      }
+      if (first === "create") {
+        const newName = args[1];
+        try {
+          const scaffold = buildThemeScaffold({
+            name: newName,
+            label: typeof flags.label === "string" ? flags.label : null,
+            accent: typeof flags.accent === "string" ? flags.accent : "#4091f7",
+            menuBg: typeof flags["menu-bg"] === "string" ? flags["menu-bg"] : "#141a24",
+            write: Boolean(flags.write)
+          });
+          if (asJson) {
+            printJson(okEnvelope("theme-create", scaffold));
+          } else {
+            console.log(
+              scaffold.written
+                ? `Appended theme "${scaffold.name}" to ${scaffold.targetFile}:`
+                : `Preview theme "${scaffold.name}" (pass --write to append to ${scaffold.targetFile}):`
+            );
+            console.log(`\n${scaffold.scssBlock}`);
+          }
+        } catch (err) {
+          return fail("THEME_CREATE_FAILED", err.message, asJson);
+        }
+        return;
+      }
       const parsed = parseThemesAndTokens();
-      const name = args[0];
-      if (name && !flags.list) {
-        const theme = parsed.themes.find(t => t.name.toLowerCase() === name.toLowerCase());
+      if (first && !flags.list) {
+        const theme = parsed.themes.find(t => t.name.toLowerCase() === first.toLowerCase());
         if (!theme) {
-          return fail("THEME_NOT_FOUND", `未找到主题 "${name}"`, asJson, parsed.themes.map(t => t.name));
+          return fail("THEME_NOT_FOUND", `未找到主题 "${first}"`, asJson, [...parsed.themes.map(t => t.name), "check", "create"]);
         }
         if (asJson) {
           printJson(okEnvelope("theme", theme));
@@ -547,6 +626,51 @@ async function main() {
         console.log(`\nTailwind v4 @theme mappings: ${parsed.tailwindTokens.map(t => t.name).join(", ")}`);
         console.log(`Tailwind v4 @utility classes: ${parsed.tailwindUtilities.join(", ")}`);
       }
+      return;
+    }
+
+    case "init": {
+      const rawTargets =
+        typeof flags.targets === "string"
+          ? flags.targets.split(",")
+          : ["agents", "mcp"];
+      const res = runInit({ targets: rawTargets, dryRun: Boolean(flags["dry-run"]) });
+      if (res.invalidTargets) {
+        return fail("INVALID_INIT_TARGETS", `不支持的 init 目标：${res.invalidTargets.join(", ")}`, asJson, VALID_INIT_TARGETS);
+      }
+      if (asJson) printJson(okEnvelope("init", res));
+      else {
+        console.log(`Anta DS Init (${res.dryRun ? "dry-run" : "apply"}) — targets: ${res.targets.join(", ")}`);
+        for (const a of res.actions) {
+          console.log(`  [${a.action.padEnd(9)}] ${a.target}${a.reason ? ` (${a.reason})` : ""}`);
+        }
+      }
+      if (res.hasErrors) process.exitCode = 1;
+      return;
+    }
+
+    case "check-props": {
+      const component = typeof flags.component === "string" ? flags.component : null;
+      const res = await checkPropsDrift({ component });
+      if (component && res.components.length === 0) {
+        return fail("COMPONENT_NOT_FOUND", `未找到组件 "${component}"`, asJson);
+      }
+      if (asJson) printJson(okEnvelope("check-props", res));
+      else {
+        console.log(
+          `Props Drift Check — ${res.summary.checkedCount} components | drifted=${res.summary.driftedComponents} staleDocProps=${res.summary.staleDocPropCount} undocumentedSourceProps=${res.summary.undocumentedPropCount}`
+        );
+        for (const c of res.components) {
+          if (c.unknownInSource.length > 0 || component) {
+            console.log(
+              `  [${c.status === "ok" ? "PASS" : "WARN"}] ${c.name.padEnd(20)} src=${c.sourcePropCount} doc=${c.docPropCount}` +
+                (c.unknownInSource.length ? ` staleDoc=[${c.unknownInSource.join(", ")}]` : "") +
+                (c.undocumentedInDoc.length ? ` undocumented=[${c.undocumentedInDoc.slice(0, 6).join(", ")}${c.undocumentedInDoc.length > 6 ? ", ..." : ""}]` : "")
+            );
+          }
+        }
+      }
+      if (res.summary.staleDocPropCount > 0) process.exitCode = 1;
       return;
     }
 

@@ -97,8 +97,8 @@ pnpm ds theme --json
 
 新建后台页面时，优先从以下模板脚手架起手：
 
-- `list-crud`（page）：标准 CRUD 列表页 — 搜索表单 + PureTableBar/PureTable 工具栏与表格 + 分页 + addDialog 新增/编辑弹框 + 权限按钮。
-- `detail-drawer`（block）：详情抽屉展示页 — 搭配 addDrawer 与 AntaDescriptions 的记录详情抽屉模板，支持状态标签与快捷操作。
+- `list-crud`（page）：标准 CRUD 列表页 — 搜索表单 + PureTableBar/AtTable 工具栏与表格 + 分页 + addDialog 新增/编辑弹框 + 权限按钮。
+- `detail-drawer`（block）：详情抽屉展示页 — 搭配 addDrawer 与 AtDescriptions 的记录详情抽屉模板，支持状态标签与快捷操作。
 - `settings-page`（page）：分栏设置中心页 — 左侧分组导航 + 右侧 ElForm 配置表单，适配亮色/暗色与响应式窄屏。
 - `dashboard-overview`（page）：仪表盘概览页 — KPI 统计卡片（ReNormalCountTo）+ 图表占位区 + 最近动态列表。
 - `login-page`（page）：响应式登录页骨架 — 居中卡片登录布局 + ElForm 校验 + ReImageVerify 图形验证码位 + 暗色适配。
@@ -115,7 +115,7 @@ pnpm ds theme --json
 1. 品牌名：`Anta`，产品名：`Anta Admin`。
 2. 前缀规范：新建/迁移组件统一 `At` 前缀；locales key、CSS 变量、Storage key 统一 `anta` 小写前缀。
 3. 零历史残留：代码、注释、文案、文档链接中禁止出现历史品牌名或旧别名。
-4. 单一心智模型：同一功能只保留一种标准实现（如统一使用 `AtIcon` / `useRenderIcon`、`AntaDescriptions`）。
+4. 单一心智模型：同一功能只保留一种标准实现（如统一使用 `AtIcon` / `useRenderIcon`、`AtDescriptions`、`AtTable`）。
 5. 不为历史兜底，但必须先告知：不留兼容垫片与双轨制，结构变更前先与用户确认。
 
 ---
@@ -201,6 +201,101 @@ pnpm ds theme --json
 ---
 
 # 组件 API 规范（28 个）
+
+## AtDescriptions（目标名：AtDescriptions）
+- 路径：`src/components/AtDescriptions`
+- 分类：`data-display` | 全局注册：是 | 迁移状态：`aligned`
+- 导出：`AtDescriptions`
+- 审计得分：77/100 [C]
+- 简介：基于 Element Plus ElDescriptions 的配置化描述列表组件，支持列定义、复制按钮、自定义渲染器与 loading。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `data` | `Array<Record<string, any>>` | `[]` | 描述列表数据源 |
+| `columns` | `Array<DescriptionsColumns>` | `[]` | 列配置（支持 slot、cellRenderer、labelRenderer、copy、hide） |
+| `loading` | `Loading` | `undefined` | 加载态配置（load/text/svg/background） |
+| `align` | `"left" | "center" | "right"` | `undefined` | 内容对齐方式 |
+| `labelAlign` | `"left" | "center" | "right"` | `undefined` | 标签对齐方式 |
+
+### Slots
+- `动态插槽（由 column.slot 指定）`：自定义单元格内容渲染
+
+### Do
+- 新代码统一使用全局注册的 <AtDescriptions>
+- 字段渲染复杂时使用 column.slot 或 cellRenderer
+
+### Don't
+- 禁止在新代码中使用任何已废弃的历史组件名别名
+
+### 示例
+```vue
+<script setup lang="ts">
+const data = [{ name: "Anta Admin", version: "7.0.0" }];
+const columns = [
+  { label: "产品名称", prop: "name" },
+  { label: "版本", prop: "version", copy: true }
+];
+</script>
+
+<template>
+  <AtDescriptions :data="data" :columns="columns" border :column="2" />
+</template>
+```
+
+## AtTable（目标名：AtTable）
+- 路径：`src/components/AtTable`
+- 分类：`data-display` | 全局注册：是 | 迁移状态：`aligned`
+- 导出：`AtTable`
+- 审计得分：87/100 [B]
+- 简介：基于 Element Plus ElTable 的本地化增强表格组件，内置列配置、分页、自适应视口高度（adaptive）与国际化。
+
+### Props
+| 名称 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `tableKey` | `string | number` | `"0"` | 多表格同页实例标识 |
+| `columns` | `Array<TableColumns>` | `[]` | 列定义数组（支持 slot、cellRenderer、hide、fixed） |
+| `loading` | `boolean` | `false` | 加载态开关 |
+| `loadingConfig` | `LoadingConfig` | `{}` | 加载指示器配置 |
+| `alignWhole` | `Align` | `"left"` | 全局单元格对齐方式 |
+| `headerAlign` | `Align` | `""` | 表头对齐方式 |
+| `showOverflowTooltip` | `boolean | Record<string, any>` | `false` | 超长省略提示 |
+| `rowHoverBgColor` | `string` | `""` | 行悬停背景色（建议传 CSS 变量） |
+| `pagination` | `PaginationProps` | `{ total: 0, pageSize: 5, align: "right", ... }` | 内建分页配置 |
+| `adaptive` | `boolean` | `false` | 是否自动撑满剩余视口高度 |
+| `adaptiveConfig` | `AdaptiveConfig` | `{ offsetBottom: 96, fixHeader: true, timeout: 60, zIndex: 3 }` | 自适应高度配置 |
+| `locale` | `DefaultLanguage | Language` | `""` | 表格内置语言包（其余 ElTable Props 全量透传） |
+
+### Events
+- `page-size-change`（`number`）：每页条数变化
+- `page-current-change`（`number`）：页码变化
+- `selection-change`（`any[]`）：多选变化
+
+### Slots
+- `operation`：操作列插槽
+- `动态插槽（由 column.slot 指定）`：自定义列渲染
+
+### Do
+- 与 PureTableBar 搭配构建标准 CRUD 列表页
+- 优先使用 adaptive 自适应视口高度
+
+### Don't
+- 不要在表格外部再重复包裹一套手动 ElPagination 与 resize 监听
+
+### 示例
+```vue
+<script setup lang="ts">
+const dataList = [{ id: 1, name: "示例条目" }];
+const columns = [
+  { label: "ID", prop: "id", width: 80 },
+  { label: "名称", prop: "name" }
+];
+</script>
+
+<template>
+  <AtTable :data="dataList" :columns="columns" adaptive border />
+</template>
+```
 
 ## ReAnimateSelector（目标名：AtAnimateSelector）
 - 路径：`src/components/ReAnimateSelector`
@@ -460,47 +555,6 @@ const previewRef = ref();
 </template>
 ```
 
-## ReDescriptions（目标名：AtDescriptions）
-- 路径：`src/components/ReDescriptions`
-- 分类：`data-display` | 全局注册：是 | 迁移状态：`partial`
-- 导出：`AntaDescriptions`
-- 审计得分：76/100 [C]
-- 简介：基于 Element Plus ElDescriptions 的配置化描述列表组件，支持列定义、复制按钮、自定义渲染器与 loading。
-
-### Props
-| 名称 | 类型 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- |
-| `data` | `Array<Record<string, any>>` | `[]` | 描述列表数据源 |
-| `columns` | `Array<DescriptionsColumns>` | `[]` | 列配置（支持 slot、cellRenderer、labelRenderer、copy、hide） |
-| `loading` | `Loading` | `undefined` | 加载态配置（load/text/svg/background） |
-| `align` | `"left" | "center" | "right"` | `undefined` | 内容对齐方式 |
-| `labelAlign` | `"left" | "center" | "right"` | `undefined` | 标签对齐方式 |
-
-### Slots
-- `动态插槽（由 column.slot 指定）`：自定义单元格内容渲染
-
-### Do
-- 新代码统一使用全局注册的 <AntaDescriptions>
-- 字段渲染复杂时使用 column.slot 或 cellRenderer
-
-### Don't
-- 禁止在新代码中使用任何已废弃的历史组件名别名
-
-### 示例
-```vue
-<script setup lang="ts">
-const data = [{ name: "Anta Admin", version: "7.0.0" }];
-const columns = [
-  { label: "产品名称", prop: "name" },
-  { label: "版本", prop: "version", copy: true }
-];
-</script>
-
-<template>
-  <AntaDescriptions :data="data" :columns="columns" border :column="2" />
-</template>
-```
-
 ## ReDialog（目标名：AtDialog）
 - 路径：`src/components/ReDialog`
 - 分类：`feedback` | 全局注册：是 | 迁移状态：`pending`
@@ -675,7 +729,7 @@ import { ReFlop } from "@/components/ReFlop";
 - 路径：`src/components/ReFlowChart`
 - 分类：`visualization` | 全局注册：否 | 迁移状态：`pending`
 - 导出：`Control`, `NodePanel`, `DataDialog`
-- 审计得分：86/100 [B]
+- 审计得分：88/100 [B]
 - 简介：基于 LogicFlow 的流程图辅助组件集，含画布工具栏（Control）、节点拖拽面板（NodePanel）与 JSON 数据弹窗（DataDialog）。
 
 ### Props
@@ -715,7 +769,7 @@ const lf = ref(null);
 - 路径：`src/components/ReIcon`
 - 分类：`foundations` | 全局注册：是 | 迁移状态：`partial`
 - 导出：`AtIcon`, `useRenderIcon`, `IconSelect`
-- 审计得分：85/100 [B]
+- 审计得分：86/100 [B]
 - 简介：全站统一图标体系：模板组件 <AtIcon>、脚本/属性渲染 Hook useRenderIcon()（内置 SVG XSS 过滤与组件缓存）以及图标选择器 <IconSelect>。
 
 ### Props
@@ -843,60 +897,6 @@ import { Amap } from "@/components/ReMap";
   <Perms value="user:edit">
     <el-button link type="primary">编辑</el-button>
   </Perms>
-</template>
-```
-
-## RePureTable（目标名：AtTable）
-- 路径：`src/components/RePureTable`
-- 分类：`data-display` | 全局注册：是 | 迁移状态：`pending`
-- 导出：`PureTable`, `RePureTable`
-- 审计得分：87/100 [B]
-- 简介：基于 Element Plus ElTable 的本地化增强表格组件，内置列配置、分页、自适应视口高度（adaptive）与国际化。
-
-### Props
-| 名称 | 类型 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- |
-| `tableKey` | `string | number` | `"0"` | 多表格同页实例标识 |
-| `columns` | `Array<TableColumns>` | `[]` | 列定义数组（支持 slot、cellRenderer、hide、fixed） |
-| `loading` | `boolean` | `false` | 加载态开关 |
-| `loadingConfig` | `LoadingConfig` | `{}` | 加载指示器配置 |
-| `alignWhole` | `Align` | `"left"` | 全局单元格对齐方式 |
-| `headerAlign` | `Align` | `""` | 表头对齐方式 |
-| `showOverflowTooltip` | `boolean | Record<string, any>` | `false` | 超长省略提示 |
-| `rowHoverBgColor` | `string` | `""` | 行悬停背景色（建议传 CSS 变量） |
-| `pagination` | `PaginationProps` | `{ total: 0, pageSize: 5, align: "right", ... }` | 内建分页配置 |
-| `adaptive` | `boolean` | `false` | 是否自动撑满剩余视口高度 |
-| `adaptiveConfig` | `AdaptiveConfig` | `{ offsetBottom: 96, fixHeader: true, timeout: 60, zIndex: 3 }` | 自适应高度配置 |
-| `locale` | `DefaultLanguage | Language` | `""` | 表格内置语言包（其余 ElTable Props 全量透传） |
-
-### Events
-- `page-size-change`（`number`）：每页条数变化
-- `page-current-change`（`number`）：页码变化
-- `selection-change`（`any[]`）：多选变化
-
-### Slots
-- `operation`：操作列插槽
-- `动态插槽（由 column.slot 指定）`：自定义列渲染
-
-### Do
-- 与 PureTableBar 搭配构建标准 CRUD 列表页
-- 优先使用 adaptive 自适应视口高度
-
-### Don't
-- 不要在表格外部再重复包裹一套手动 ElPagination 与 resize 监听
-
-### 示例
-```vue
-<script setup lang="ts">
-const dataList = [{ id: 1, name: "示例条目" }];
-const columns = [
-  { label: "ID", prop: "id", width: 80 },
-  { label: "名称", prop: "name" }
-];
-</script>
-
-<template>
-  <pure-table :data="dataList" :columns="columns" adaptive border />
 </template>
 ```
 
@@ -1113,7 +1113,7 @@ import { ReSelector } from "@/components/ReSelector";
 - 路径：`src/components/ReSplitPane`
 - 分类：`layout` | 全局注册：否 | 迁移状态：`pending`
 - 导出：`default (index.tsx)`
-- 审计得分：72/100 [C]
+- 审计得分：73/100 [C]
 - 简介：可拖拽调整比例的双栏分屏容器，支持水平（horizontal）与垂直（vertical）分割。
 
 ### Props
@@ -1316,15 +1316,15 @@ import { VxeTableBar } from "@/components/ReVxeTableBar";
 
 ## list-crud — 标准 CRUD 列表页
 - 分类：`page`
-- 简介：搜索表单 + PureTableBar/PureTable 工具栏与表格 + 分页 + addDialog 新增/编辑弹框 + 权限按钮。
+- 简介：搜索表单 + PureTableBar/AtTable 工具栏与表格 + 分页 + addDialog 新增/编辑弹框 + 权限按钮。
 - 文件：`design-system/templates/list-crud/index.vue`, `design-system/templates/list-crud/form.vue`
-- 依赖组件：`RePureTableBar`, `RePureTable`, `ReDialog`, `ReIcon`, `ReAuth`
+- 依赖组件：`RePureTableBar`, `AtTable`, `ReDialog`, `ReIcon`, `ReAuth`
 
 ## detail-drawer — 详情抽屉展示页
 - 分类：`block`
-- 简介：搭配 addDrawer 与 AntaDescriptions 的记录详情抽屉模板，支持状态标签与快捷操作。
+- 简介：搭配 addDrawer 与 AtDescriptions 的记录详情抽屉模板，支持状态标签与快捷操作。
 - 文件：`design-system/templates/detail-drawer/index.vue`
-- 依赖组件：`ReDrawer`, `ReDescriptions`, `ReIcon`, `ReText`
+- 依赖组件：`ReDrawer`, `AtDescriptions`, `ReIcon`, `ReText`
 
 ## settings-page — 分栏设置中心页
 - 分类：`page`

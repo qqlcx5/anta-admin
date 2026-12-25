@@ -1,11 +1,11 @@
 export default {
-  name: "RePureTable",
+  name: "AtTable",
   targetName: "AtTable",
-  migrationStatus: "pending",
+  migrationStatus: "aligned",
   category: "data-display",
   globalRegistered: true,
-  path: "src/components/RePureTable",
-  exports: ["PureTable", "RePureTable"],
+  path: "src/components/AtTable",
+  exports: ["AtTable"],
   summary: "基于 Element Plus ElTable 的本地化增强表格组件，内置列配置、分页、自适应视口高度（adaptive）与国际化。",
   props: [
     { name: "tableKey", type: "string | number", default: "\"0\"", required: false, description: "多表格同页实例标识" },
@@ -43,6 +43,6 @@ const columns = [
 </script>
 
 <template>
-  <pure-table :data="dataList" :columns="columns" adaptive border />
+  <AtTable :data="dataList" :columns="columns" adaptive border />
 </template>`
 };
