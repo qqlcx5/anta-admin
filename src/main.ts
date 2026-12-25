@@ -13,11 +13,16 @@ import { injectResponsiveStorage } from "@/utils/responsive";
 import { AtTable } from "@/components/AtTable";
 import AtDescriptions from "@/components/AtDescriptions";
 import { AtIcon } from "@/components/ReIcon";
+import { registerLoadingDirective } from "@/components/AtLoading";
+import { initComponentAdapter } from "@/adapter/component";
+import { initSetupAtForm } from "@/adapter/form";
 
 // 引入重置样式
 import "./style/reset.scss";
 // 导入公共样式
 import "./style/index.scss";
+// 导入 AtUI 语义化设计令牌
+import "./style/anta-ui.css";
 // 一定要在main.ts中导入tailwind.css，防止vite每次hmr都会请求src/style/index.scss整体css文件导致热更新慢的问题
 import "./style/tailwind.css";
 import "element-plus/dist/index.css";
@@ -41,6 +46,13 @@ import "tippy.js/dist/tippy.css";
 import "tippy.js/themes/light.css";
 import VueTippy from "vue-tippy";
 app.use(VueTippy);
+
+// 初始化 AtUI 组件适配器与 AtForm 表单内核
+void initComponentAdapter();
+void initSetupAtForm();
+
+// 注册 AtLoading 指令（使用 at-loading 避免覆盖 Element Plus 内置 v-loading）
+registerLoadingDirective(app, { loading: "at-loading", spinning: "spinning" });
 
 getPlatformConfig(app).then(async config => {
   setupStore(app);

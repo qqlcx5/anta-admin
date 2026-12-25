@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ReNormalCountTo, ReboundCountTo } from "@/components/ReCountTo";
+import { AtCountTo } from "@/components/AtCountTo";
 
 defineOptions({
   name: "CountTo"
@@ -10,7 +10,7 @@ defineOptions({
   <el-card shadow="never">
     <template #header>
       <div class="card-header">
-        <p class="font-medium">数字动画</p>
+        <p class="font-medium">数字动画（AtCountTo）</p>
         <el-link
           class="mt-2"
           href="https://github.com/qqlcx5/anta-admin/blob/master/src/views/components/count-to.vue"
@@ -20,23 +20,25 @@ defineOptions({
         </el-link>
       </div>
     </template>
-    <ReNormalCountTo
-      prefix="$"
-      :duration="1000"
-      :color="'#409EFF'"
-      :fontSize="'2em'"
-      :startVal="1"
-      :endVal="1000"
-    />
-    <br />
-    <ul class="flex">
-      <ReboundCountTo
-        v-for="(num, inx) of [1, 6, 6, 6]"
-        :key="inx"
-        :i="num"
-        :blur="inx"
-        :delay="inx + 1"
+    <div class="flex flex-col gap-6">
+      <AtCountTo
+        prefix="$"
+        :duration="1000"
+        :start-val="1"
+        :end-val="1000"
+        :main-style="{ fontSize: '40px', color: 'hsl(var(--primary))' }"
+        :prefix-style="{ fontSize: '28px', color: 'hsl(var(--primary))' }"
       />
-    </ul>
+      <AtCountTo
+        :duration="1800"
+        :start-val="0"
+        :end-val="2026.88"
+        :decimals="2"
+        suffix=" 元"
+        separator=","
+        transition="easeOutCubic"
+        :main-style="{ fontSize: '36px', fontWeight: 600 }"
+      />
+    </div>
   </el-card>
 </template>

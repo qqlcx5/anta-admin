@@ -3,10 +3,10 @@ import { ref, markRaw } from "vue";
 import ReCol from "@/components/ReCol";
 import { useDark, randomGradient } from "./utils";
 import WelcomeTable from "./components/table/index.vue";
-import { ReNormalCountTo } from "@/components/ReCountTo";
+import { AtCountTo } from "@/components/AtCountTo";
 import { useRenderFlicker } from "@/components/ReFlicker";
 import { ChartBar, ChartLine, ChartRound } from "./components/charts";
-import Segmented, { type OptionsType } from "@/components/ReSegmented";
+import { AtSegmented as Segmented, type OptionsType } from "@/components/AtSegmented";
 import { chartData, barChartData, progressData, latestNewsData } from "./data";
 
 defineOptions({
@@ -71,11 +71,11 @@ const optionsBasis: Array<OptionsType> = [
           </div>
           <div class="flex justify-between items-start mt-3">
             <div class="w-1/2">
-              <ReNormalCountTo
+              <AtCountTo
                 :duration="item.duration"
-                :fontSize="'1.6em'"
-                :startVal="100"
-                :endVal="item.value"
+                :main-style="{ fontSize: '1.6em', fontWeight: 600 }"
+                :start-val="100"
+                :end-val="item.value"
               />
               <p class="font-medium text-green-500">{{ item.percent }}</p>
             </div>

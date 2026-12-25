@@ -6,11 +6,11 @@ import formPrimitive from "./formPrimitive.vue";
 import forms, { type FormProps } from "./form.vue";
 import { cloneDeep, debounce } from "@/utils";
 import {
-  addDialog,
-  closeDialog,
-  updateDialog,
-  closeAllDialog
-} from "@/components/ReDialog";
+  addModal,
+  closeModal,
+  updateModal,
+  closeAllModal
+} from "@/components/AtPopup";
 
 defineOptions({
   name: "DialogPage"
@@ -19,14 +19,14 @@ defineOptions({
 const router = useRouter();
 
 function onBaseClick() {
-  addDialog({
+  addModal({
     title: "基础用法",
     contentRenderer: () => <p>弹框内容-基础用法</p> // jsx 语法 （注意在.vue文件启用jsx语法，需要在script开启lang="tsx"）
   });
 }
 
 function onDraggableClick() {
-  addDialog({
+  addModal({
     title: "可拖拽",
     draggable: true,
     contentRenderer: () => h("p", "弹框内容-可拖拽") // h 渲染函数 https://cn.vuejs.org/api/render-function.html#h
@@ -34,7 +34,7 @@ function onDraggableClick() {
 }
 
 function onFullscreenClick() {
-  addDialog({
+  addModal({
     title: "全屏",
     fullscreen: true,
     contentRenderer: () => createVNode("p", null, "弹框内容-全屏") // createVNode 渲染函数 https://cn.vuejs.org/guide/extras/render-function.html#creating-vnodes
@@ -42,7 +42,7 @@ function onFullscreenClick() {
 }
 
 function onFullscreenIconClick() {
-  addDialog({
+  addModal({
     title: "全屏按钮和全屏事件",
     fullscreenIcon: true,
     fullscreenCallBack: ({ options, index }) =>
@@ -52,7 +52,7 @@ function onFullscreenIconClick() {
 }
 
 function onModalClick() {
-  addDialog({
+  addModal({
     title: "无背景遮罩层",
     modal: false,
     contentRenderer: () => <p>弹框内容-无背景遮罩层</p>
@@ -60,7 +60,7 @@ function onModalClick() {
 }
 
 function onStyleClick() {
-  addDialog({
+  addModal({
     title: "自定义弹出位置",
     top: "60vh",
     style: { marginRight: "20px" },
@@ -71,7 +71,7 @@ function onStyleClick() {
 // 添加 600ms 防抖
 const onoOpenDelayClick = debounce(
   () =>
-    addDialog({
+    addModal({
       title: "延时2秒打开弹框",
       openDelay: 2000 - 600,
       contentRenderer: () => <p>弹框内容-延时2秒打开弹框</p>
@@ -80,7 +80,7 @@ const onoOpenDelayClick = debounce(
 );
 
 function onCloseDelayClick() {
-  addDialog({
+  addModal({
     title: "延时2秒关闭弹框",
     closeDelay: 2000,
     contentRenderer: () => <p>弹框内容-延时2秒关闭弹框</p>
@@ -88,7 +88,7 @@ function onCloseDelayClick() {
 }
 
 function onShowCloseClick() {
-  addDialog({
+  addModal({
     title: "不显示右上角关闭按钮图标",
     showClose: false,
     contentRenderer: () => <p>弹框内容-不显示右上角关闭按钮图标</p>
@@ -96,7 +96,7 @@ function onShowCloseClick() {
 }
 
 function onBeforeCloseClick() {
-  addDialog({
+  addModal({
     title: "禁止通过键盘ESC关闭",
     closeOnPressEscape: false,
     contentRenderer: () => <p>弹框内容-禁止通过键盘ESC关闭</p>
@@ -104,7 +104,7 @@ function onBeforeCloseClick() {
 }
 
 function onCloseOnClickModalClick() {
-  addDialog({
+  addModal({
     title: "禁止通过点击modal关闭",
     closeOnClickModal: false,
     contentRenderer: () => <p>弹框内容-禁止通过点击modal关闭</p>
@@ -112,7 +112,7 @@ function onCloseOnClickModalClick() {
 }
 
 function onHideFooterClick() {
-  addDialog({
+  addModal({
     title: "隐藏底部取消、确定按钮",
     hideFooter: true,
     contentRenderer: () => <p>弹框内容-隐藏底部取消、确定按钮</p>
@@ -120,7 +120,7 @@ function onHideFooterClick() {
 }
 
 function onHeaderRendererClick() {
-  addDialog({
+  addModal({
     title: "自定义头部",
     showClose: false,
     headerRenderer: ({ close, titleId, titleClass }) => (
@@ -139,10 +139,10 @@ function onHeaderRendererClick() {
 }
 
 function onFooterRendererClick() {
-  addDialog({
+  addModal({
     title: "自定义底部",
     footerRenderer: ({ options, index }) => (
-      <el-button onClick={() => closeDialog(options, index)}>
+      <el-button onClick={() => closeModal(options, index)}>
         {options.title}-{index}
       </el-button>
     ),
@@ -151,7 +151,7 @@ function onFooterRendererClick() {
 }
 
 function onFooterButtonsClick() {
-  addDialog({
+  addModal({
     title: "自定义底部按钮",
     footerButtons: [
       {
@@ -160,7 +160,7 @@ function onFooterButtonsClick() {
         type: "success",
         btnClick: ({ dialog: { options, index }, button }) => {
           console.log(options, index, button);
-          closeDialog(options, index);
+          closeModal(options, index);
         }
       },
       {
@@ -169,7 +169,7 @@ function onFooterButtonsClick() {
         bg: true,
         btnClick: ({ dialog: { options, index }, button }) => {
           console.log(options, index, button);
-          closeDialog(options, index);
+          closeModal(options, index);
         }
       },
       {
@@ -178,7 +178,7 @@ function onFooterButtonsClick() {
         type: "warning",
         btnClick: ({ dialog: { options, index }, button }) => {
           console.log(options, index, button);
-          closeDialog(options, index);
+          closeModal(options, index);
         }
       }
     ],
@@ -187,7 +187,7 @@ function onFooterButtonsClick() {
 }
 
 function onOpenClick() {
-  addDialog({
+  addModal({
     title: "打开后的回调",
     open: ({ options, index }) => message({ options, index } as any),
     contentRenderer: () => <p>弹框内容-打开后的回调</p>
@@ -195,7 +195,7 @@ function onOpenClick() {
 }
 
 function onCloseCallBackClick() {
-  addDialog({
+  addModal({
     title: "关闭后的回调",
     closeCallBack: ({ options, index, args }) => {
       console.log(options, index, args);
@@ -213,25 +213,25 @@ function onCloseCallBackClick() {
   });
 }
 
-// 这里为了演示方便，使用了嵌套写法，实际情况下最好把 addDialog 函数抽出来 套娃不可取
+// 这里为了演示方便，使用了嵌套写法，实际情况下最好把 addModal 函数抽出来 套娃不可取
 function onNestingClick() {
-  addDialog({
+  addModal({
     title: "嵌套的弹框",
     contentRenderer: ({ index }) => (
       <el-button
         onClick={() =>
-          addDialog({
+          addModal({
             title: `第${index + 1}个子弹框`,
             width: "40%",
             contentRenderer: ({ index }) => (
               <el-button
                 onClick={() =>
-                  addDialog({
+                  addModal({
                     title: `第${index + 1}个子弹框`,
                     width: "30%",
                     contentRenderer: () => (
                       <>
-                        <el-button round onClick={() => closeAllDialog()}>
+                        <el-button round onClick={() => closeAllModal()}>
                           哎呦，你干嘛，赶快关闭所有弹框
                         </el-button>
                       </>
@@ -254,7 +254,7 @@ function onNestingClick() {
 // 满足在 contentRenderer 内容区更改弹框自身属性值的场景
 function onUpdateClick() {
   const curPage = ref(1);
-  addDialog({
+  addModal({
     title: `第${curPage.value}页`,
     contentRenderer: () => (
       <>
@@ -262,7 +262,7 @@ function onUpdateClick() {
           disabled={curPage.value > 1 ? false : true}
           onClick={() => {
             curPage.value -= 1;
-            updateDialog(`第${curPage.value}页`);
+            updateModal(`第${curPage.value}页`);
           }}
         >
           上一页
@@ -270,7 +270,7 @@ function onUpdateClick() {
         <el-button
           onClick={() => {
             curPage.value += 1;
-            updateDialog(`第${curPage.value}页`);
+            updateModal(`第${curPage.value}页`);
           }}
         >
           下一页
@@ -282,7 +282,7 @@ function onUpdateClick() {
 
 // Popconfirm 确认框
 function onPopconfirmClick() {
-  addDialog({
+  addModal({
     width: "30%",
     title: "Popconfirm确认框示例",
     popconfirm: { title: "是否确认修改当前数据" },
@@ -292,7 +292,7 @@ function onPopconfirmClick() {
 
 // 结合Form表单（第一种方式，弹框关闭立刻恢复初始值）通过 props 属性接收子组件的 prop 并赋值
 function onFormOneClick() {
-  addDialog({
+  addModal({
     width: "30%",
     title: "结合Form表单（第一种方式）",
     contentRenderer: () => forms,
@@ -328,7 +328,7 @@ const formInline = ref({
 });
 const resetFormInline = cloneDeep(formInline.value);
 function onFormTwoClick() {
-  addDialog({
+  addModal({
     width: "30%",
     title: "结合Form表单（第二种方式）",
     contentRenderer: () =>
@@ -352,7 +352,7 @@ const formThreeInline = ref({
 });
 const resetFormThreeInline = cloneDeep(formThreeInline.value);
 function onFormThreeClick() {
-  addDialog({
+  addModal({
     width: "30%",
     title: "结合Form表单（第三种方式）",
     contentRenderer: () =>
@@ -379,7 +379,7 @@ const formFourInline = ref({
 });
 const resetFormFourInline = cloneDeep(formFourInline.value);
 function onFormFourClick() {
-  addDialog({
+  addModal({
     width: "30%",
     title: "结合Form表单（第四种方式）",
     contentRenderer: () => <forms formInline={formFourInline.value} />,
@@ -397,7 +397,7 @@ function onFormFourClick() {
 const formPrimitiveParam = ref("Hello World");
 const resetFormPrimitiveParam = ref(formPrimitiveParam.value);
 function onFormPrimitiveFormClick() {
-  addDialog({
+  addModal({
     width: "30%",
     title: "子组件 prop 为 primitive 类型 demo",
     contentRenderer: () =>
@@ -414,7 +414,7 @@ function onFormPrimitiveFormClick() {
 }
 
 function onBeforeCancelClick() {
-  addDialog({
+  addModal({
     title: "点击底部取消按钮的回调",
     contentRenderer: () => (
       <p>弹框内容-点击底部取消按钮的回调（会暂停弹框的关闭）</p>
@@ -432,7 +432,7 @@ function onBeforeCancelClick() {
 }
 
 function onBeforeSureClick() {
-  addDialog({
+  addModal({
     title: "点击底部确定按钮的回调",
     contentRenderer: () => (
       <p>
@@ -452,7 +452,7 @@ function onBeforeSureClick() {
 }
 
 function onSureBtnLoading() {
-  addDialog({
+  addModal({
     sureBtnLoading: true,
     title: "点击底部确定按钮可开启按钮动画",
     contentRenderer: () => <p>弹框内容-点击底部确定按钮可开启按钮动画</p>,
@@ -466,7 +466,7 @@ function onSureBtnLoading() {
 
 // 自定义动画
 function onTransitionClick(title, transition) {
-  addDialog({
+  addModal({
     width: "30%",
     title,
     transition,

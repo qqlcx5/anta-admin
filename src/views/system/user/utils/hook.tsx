@@ -7,9 +7,9 @@ import { message } from "@/utils/message";
 import userAvatar from "@/assets/user.jpg";
 import { usePublicHooks } from "../../hooks";
 import { ZxcvbnFactory } from "@zxcvbn-ts/core";
-import { addDialog } from "@/components/ReDialog";
+import { addModal } from "@/components/AtPopup";
 import type { PaginationProps } from "@/components/AtTable";
-import ReCropperPreview from "@/components/ReCropperPreview";
+import { AtCropper } from "@/components/AtCropper";
 import type { FormItemProps, RoleFormItemProps } from "../utils/types";
 import {
   getKeyList,
@@ -312,7 +312,7 @@ export function useUser(tableRef: Ref, treeRef: Ref) {
   }
 
   function openDialog(title = "新增", row?: FormItemProps) {
-    addDialog({
+    addModal({
       title: `${title}用户`,
       props: {
         formInline: {
@@ -365,24 +365,31 @@ export function useUser(tableRef: Ref, treeRef: Ref) {
   const cropRef = ref();
   /** 上传头像 */
   function handleUpload(row) {
-    addDialog({
+    addModal({
       title: "裁剪、上传头像",
-      width: "40%",
+      width: "480px",
       closeOnClickModal: false,
       fullscreen: deviceDetection(),
       contentRenderer: () =>
-        h(ReCropperPreview, {
-          ref: cropRef,
-          imgSrc: row.avatar || userAvatar,
-          onCropper: info => (avatarInfo.value = info)
-        }),
-      beforeSure: done => {
+        h("div", { class: "flex justify-center" }, [
+          h(AtCropper, {
+            ref: cropRef,
+            img: row.avatar || userAvatar,
+            aspectRatio: "1:1",
+            width: 420,
+            height: 320
+          })
+        ]),
+      beforeSure: async done => {
+        avatarInfo.value = await cropRef.value?.getCropImage(
+          "image/png",
+          0.92,
+          "blob"
+        );
         console.log("裁剪后的图片信息：", avatarInfo.value);
-        // 根据实际业务使用avatarInfo.value和row里的某些字段去调用上传头像接口即可
-        done(); // 关闭弹框
-        onSearch(); // 刷新表格数据
-      },
-      closeCallBack: () => cropRef.value.hidePopover()
+        done();
+        onSearch();
+      }
     });
   }
 
@@ -396,7 +403,7 @@ export function useUser(tableRef: Ref, treeRef: Ref) {
 
   /** 重置密码 */
   function handleReset(row) {
-    addDialog({
+    addModal({
       title: `重置 ${row.username} 用户的密码`,
       width: "30%",
       draggable: true,
@@ -472,7 +479,7 @@ export function useUser(tableRef: Ref, treeRef: Ref) {
   async function handleRole(row) {
     // 选中的角色列表
     const ids = (await getRoleIds({ userId: row.id })).data ?? [];
-    addDialog({
+    addModal({
       title: `分配 ${row.username} 用户的角色`,
       props: {
         formInline: {

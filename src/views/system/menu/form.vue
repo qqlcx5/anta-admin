@@ -4,8 +4,8 @@ import ReCol from "@/components/ReCol";
 import { formRules } from "./utils/rule";
 import { FormProps } from "./utils/types";
 import { transformI18n } from "@/plugins/i18n";
-import { IconSelect } from "@/components/ReIcon";
-import Segmented from "@/components/ReSegmented";
+import { IconPicker } from "@/components/AtIconPicker";
+import { AtSegmented as Segmented } from "@/components/AtSegmented";
 import ReAnimateSelector from "@/components/ReAnimateSelector";
 import {
   menuTypeOptions,
@@ -171,7 +171,7 @@ defineExpose({ getRef });
         :sm="24"
       >
         <el-form-item label="菜单图标">
-          <IconSelect v-model="newFormInline.icon" class="w-full" />
+          <IconPicker v-model="newFormInline.icon" prefix="ep" class="w-full" />
         </el-form-item>
       </re-col>
       <re-col

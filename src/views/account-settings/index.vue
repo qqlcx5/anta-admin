@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { getMine } from "@/api/user";
 import { useRouter } from "vue-router";
-import { ReText } from "@/components/ReText";
+import { AtEllipsisText } from "@/components/AtEllipsisText";
 import Profile from "./components/Profile.vue";
 import { ref, onMounted, onBeforeMount } from "vue";
 import Preferences from "./components/Preferences.vue";
@@ -91,12 +91,12 @@ onMounted(async () => {
         <div class="flex items-center ml-8 my-4">
           <el-avatar :size="48" :src="userInfo.avatar" />
           <div class="ml-4 flex flex-col max-w-32.5">
-            <ReText class="font-bold self-baseline!">
+            <AtEllipsisText tooltip-when-ellipsis class="font-bold self-baseline!">
               {{ userInfo.nickname }}
-            </ReText>
-            <ReText class="self-baseline!" type="info">
+            </AtEllipsisText>
+            <AtEllipsisText tooltip-when-ellipsis class="self-baseline! text-muted-foreground text-sm">
               {{ userInfo.username }}
-            </ReText>
+            </AtEllipsisText>
           </div>
         </div>
         <el-menu-item

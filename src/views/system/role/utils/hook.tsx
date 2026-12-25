@@ -5,7 +5,7 @@ import { message } from "@/utils/message";
 import { ElMessageBox } from "element-plus";
 import { usePublicHooks } from "../../hooks";
 import { transformI18n } from "@/plugins/i18n";
-import { addDialog } from "@/components/ReDialog";
+import { addModal } from "@/components/AtPopup";
 import type { FormItemProps } from "../utils/types";
 import type { PaginationProps } from "@/components/AtTable";
 import { getKeyList, deviceDetection } from "@/utils";
@@ -183,7 +183,7 @@ export function useRole(treeRef: Ref) {
   };
 
   function openDialog(title = "新增", row?: FormItemProps) {
-    addDialog({
+    addModal({
       title: `${title}角色`,
       props: {
         formInline: {

@@ -1,58 +1,40 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { VxeTableBar } from "@/components/ReVxeTableBar";
+import { useAtVxeGrid } from "@/adapter/vxe-table";
 
-const vxeTableRef = ref();
-const loading = ref(true);
-const tableData = ref([]);
-
-const columns = [
-  { type: "seq", field: "seq", title: "序号", width: 100 },
-  { field: "name", title: "名称", sortable: true },
-  { field: "role", title: "角色" },
-  { field: "sex", title: "性别" }
-];
-
-async function onSearch() {
-  loading.value = true;
-  // 模拟数据
-  const mockList = [];
-  for (let index = 0; index < 500; index++) {
-    mockList.push({
-      id: index,
-      name: "Test" + index,
-      role: "Developer",
-      sex: "男"
-    });
+const [Grid] = useAtVxeGrid({
+  gridOptions: {
+    height: 500,
+    showOverflow: true,
+    rowConfig: { isHover: true },
+    scrollY: { enabled: true },
+    toolbarConfig: {
+      refresh: true,
+      zoom: true,
+      custom: true
+    },
+    columns: [
+      { type: "seq", field: "seq", title: "序号", width: 100 },
+      { field: "name", title: "名称", sortable: true },
+      { field: "role", title: "角色" },
+      { field: "sex", title: "性别" }
+    ],
+    proxyConfig: {
+      ajax: {
+        query: async () => {
+          const items = Array.from({ length: 500 }, (_, index) => ({
+            id: index,
+            name: `Test${index}`,
+            role: "Developer",
+            sex: "男"
+          }));
+          return { items, total: items.length };
+        }
+      }
+    }
   }
-  tableData.value = mockList;
-  setTimeout(() => {
-    loading.value = false;
-  }, 500);
-}
-
-onSearch();
+});
 </script>
 
 <template>
-  <VxeTableBar
-    :vxeTableRef="vxeTableRef"
-    :columns="columns"
-    title="虚拟表格"
-    @refresh="onSearch"
-  >
-    <template v-slot="{ size, dynamicColumns }">
-      <vxe-grid
-        ref="vxeTableRef"
-        v-loading="loading"
-        show-overflow
-        height="500"
-        :size="size"
-        :row-config="{ isHover: true }"
-        :scroll-y="{ enabled: true }"
-        :columns="dynamicColumns"
-        :data="tableData"
-      />
-    </template>
-  </VxeTableBar>
+  <Grid table-title="虚拟表格" />
 </template>

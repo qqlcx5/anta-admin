@@ -4,7 +4,7 @@ import { handleTree } from "@/utils/tree";
 import { message } from "@/utils/message";
 import { getDeptList } from "@/api/system";
 import { usePublicHooks } from "../../hooks";
-import { addDialog } from "@/components/ReDialog";
+import { addModal } from "@/components/AtPopup";
 import { reactive, ref, onMounted, h } from "vue";
 import type { FormItemProps } from "../utils/types";
 import { cloneDeep, isAllEmpty, deviceDetection } from "@/utils";
@@ -106,7 +106,7 @@ export function useDept() {
   }
 
   function openDialog(title = "新增", row?: FormItemProps) {
-    addDialog({
+    addModal({
       title: `${title}部门`,
       props: {
         formInline: {

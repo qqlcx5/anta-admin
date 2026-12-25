@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 import Detail from "./detail.vue";
 import { message } from "@/utils/message";
-import { addDialog } from "@/components/ReDialog";
+import { addModal } from "@/components/AtPopup";
 import type { PaginationProps } from "@/components/AtTable";
 import { type Ref, reactive, ref, onMounted, toRaw } from "vue";
 import { getKeyList, useCopyToClipboard } from "@/utils";
@@ -190,7 +190,7 @@ export function useRole(tableRef: Ref) {
 
   function onDetail(row) {
     getSystemLogsDetail({ id: row.id }).then(res => {
-      addDialog({
+      addModal({
         title: "系统日志详情",
         fullscreen: true,
         hideFooter: true,

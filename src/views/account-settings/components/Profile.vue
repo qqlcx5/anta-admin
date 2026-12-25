@@ -4,7 +4,7 @@ import { message } from "@/utils/message";
 import { onMounted, reactive, ref } from "vue";
 import { type UserInfo, getMine } from "@/api/user";
 import type { FormInstance, FormRules } from "element-plus";
-import ReCropperPreview from "@/components/ReCropperPreview";
+import { AtCropper } from "@/components/AtCropper";
 import { createFormData, deviceDetection } from "@/utils";
 import uploadLine from "~icons/ri/upload-line";
 
@@ -61,14 +61,18 @@ const onChange = uploadFile => {
 };
 
 const handleClose = () => {
-  cropRef.value.hidePopover();
   uploadRef.value.clearFiles();
   isShow.value = false;
 };
 
-const onCropper = ({ blob }) => (cropperBlob.value = blob);
-
-const handleSubmitImage = () => {
+const handleSubmitImage = async () => {
+  const blob = (await cropRef.value?.getCropImage(
+    "image/png",
+    0.92,
+    "blob"
+  )) as Blob | undefined;
+  if (blob) cropperBlob.value = blob;
+  if (!cropperBlob.value) return;
   const formData = createFormData({
     files: new File([cropperBlob.value], "avatar")
   });
@@ -175,7 +179,16 @@ onMounted(async () => {
       :before-close="handleClose"
       :fullscreen="deviceDetection()"
     >
-      <ReCropperPreview ref="cropRef" :imgSrc="imgSrc" @cropper="onCropper" />
+      <div class="flex justify-center">
+        <AtCropper
+          v-if="imgSrc"
+          ref="cropRef"
+          :img="imgSrc"
+          aspect-ratio="1:1"
+          :width="420"
+          :height="320"
+        />
+      </div>
       <template #footer>
         <div class="dialog-footer">
           <el-button bg text @click="handleClose">取消</el-button>

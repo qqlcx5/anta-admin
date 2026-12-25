@@ -253,20 +253,6 @@ html.dark {
     }
   }
 
-  /* ReSegmented 组件 */
-  .anta-segmented {
-    color: rgb(255 255 255 / 65%);
-    background-color: #000;
-
-    .anta-segmented-item-selected {
-      background-color: #1f1f1f;
-    }
-
-    .anta-segmented-item-disabled {
-      color: rgb(255 255 255 / 25%);
-    }
-  }
-
   /* 仿 el-scrollbar 滚动条样式 支持大多数浏览器，如Chrome、Edge、Firefox、Safari等 */
   .anta-scrollbar {
     scrollbar-color: rgb(63 64 66) transparent;

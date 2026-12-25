@@ -1,4 +1,4 @@
-import type { OptionsType } from "@/components/ReSegmented";
+import type { OptionsType } from "@/components/AtSegmented";
 
 const menuTypeOptions: Array<OptionsType> = [
   {

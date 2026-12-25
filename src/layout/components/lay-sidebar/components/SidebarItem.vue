@@ -2,7 +2,7 @@
 import { getConfig } from "@/config";
 import { posix } from "path-browserify";
 import { menuType } from "@/layout/types";
-import { ReText } from "@/components/ReText";
+import { AtEllipsisText } from "@/components/AtEllipsisText";
 import { useNav } from "@/layout/hooks/useNav";
 import { transformI18n } from "@/plugins/i18n";
 import SidebarLinkItem from "./SidebarLinkItem.vue";
@@ -166,15 +166,12 @@ function resolvePath(routePath) {
 
       <template #title>
         <div :style="getDivStyle">
-          <ReText
-            :tippyProps="{
-              offset: [0, -10],
-              theme: tooltipEffect
-            }"
+          <AtEllipsisText
+            tooltip-when-ellipsis
             class="w-full! text-inherit!"
           >
             {{ transformI18n(onlyOneChild.meta.title) }}
-          </ReText>
+          </AtEllipsisText>
           <SidebarExtraIcon :extraIcon="onlyOneChild.meta.extraIcon" />
         </div>
       </template>
@@ -195,7 +192,7 @@ function resolvePath(routePath) {
       >
         <component :is="useRenderIcon(item.meta && toRaw(item.meta.icon))" />
       </div>
-      <ReText
+      <AtEllipsisText
         v-if="
           layout === 'mix' && toRaw(item.meta.icon)
             ? !isCollapse || item?.pathList?.length !== 2
@@ -206,14 +203,11 @@ function resolvePath(routePath) {
                 item.parentId === null
               )
         "
-        :tippyProps="{
-          offset: [0, -10],
-          theme: tooltipEffect
-        }"
+        tooltip-when-ellipsis
         :class="textClass"
       >
         {{ transformI18n(item.meta.title) }}
-      </ReText>
+      </AtEllipsisText>
       <SidebarExtraIcon v-if="!isCollapse" :extraIcon="item.meta.extraIcon" />
     </template>
 

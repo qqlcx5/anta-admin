@@ -3,7 +3,7 @@ import { handleTree } from "@/utils/tree";
 import { message } from "@/utils/message";
 import { getMenuList } from "@/api/system";
 import { transformI18n } from "@/plugins/i18n";
-import { addDialog } from "@/components/ReDialog";
+import { addModal } from "@/components/AtPopup";
 import { reactive, ref, onMounted, h } from "vue";
 import type { FormItemProps } from "../utils/types";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
@@ -135,7 +135,7 @@ export function useMenu() {
   }
 
   function openDialog(title = "新增", row?: FormItemProps) {
-    addDialog({
+    addModal({
       title: `${title}菜单`,
       props: {
         formInline: {

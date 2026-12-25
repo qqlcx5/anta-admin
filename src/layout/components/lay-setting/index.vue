@@ -15,7 +15,7 @@ import LayPanel from "../lay-panel/index.vue";
 import { useNav } from "@/layout/hooks/useNav";
 import { useAppStoreHook } from "@/store/modules/app";
 import { useMultiTagsStoreHook } from "@/store/modules/multiTags";
-import Segmented, { type OptionsType } from "@/components/ReSegmented";
+import { AtSegmented as Segmented, type OptionsType } from "@/components/AtSegmented";
 import { useDataThemeChange } from "@/layout/hooks/useDataThemeChange";
 import { useDark, useGlobal, debounce, isNumber } from "@/utils";
 
@@ -338,7 +338,7 @@ onUnmounted(() => removeMatchMedia);
         :options="themeOptions"
         @change="
           theme => {
-            theme.index === 1 && theme.index !== 2
+            theme.index === 1
               ? (dataTheme = true)
               : (dataTheme = false);
             themeMode = theme.option.theme;

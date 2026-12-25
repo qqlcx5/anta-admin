@@ -1,45 +1,38 @@
-<script setup lang="tsx">
+<script setup lang="ts">
 import avatar from "./avatar.png";
-import { ref, onBeforeUnmount } from "vue";
-import ReCropper from "@/components/ReCropper";
+import { ref } from "vue";
+import { AtCropper } from "@/components/AtCropper";
 import { formatBytes } from "@/utils";
 
 defineOptions({
   name: "Cropping"
 });
 
-const infos = ref();
-const popoverRef = ref();
-const refCropper = ref();
-const showPopover = ref(false);
+const refCropper = ref<InstanceType<typeof AtCropper>>();
 const cropperImg = ref<string>("");
+const cropSize = ref<number>(0);
 
-function onCropper({ base64, blob, info }) {
-  console.log(blob);
-  infos.value = info;
-  cropperImg.value = base64;
+async function handleCrop() {
+  const base64 = (await refCropper.value?.getCropImage(
+    "image/png",
+    0.92,
+    "base64"
+  )) as string | undefined;
+  const blob = (await refCropper.value?.getCropImage(
+    "image/png",
+    0.92,
+    "blob"
+  )) as Blob | undefined;
+  if (base64) cropperImg.value = base64;
+  if (blob) cropSize.value = blob.size;
 }
-
-onBeforeUnmount(() => {
-  popoverRef.value.hide();
-});
 </script>
 
 <template>
   <el-card shadow="never">
     <template #header>
       <div class="card-header">
-        <span class="font-medium">
-          图片裁剪，基于开源的
-          <el-link
-            href="https://fengyuanchen.github.io/cropperjs/"
-            target="_blank"
-            style="margin: 0 4px 5px; font-size: 16px"
-          >
-            cropperjs
-          </el-link>
-          进行二次封装（提示：右键下面左侧裁剪区可开启功能菜单）
-        </span>
+        <span class="font-medium">图片裁剪（AtCropper，零外部依赖 Canvas 裁剪）</span>
       </div>
       <el-link
         class="mt-2"
@@ -49,41 +42,30 @@ onBeforeUnmount(() => {
         代码位置 src/views/components/cropping
       </el-link>
     </template>
-    <div v-loading="!showPopover" element-loading-background="transparent">
-      <el-popover
-        ref="popoverRef"
-        :visible="showPopover"
-        placement="right"
-        width="300px"
-      >
-        <template #reference>
-          <ReCropper
-            ref="refCropper"
-            class="w-[30vw]"
-            :src="avatar"
-            circled
-            @cropper="onCropper"
-            @readied="showPopover = true"
-          />
-        </template>
-        <div class="flex-c flex-wrap text-center">
-          <el-image
-            v-if="cropperImg"
-            :src="cropperImg"
-            :preview-src-list="Array.of(cropperImg)"
-            fit="cover"
-          />
-          <div v-if="infos" class="mt-1">
-            <p>
-              图像大小：{{ parseInt(infos.width) }} ×
-              {{ parseInt(infos.height) }}像素
-            </p>
-            <p>
-              文件大小：{{ formatBytes(infos.size) }}（{{ infos.size }} 字节）
-            </p>
-          </div>
+    <div class="flex flex-wrap items-start gap-8">
+      <div class="flex flex-col gap-4">
+        <AtCropper
+          ref="refCropper"
+          :img="avatar"
+          aspect-ratio="1:1"
+          :width="420"
+          :height="320"
+        />
+        <div>
+          <el-button type="primary" @click="handleCrop">裁剪并预览</el-button>
         </div>
-      </el-popover>
+      </div>
+      <div v-if="cropperImg" class="flex flex-col items-center gap-2">
+        <el-image
+          :src="cropperImg"
+          :preview-src-list="[cropperImg]"
+          fit="contain"
+          class="size-48 rounded-md border border-border"
+        />
+        <p class="text-sm text-muted-foreground">
+          文件大小：{{ formatBytes(cropSize) }}（{{ cropSize }} 字节）
+        </p>
+      </div>
     </div>
   </el-card>
 </template>

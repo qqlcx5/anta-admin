@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "rubricVersion": "1.0.0",
   "generatedBy": "anta-ds/1.0.0",
-  "generatedAt": "2026-12-25T19:24:47.549Z",
+  "generatedAt": "2026-12-25T19:47:08.737Z",
   "rubric": [
     {
       "key": "accessibility",
@@ -78,20 +78,262 @@
     }
   ],
   "summary": {
-    "auditedCount": 28,
-    "averageScore": 81,
+    "auditedCount": 42,
+    "averageScore": 82,
     "averageGrade": "B",
     "gradeDistribution": {
-      "A": 0,
-      "B": 18,
-      "C": 9,
+      "A": 2,
+      "B": 28,
+      "C": 11,
       "D": 1,
       "F": 0
     },
     "totalBlocking": 1,
-    "totalWarnings": 21
+    "totalWarnings": 32
   },
   "components": [
+    {
+      "name": "AtApiComponent",
+      "targetName": "AtApiComponent",
+      "migrationStatus": "aligned",
+      "score": 83,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 0,
+      "sections": {
+        "accessibility": 5,
+        "theming": 4,
+        "publicApi": 5,
+        "behavior": 4,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 4,
+        "docs": 5,
+        "i18n": 3,
+        "responsive": 4,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        },
+        {
+          "section": "§7",
+          "severity": "info",
+          "message": "类型声明中存在 3 处 any。"
+        },
+        {
+          "section": "§9",
+          "severity": "info",
+          "message": "检测到约 1 行潜在硬编码中文文案，建议逐步接入 locales/ 与 $t()。"
+        }
+      ]
+    },
+    {
+      "name": "AtBlocks",
+      "targetName": "AtBlocks",
+      "migrationStatus": "aligned",
+      "score": 82,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 2,
+      "sections": {
+        "accessibility": 4,
+        "theming": 5,
+        "publicApi": 5,
+        "behavior": 4,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 4,
+        "docs": 4,
+        "i18n": 4,
+        "responsive": 5,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§1",
+          "severity": "warning",
+          "message": "检测到 <img> 缺少 alt 属性。"
+        },
+        {
+          "section": "§5a",
+          "severity": "info",
+          "message": "样式中存在 1 处 !important。"
+        },
+        {
+          "section": "§5a",
+          "severity": "info",
+          "message": "存在未加 scoped 的 Vue <style> 块，注意命名空间隔离。"
+        },
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        },
+        {
+          "section": "§7",
+          "severity": "info",
+          "message": "类型声明中存在 4 处 any。"
+        },
+        {
+          "section": "§7",
+          "severity": "warning",
+          "message": "检测到 v-html 使用，请确认输入已完成安全过滤。"
+        }
+      ]
+    },
+    {
+      "name": "AtCaptcha",
+      "targetName": "AtCaptcha",
+      "migrationStatus": "aligned",
+      "score": 90,
+      "grade": "A",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 0,
+      "sections": {
+        "accessibility": 5,
+        "theming": 5,
+        "publicApi": 5,
+        "behavior": 5,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 5,
+        "docs": 4,
+        "i18n": 5,
+        "responsive": 5,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§5a",
+          "severity": "info",
+          "message": "存在未加 scoped 的 Vue <style> 块，注意命名空间隔离。"
+        },
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        }
+      ]
+    },
+    {
+      "name": "AtColPage",
+      "targetName": "AtColPage",
+      "migrationStatus": "aligned",
+      "score": 86,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 0,
+      "sections": {
+        "accessibility": 5,
+        "theming": 4,
+        "publicApi": 5,
+        "behavior": 4,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 5,
+        "docs": 5,
+        "i18n": 4,
+        "responsive": 5,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        }
+      ]
+    },
+    {
+      "name": "AtCountTo",
+      "targetName": "AtCountTo",
+      "migrationStatus": "aligned",
+      "score": 85,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 0,
+      "sections": {
+        "accessibility": 5,
+        "theming": 4,
+        "publicApi": 5,
+        "behavior": 4,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 5,
+        "docs": 5,
+        "i18n": 4,
+        "responsive": 4,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        }
+      ]
+    },
+    {
+      "name": "AtCropper",
+      "targetName": "AtCropper",
+      "migrationStatus": "aligned",
+      "score": 82,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 1,
+      "sections": {
+        "accessibility": 5,
+        "theming": 2,
+        "publicApi": 5,
+        "behavior": 5,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 5,
+        "docs": 5,
+        "i18n": 3,
+        "responsive": 5,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§2",
+          "severity": "warning",
+          "message": "检测到 4 处硬编码色值且未引用语义化 Token（--anta-* / --el-* / Tailwind @theme）。"
+        },
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        },
+        {
+          "section": "§9",
+          "severity": "info",
+          "message": "检测到约 2 行潜在硬编码中文文案，建议逐步接入 locales/ 与 $t()。"
+        }
+      ]
+    },
     {
       "name": "AtDescriptions",
       "targetName": "AtDescriptions",
@@ -140,6 +382,423 @@
       ]
     },
     {
+      "name": "AtEcharts",
+      "targetName": "AtEcharts",
+      "migrationStatus": "aligned",
+      "score": 84,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 0,
+      "sections": {
+        "accessibility": 5,
+        "theming": 4,
+        "publicApi": 5,
+        "behavior": 4,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 5,
+        "docs": 4,
+        "i18n": 4,
+        "responsive": 5,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        }
+      ]
+    },
+    {
+      "name": "AtEllipsisText",
+      "targetName": "AtEllipsisText",
+      "migrationStatus": "aligned",
+      "score": 88,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 0,
+      "sections": {
+        "accessibility": 5,
+        "theming": 4,
+        "publicApi": 5,
+        "behavior": 5,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 5,
+        "docs": 5,
+        "i18n": 4,
+        "responsive": 5,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§5a",
+          "severity": "info",
+          "message": "存在未加 scoped 的 Vue <style> 块，注意命名空间隔离。"
+        },
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        }
+      ]
+    },
+    {
+      "name": "AtForm",
+      "targetName": "AtForm",
+      "migrationStatus": "aligned",
+      "score": 89,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 1,
+      "sections": {
+        "accessibility": 5,
+        "theming": 5,
+        "publicApi": 5,
+        "behavior": 5,
+        "designStatic": 5,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 4,
+        "docs": 4,
+        "i18n": 4,
+        "responsive": 5,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        },
+        {
+          "section": "§7",
+          "severity": "warning",
+          "message": "类型声明中出现 32 处 any，建议逐步收紧类型。"
+        }
+      ]
+    },
+    {
+      "name": "AtIconPicker",
+      "targetName": "AtIconPicker",
+      "migrationStatus": "aligned",
+      "score": 87,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 1,
+      "sections": {
+        "accessibility": 5,
+        "theming": 5,
+        "publicApi": 5,
+        "behavior": 3,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 5,
+        "docs": 5,
+        "i18n": 5,
+        "responsive": 5,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§4",
+          "severity": "warning",
+          "message": "检测到定时器/监听器/Observer，但未发现对应的卸载清理钩子。"
+        },
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        }
+      ]
+    },
+    {
+      "name": "AtJsonViewer",
+      "targetName": "AtJsonViewer",
+      "migrationStatus": "aligned",
+      "score": 73,
+      "grade": "C",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 2,
+      "sections": {
+        "accessibility": 3,
+        "theming": 4,
+        "publicApi": 5,
+        "behavior": 3,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 4,
+        "docs": 4,
+        "i18n": 5,
+        "responsive": 4,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§1",
+          "severity": "warning",
+          "message": "检测到 1 处 div/span 点击事件且缺少键盘交互处理。"
+        },
+        {
+          "section": "§4",
+          "severity": "warning",
+          "message": "检测到定时器/监听器/Observer，但未发现对应的卸载清理钩子。"
+        },
+        {
+          "section": "§5a",
+          "severity": "info",
+          "message": "存在未加 scoped 的 Vue <style> 块，注意命名空间隔离。"
+        },
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        },
+        {
+          "section": "§7",
+          "severity": "info",
+          "message": "类型声明中存在 3 处 any。"
+        }
+      ]
+    },
+    {
+      "name": "AtLoading",
+      "targetName": "AtLoading",
+      "migrationStatus": "aligned",
+      "score": 83,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 0,
+      "sections": {
+        "accessibility": 5,
+        "theming": 4,
+        "publicApi": 5,
+        "behavior": 4,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 5,
+        "docs": 4,
+        "i18n": 4,
+        "responsive": 4,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        }
+      ]
+    },
+    {
+      "name": "AtMotion",
+      "targetName": "AtMotion",
+      "migrationStatus": "aligned",
+      "score": 80,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 0,
+      "sections": {
+        "accessibility": 5,
+        "theming": 4,
+        "publicApi": 4,
+        "behavior": 4,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 5,
+        "docs": 4,
+        "i18n": 4,
+        "responsive": 4,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§3",
+          "severity": "info",
+          "message": "建议补充完整的 TypeScript Props 类型声明。"
+        },
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        }
+      ]
+    },
+    {
+      "name": "AtPage",
+      "targetName": "AtPage",
+      "migrationStatus": "aligned",
+      "score": 85,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 0,
+      "sections": {
+        "accessibility": 5,
+        "theming": 4,
+        "publicApi": 5,
+        "behavior": 4,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 5,
+        "docs": 5,
+        "i18n": 4,
+        "responsive": 4,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        }
+      ]
+    },
+    {
+      "name": "AtPopup",
+      "targetName": "AtPopup",
+      "migrationStatus": "aligned",
+      "score": 85,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 1,
+      "sections": {
+        "accessibility": 5,
+        "theming": 4,
+        "publicApi": 5,
+        "behavior": 5,
+        "designStatic": 5,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 3,
+        "docs": 4,
+        "i18n": 4,
+        "responsive": 5,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        },
+        {
+          "section": "§7",
+          "severity": "warning",
+          "message": "类型声明中出现 9 处 any，建议逐步收紧类型。"
+        }
+      ]
+    },
+    {
+      "name": "AtResize",
+      "targetName": "AtResize",
+      "migrationStatus": "aligned",
+      "score": 73,
+      "grade": "C",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 1,
+      "sections": {
+        "accessibility": 5,
+        "theming": 2,
+        "publicApi": 4,
+        "behavior": 4,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 4,
+        "docs": 4,
+        "i18n": 4,
+        "responsive": 4,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§2",
+          "severity": "warning",
+          "message": "检测到 4 处硬编码色值且未引用语义化 Token（--anta-* / --el-* / Tailwind @theme）。"
+        },
+        {
+          "section": "§3",
+          "severity": "info",
+          "message": "建议补充完整的 TypeScript Props 类型声明。"
+        },
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        },
+        {
+          "section": "§7",
+          "severity": "info",
+          "message": "类型声明中存在 5 处 any。"
+        }
+      ]
+    },
+    {
+      "name": "AtSegmented",
+      "targetName": "AtSegmented",
+      "migrationStatus": "aligned",
+      "score": 82,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 0,
+      "sections": {
+        "accessibility": 5,
+        "theming": 4,
+        "publicApi": 4,
+        "behavior": 4,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 5,
+        "docs": 5,
+        "i18n": 4,
+        "responsive": 4,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§3",
+          "severity": "info",
+          "message": "建议补充完整的 TypeScript Props 类型声明。"
+        },
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        }
+      ]
+    },
+    {
       "name": "AtTable",
       "targetName": "AtTable",
       "migrationStatus": "aligned",
@@ -178,6 +837,221 @@
           "section": "§9",
           "severity": "info",
           "message": "检测到约 30 行潜在硬编码中文文案，建议逐步接入 locales/ 与 $t()。"
+        }
+      ]
+    },
+    {
+      "name": "AtTippy",
+      "targetName": "AtTippy",
+      "migrationStatus": "aligned",
+      "score": 83,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 0,
+      "sections": {
+        "accessibility": 5,
+        "theming": 4,
+        "publicApi": 5,
+        "behavior": 4,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 4,
+        "docs": 4,
+        "i18n": 5,
+        "responsive": 4,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        },
+        {
+          "section": "§7",
+          "severity": "info",
+          "message": "类型声明中存在 6 处 any。"
+        }
+      ]
+    },
+    {
+      "name": "AtTiptap",
+      "targetName": "AtTiptap",
+      "migrationStatus": "aligned",
+      "score": 90,
+      "grade": "A",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 1,
+      "sections": {
+        "accessibility": 5,
+        "theming": 5,
+        "publicApi": 5,
+        "behavior": 5,
+        "designStatic": 5,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 4,
+        "docs": 4,
+        "i18n": 5,
+        "responsive": 5,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        },
+        {
+          "section": "§7",
+          "severity": "warning",
+          "message": "检测到 v-html 使用，请确认输入已完成安全过滤。"
+        }
+      ]
+    },
+    {
+      "name": "AtTree",
+      "targetName": "AtTree",
+      "migrationStatus": "aligned",
+      "score": 85,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 0,
+      "sections": {
+        "accessibility": 5,
+        "theming": 4,
+        "publicApi": 5,
+        "behavior": 4,
+        "designStatic": 5,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 5,
+        "docs": 4,
+        "i18n": 5,
+        "responsive": 4,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        }
+      ]
+    },
+    {
+      "name": "AtUI",
+      "targetName": "AtUI",
+      "migrationStatus": "aligned",
+      "score": 78,
+      "grade": "C",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 4,
+      "sections": {
+        "accessibility": 3,
+        "theming": 4,
+        "publicApi": 5,
+        "behavior": 5,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 4,
+        "docs": 4,
+        "i18n": 4,
+        "responsive": 5,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§1",
+          "severity": "warning",
+          "message": "检测到 4 处 div/span 点击事件且缺少键盘交互处理。"
+        },
+        {
+          "section": "§1",
+          "severity": "warning",
+          "message": "检测到 <img> 缺少 alt 属性。"
+        },
+        {
+          "section": "§2",
+          "severity": "warning",
+          "message": "检测到较多硬编码色值（8 处），建议收敛至 CSS 变量 Token。"
+        },
+        {
+          "section": "§5a",
+          "severity": "info",
+          "message": "样式中存在 2 处 !important。"
+        },
+        {
+          "section": "§5a",
+          "severity": "info",
+          "message": "存在未加 scoped 的 Vue <style> 块，注意命名空间隔离。"
+        },
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        },
+        {
+          "section": "§7",
+          "severity": "warning",
+          "message": "类型声明中出现 34 处 any，建议逐步收紧类型。"
+        }
+      ]
+    },
+    {
+      "name": "AtVxeGrid",
+      "targetName": "AtVxeGrid",
+      "migrationStatus": "aligned",
+      "score": 84,
+      "grade": "B",
+      "activeWeight": 96,
+      "totalWeight": 100,
+      "blockingCount": 0,
+      "warningCount": 1,
+      "sections": {
+        "accessibility": 5,
+        "theming": 4,
+        "publicApi": 5,
+        "behavior": 5,
+        "designStatic": 4,
+        "designRendered": null,
+        "testing": 1,
+        "codeHealth": 3,
+        "docs": 4,
+        "i18n": 5,
+        "responsive": 5,
+        "lifecycle": 5
+      },
+      "findings": [
+        {
+          "section": "§2",
+          "severity": "info",
+          "message": "存在 4 处硬编码色值，后续主题化时可逐步收敛。"
+        },
+        {
+          "section": "§5a",
+          "severity": "info",
+          "message": "样式中存在 2 处 !important。"
+        },
+        {
+          "section": "§6",
+          "severity": "info",
+          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
+        },
+        {
+          "section": "§7",
+          "severity": "warning",
+          "message": "类型声明中出现 19 处 any，建议逐步收紧类型。"
         }
       ]
     },
@@ -370,231 +1244,6 @@
       ]
     },
     {
-      "name": "ReCountTo",
-      "targetName": "AtCountTo",
-      "migrationStatus": "pending",
-      "score": 79,
-      "grade": "C",
-      "activeWeight": 92,
-      "totalWeight": 100,
-      "blockingCount": 0,
-      "warningCount": 1,
-      "sections": {
-        "accessibility": 5,
-        "theming": 2,
-        "publicApi": 5,
-        "behavior": 4,
-        "designStatic": 4,
-        "designRendered": null,
-        "testing": 1,
-        "codeHealth": 5,
-        "docs": 5,
-        "i18n": null,
-        "responsive": 4,
-        "lifecycle": 4
-      },
-      "findings": [
-        {
-          "section": "§2",
-          "severity": "warning",
-          "message": "检测到 1 处硬编码色值且未引用语义化 Token（--anta-* / --el-* / Tailwind @theme）。"
-        },
-        {
-          "section": "§6",
-          "severity": "info",
-          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
-        },
-        {
-          "section": "§11",
-          "severity": "info",
-          "message": "组件目录待按 AGENTS.md 迁移为目标名 AtCountTo。"
-        }
-      ]
-    },
-    {
-      "name": "ReCropper",
-      "targetName": "AtCropper",
-      "migrationStatus": "pending",
-      "score": 84,
-      "grade": "B",
-      "activeWeight": 96,
-      "totalWeight": 100,
-      "blockingCount": 0,
-      "warningCount": 1,
-      "sections": {
-        "accessibility": 4,
-        "theming": 4,
-        "publicApi": 5,
-        "behavior": 5,
-        "designStatic": 5,
-        "designRendered": null,
-        "testing": 1,
-        "codeHealth": 5,
-        "docs": 5,
-        "i18n": 2,
-        "responsive": 5,
-        "lifecycle": 4
-      },
-      "findings": [
-        {
-          "section": "§1",
-          "severity": "warning",
-          "message": "检测到 7 处 div/span 点击事件且缺少键盘交互处理。"
-        },
-        {
-          "section": "§6",
-          "severity": "info",
-          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
-        },
-        {
-          "section": "§9",
-          "severity": "info",
-          "message": "检测到约 14 行潜在硬编码中文文案，建议逐步接入 locales/ 与 $t()。"
-        },
-        {
-          "section": "§11",
-          "severity": "info",
-          "message": "组件目录待按 AGENTS.md 迁移为目标名 AtCropper。"
-        }
-      ]
-    },
-    {
-      "name": "ReCropperPreview",
-      "targetName": "AtCropperPreview",
-      "migrationStatus": "pending",
-      "score": 83,
-      "grade": "B",
-      "activeWeight": 96,
-      "totalWeight": 100,
-      "blockingCount": 0,
-      "warningCount": 0,
-      "sections": {
-        "accessibility": 5,
-        "theming": 4,
-        "publicApi": 4,
-        "behavior": 4,
-        "designStatic": 4,
-        "designRendered": null,
-        "testing": 1,
-        "codeHealth": 5,
-        "docs": 5,
-        "i18n": 4,
-        "responsive": 5,
-        "lifecycle": 4
-      },
-      "findings": [
-        {
-          "section": "§3",
-          "severity": "info",
-          "message": "建议补充完整的 TypeScript Props 类型声明。"
-        },
-        {
-          "section": "§6",
-          "severity": "info",
-          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
-        },
-        {
-          "section": "§11",
-          "severity": "info",
-          "message": "组件目录待按 AGENTS.md 迁移为目标名 AtCropperPreview。"
-        }
-      ]
-    },
-    {
-      "name": "ReDialog",
-      "targetName": "AtDialog",
-      "migrationStatus": "pending",
-      "score": 84,
-      "grade": "B",
-      "activeWeight": 96,
-      "totalWeight": 100,
-      "blockingCount": 0,
-      "warningCount": 0,
-      "sections": {
-        "accessibility": 5,
-        "theming": 4,
-        "publicApi": 5,
-        "behavior": 4,
-        "designStatic": 4,
-        "designRendered": null,
-        "testing": 1,
-        "codeHealth": 5,
-        "docs": 5,
-        "i18n": 3,
-        "responsive": 4,
-        "lifecycle": 4
-      },
-      "findings": [
-        {
-          "section": "§6",
-          "severity": "info",
-          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
-        },
-        {
-          "section": "§7",
-          "severity": "info",
-          "message": "类型声明中存在 4 处 any。"
-        },
-        {
-          "section": "§9",
-          "severity": "info",
-          "message": "检测到约 2 行潜在硬编码中文文案，建议逐步接入 locales/ 与 $t()。"
-        },
-        {
-          "section": "§11",
-          "severity": "info",
-          "message": "组件目录待按 AGENTS.md 迁移为目标名 AtDialog。"
-        }
-      ]
-    },
-    {
-      "name": "ReDrawer",
-      "targetName": "AtDrawer",
-      "migrationStatus": "pending",
-      "score": 84,
-      "grade": "B",
-      "activeWeight": 96,
-      "totalWeight": 100,
-      "blockingCount": 0,
-      "warningCount": 0,
-      "sections": {
-        "accessibility": 5,
-        "theming": 4,
-        "publicApi": 5,
-        "behavior": 4,
-        "designStatic": 4,
-        "designRendered": null,
-        "testing": 1,
-        "codeHealth": 5,
-        "docs": 5,
-        "i18n": 3,
-        "responsive": 4,
-        "lifecycle": 4
-      },
-      "findings": [
-        {
-          "section": "§6",
-          "severity": "info",
-          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
-        },
-        {
-          "section": "§7",
-          "severity": "info",
-          "message": "类型声明中存在 4 处 any。"
-        },
-        {
-          "section": "§9",
-          "severity": "info",
-          "message": "检测到约 2 行潜在硬编码中文文案，建议逐步接入 locales/ 与 $t()。"
-        },
-        {
-          "section": "§11",
-          "severity": "info",
-          "message": "组件目录待按 AGENTS.md 迁移为目标名 AtDrawer。"
-        }
-      ]
-    },
-    {
       "name": "ReFlicker",
       "targetName": "AtFlicker",
       "migrationStatus": "pending",
@@ -739,7 +1388,7 @@
       "name": "ReIcon",
       "targetName": "AtIcon",
       "migrationStatus": "partial",
-      "score": 86,
+      "score": 85,
       "grade": "B",
       "activeWeight": 96,
       "totalWeight": 100,
@@ -750,21 +1399,16 @@
         "theming": 4,
         "publicApi": 5,
         "behavior": 4,
-        "designStatic": 5,
+        "designStatic": 4,
         "designRendered": null,
         "testing": 1,
         "codeHealth": 5,
         "docs": 5,
-        "i18n": 3,
-        "responsive": 5,
+        "i18n": 4,
+        "responsive": 4,
         "lifecycle": 4
       },
       "findings": [
-        {
-          "section": "§2",
-          "severity": "info",
-          "message": "存在 4 处硬编码色值，后续主题化时可逐步收敛。"
-        },
         {
           "section": "§6",
           "severity": "info",
@@ -774,11 +1418,6 @@
           "section": "§7",
           "severity": "info",
           "message": "类型声明中存在 4 处 any。"
-        },
-        {
-          "section": "§9",
-          "severity": "info",
-          "message": "检测到约 1 行潜在硬编码中文文案，建议逐步接入 locales/ 与 $t()。"
         }
       ]
     },
@@ -1070,53 +1709,6 @@
       ]
     },
     {
-      "name": "ReSegmented",
-      "targetName": "AtSegmented",
-      "migrationStatus": "pending",
-      "score": 85,
-      "grade": "B",
-      "activeWeight": 96,
-      "totalWeight": 100,
-      "blockingCount": 0,
-      "warningCount": 1,
-      "sections": {
-        "accessibility": 3,
-        "theming": 5,
-        "publicApi": 5,
-        "behavior": 5,
-        "designStatic": 5,
-        "designRendered": null,
-        "testing": 1,
-        "codeHealth": 5,
-        "docs": 5,
-        "i18n": 4,
-        "responsive": 5,
-        "lifecycle": 4
-      },
-      "findings": [
-        {
-          "section": "§1",
-          "severity": "warning",
-          "message": "检测到 1 处 div/span 点击事件且缺少键盘交互处理。"
-        },
-        {
-          "section": "§2",
-          "severity": "info",
-          "message": "存在 1 处硬编码色值，后续主题化时可逐步收敛。"
-        },
-        {
-          "section": "§6",
-          "severity": "info",
-          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
-        },
-        {
-          "section": "§11",
-          "severity": "info",
-          "message": "组件目录待按 AGENTS.md 迁移为目标名 AtSegmented。"
-        }
-      ]
-    },
-    {
       "name": "ReSelector",
       "targetName": "AtSelector",
       "migrationStatus": "pending",
@@ -1221,43 +1813,6 @@
       ]
     },
     {
-      "name": "ReText",
-      "targetName": "AtText",
-      "migrationStatus": "pending",
-      "score": 85,
-      "grade": "B",
-      "activeWeight": 96,
-      "totalWeight": 100,
-      "blockingCount": 0,
-      "warningCount": 0,
-      "sections": {
-        "accessibility": 5,
-        "theming": 4,
-        "publicApi": 5,
-        "behavior": 4,
-        "designStatic": 4,
-        "designRendered": null,
-        "testing": 1,
-        "codeHealth": 5,
-        "docs": 5,
-        "i18n": 4,
-        "responsive": 4,
-        "lifecycle": 4
-      },
-      "findings": [
-        {
-          "section": "§6",
-          "severity": "info",
-          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
-        },
-        {
-          "section": "§11",
-          "severity": "info",
-          "message": "组件目录待按 AGENTS.md 迁移为目标名 AtText。"
-        }
-      ]
-    },
-    {
       "name": "ReTreeLine",
       "targetName": "AtTreeLine",
       "migrationStatus": "pending",
@@ -1338,53 +1893,6 @@
           "section": "§11",
           "severity": "info",
           "message": "组件目录待按 AGENTS.md 迁移为目标名 AtTypeit。"
-        }
-      ]
-    },
-    {
-      "name": "ReVxeTableBar",
-      "targetName": "AtVxeTableBar",
-      "migrationStatus": "pending",
-      "score": 82,
-      "grade": "B",
-      "activeWeight": 96,
-      "totalWeight": 100,
-      "blockingCount": 0,
-      "warningCount": 1,
-      "sections": {
-        "accessibility": 3,
-        "theming": 5,
-        "publicApi": 5,
-        "behavior": 4,
-        "designStatic": 4,
-        "designRendered": null,
-        "testing": 1,
-        "codeHealth": 5,
-        "docs": 5,
-        "i18n": 5,
-        "responsive": 5,
-        "lifecycle": 4
-      },
-      "findings": [
-        {
-          "section": "§1",
-          "severity": "warning",
-          "message": "检测到 9 处 div/span 点击事件且缺少键盘交互处理。"
-        },
-        {
-          "section": "§2",
-          "severity": "info",
-          "message": "存在 2 处硬编码色值，后续主题化时可逐步收敛。"
-        },
-        {
-          "section": "§6",
-          "severity": "info",
-          "message": "尚无组件单测（*.spec.ts / *.test.ts）。"
-        },
-        {
-          "section": "§11",
-          "severity": "info",
-          "message": "组件目录待按 AGENTS.md 迁移为目标名 AtVxeTableBar。"
         }
       ]
     }
