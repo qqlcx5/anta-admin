@@ -14,6 +14,9 @@ import { AtTable } from "@/components/AtTable";
 import AtDescriptions from "@/components/AtDescriptions";
 import { AtIcon } from "@/components/ReIcon";
 import { registerLoadingDirective } from "@/components/AtLoading";
+import { setCoreTranslator } from "@/core/composables";
+import { $t as atT } from "@/core/locales";
+import { usePreferences } from "@/core/preferences";
 import { initComponentAdapter } from "@/adapter/component";
 import { initSetupAtForm } from "@/adapter/form";
 
@@ -47,7 +50,12 @@ import "tippy.js/themes/light.css";
 import VueTippy from "vue-tippy";
 app.use(VueTippy);
 
-// 初始化 AtUI 组件适配器与 AtForm 表单内核
+// 初始化 AtUI 组件适配器与 AtForm 表单内核，并接入主项目国际化
+const { locale: atLocale } = usePreferences();
+setCoreTranslator({
+  locale: () => atLocale.value,
+  translate: key => atT(key)
+});
 void initComponentAdapter();
 void initSetupAtForm();
 

@@ -63,6 +63,7 @@ async function mockFetchTreeOptions() {
 const [Form, formApi] = useAtForm({
   wrapperClass: "grid-cols-1 md:grid-cols-2",
   commonConfig: {
+    labelWidth: 150,
     componentProps: {
       class: "w-full"
     }

@@ -199,7 +199,25 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
+    border-width: 0;
+    border-style: solid;
     border-color: hsl(var(--border));
+  }
+
+  button,
+  [type="button"],
+  [type="reset"],
+  [type="submit"],
+  input,
+  optgroup,
+  select,
+  textarea {
+    background-color: transparent;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
 

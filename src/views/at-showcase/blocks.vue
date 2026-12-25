@@ -130,13 +130,13 @@ const profileFormSchema = [
 ];
 
 const securityItems = [
-  { fieldName: "accountPassword", title: "账户密码", description: "当前密码强度：强", value: true },
-  { fieldName: "securityQuestion", title: "密保问题", description: "尚未设置密保问题", value: false }
+  { fieldName: "accountPassword", label: "账户密码", description: "当前密码强度：强", value: true },
+  { fieldName: "securityQuestion", label: "密保问题", description: "尚未设置密保问题", value: false }
 ];
 
 const notifyItems = [
-  { fieldName: "systemMessage", title: "系统消息", description: "系统消息将以站内信形式通知", value: true },
-  { fieldName: "todoTask", title: "待办任务", description: "待办任务将以站内信形式通知", value: true }
+  { fieldName: "systemMessage", label: "系统消息", description: "系统消息将以站内信形式通知", value: true },
+  { fieldName: "todoTask", label: "待办任务", description: "待办任务将以站内信形式通知", value: true }
 ];
 </script>
 

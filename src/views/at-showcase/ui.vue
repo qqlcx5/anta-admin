@@ -70,6 +70,7 @@ import {
   type CollapsibleParamSchema
 } from "@/components/AtUI";
 import { Bell, Copy, Plus, Search, Settings, SunMoon } from "@/core/icons";
+import { useDataThemeChange } from "@/layout/hooks/useDataThemeChange";
 
 defineOptions({
   name: "AtShowcaseUI"
@@ -81,7 +82,7 @@ const radioVal = ref("default");
 const progressVal = ref(68);
 const numberVal = ref(42);
 const passwordVal = ref("Anta@2026");
-const pinVal = ref<string[]>(["1", "2", "3", "4"]);
+const pinVal = ref("1234");
 const selectVal = ref("vue");
 const checkBtnVal = ref("week");
 const checkBtnMulti = ref<string[]>(["read", "write"]);
@@ -122,26 +123,26 @@ const breadcrumbs = [
 
 const dropdownMenus = [
   {
-    key: "copy",
-    text: "复制链接",
+    value: "copy",
+    label: "复制链接",
     icon: Copy,
     handler: () => message("已点击：复制链接", { type: "success" })
   },
   {
-    key: "settings",
-    text: "偏好设置",
+    value: "settings",
+    label: "偏好设置",
     icon: Settings,
     handler: () => message("已点击：偏好设置")
   },
   {
-    key: "notify",
-    text: "通知中心",
+    value: "notify",
+    label: "通知中心",
     icon: Bell,
     disabled: true
   }
 ];
 
-const contextMenus = [
+const getContextMenus = () => [
   {
     key: "create",
     text: "新建项",
@@ -203,8 +204,10 @@ const collapsibleParams: CollapsibleParamSchema[] = [
   }
 ];
 
+const { dataTheme, dataThemeChange } = useDataThemeChange();
 function toggleDarkQuick() {
-  document.documentElement.classList.toggle("dark");
+  dataTheme.value = !dataTheme.value;
+  dataThemeChange(dataTheme.value ? "dark" : "light");
 }
 </script>
 
@@ -308,8 +311,8 @@ function toggleDarkQuick() {
             </div>
           </div>
           <div class="space-y-1">
-            <Label>AtPinInput（当前：{{ pinVal.join("") }}）</Label>
-            <AtPinInput v-model="pinVal" :pin-length="4" />
+            <Label>AtPinInput（当前：{{ pinVal }}）</Label>
+            <AtPinInput v-model="pinVal" :code-length="4" />
           </div>
           <div class="space-y-1">
             <Label>Textarea</Label>
@@ -495,7 +498,7 @@ function toggleDarkQuick() {
               <AtButton variant="outline" size="sm">AtDropdownMenu</AtButton>
             </AtDropdownMenu>
           </div>
-          <AtContextMenu :menus="contextMenus">
+          <AtContextMenu :menus="getContextMenus">
             <div
               class="flex h-16 items-center justify-center rounded-md border border-dashed border-border text-sm text-muted-foreground"
             >

@@ -13,7 +13,8 @@ defineOptions({
 
 const {
   codeLength = 6,
-  createText = async () => {},
+  createText = (countdown: number) =>
+    countdown > 0 ? `${countdown}s 后重试` : '发送验证码',
   disabled = false,
   handleSendCode = async () => {},
   loading = false,
@@ -46,6 +47,7 @@ watch(
   () => {
     inputValue.value = modelValue.value?.split('') ?? [];
   },
+  { immediate: true },
 );
 
 watch(inputValue, (val) => {

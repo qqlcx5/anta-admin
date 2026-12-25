@@ -296,7 +296,7 @@ const showEmptyTree = ref(false);
             value-field="id"
             multiple
             bordered
-            default-expanded-level="2"
+            :default-expanded-level="2"
           />
         </CardContent>
       </Card>
@@ -325,9 +325,19 @@ const showEmptyTree = ref(false);
             </div>
           </Page>
         </div>
-        <AtResize class="rounded-md border border-dashed border-border p-3 text-sm">
-          AtResize 可调尺寸容器示例
-        </AtResize>
+        <div class="relative h-48 overflow-hidden rounded-md border border-dashed border-border bg-muted/20">
+          <AtResize
+            :w="260"
+            :h="100"
+            :x="24"
+            :y="32"
+            is-active
+            parent-limitation
+            class="flex items-center justify-center rounded-md border border-primary/50 bg-card p-3 text-sm shadow-sm"
+          >
+            AtResize 可拖拽/缩放容器示例
+          </AtResize>
+        </div>
       </CardContent>
     </Card>
   </div>
